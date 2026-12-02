@@ -1,0 +1,208 @@
+\chapter{Reconstruction Near Singular Points}
+\label{ch:reconstruction}
+
+The experiments in Chapter~\ref{ch:results} show that a uniform voxel grid does not always reproduce the geometry or topology near a singular point. This chapter investigates whether the original surface can be reconstructed from perturbed surfaces and introduces a local method that uses the scaling structure of the singularity. The main goal is to improve the neighbourhood of the singular point without unnecessarily changing the rest of the mesh.
+
+\section{Linear Interpolation Between Two Perturbed Surfaces}
+\label{sec:surface-interpolation}
+
+For a fixed perturbation $G$, the two surfaces at parameters $-\varepsilon$ and $+\varepsilon$ are
+\[
+H_{-\varepsilon}=F-\varepsilon G,
+\qquad
+H_{+\varepsilon}=F+\varepsilon G.
+\]
+Since the dependence on $k$ is linear, their average is exactly the original implicit function:
+\begin{equation}
+\frac{H_{-\varepsilon}+H_{+\varepsilon}}{2}=F.
+\label{eq:implicit-average}
+\end{equation}
+On the voxel grid, averaging the two scalar fields therefore reproduces the original grid values. Applying Marching Cubes to that average returns the same mesh as applying Marching Cubes directly to $F$. It does not, however, remove the extraction errors already present in the direct mesh of the singular surface.
+
+The experiment also considers interpolation of extracted meshes and interpolation of signed distance fields. In vertex interpolation, each vertex of one mesh is paired with a closest point on the other mesh and moved to the midpoint. The triangle connectivity of the source mesh is retained. In signed distance field (SDF) interpolation, the two signed distance fields are averaged and the zero level set of the average is extracted. Unlike vertex interpolation, this method can change the topology of the reconstructed surface.
+
+\begin{definition}[Vertex interpolation]
+Let $v$ be a vertex of a mesh of $S_{-\varepsilon}$ and let $c(v)$ be a corresponding point on the mesh of $S_{+\varepsilon}$. The interpolated vertex is
+\[
+v_{\mathrm{mid}}=\frac{v+c(v)}{2}.
+\]
+The original faces are retained. In the experiment, the correspondence is chosen by a closest-point search because the two independently extracted meshes do not share vertex numbering.
+\end{definition}
+
+\begin{definition}[Signed distance field interpolation]
+Let $\varphi_-$ and $\varphi_+$ denote signed distance functions associated with the meshes of $S_{-\varepsilon}$ and $S_{+\varepsilon}$. The interpolated field is
+\[
+\varphi_{\mathrm{mid}}=\frac{\varphi_-+\varphi_+}{2}.
+\]
+The reconstructed surface is the zero level set $\{p:\varphi_{\mathrm{mid}}(p)=0\}$.
+\end{definition}
+
+\section{Expected Behaviour Away from and Near the Singularity}
+\label{sec:interpolation-theory}
+
+At a regular point $p_0$ of $S_0$, the implicit function theorem allows the perturbed surface to be represented locally as a displacement in the normal direction. Let
+\[
+n=\frac{\nabla F(p_0)}{\|\nabla F(p_0)\|}.
+\]
+For sufficiently small $k$, write a nearby point of $S_k$ as $p_0+s(k)n$. Expanding the defining equation gives
+\[
+s(k)=-k\frac{G(p_0)}{\|\nabla F(p_0)\|}+c k^2+O(k^3),
+\]
+where $c$ depends on the local derivatives of $F$ and $G$.
+
+\begin{proposition}[Cancellation of the first-order displacement]
+\label{prop:interpolation-second-order}
+At a regular point where the two perturbed surfaces can be paired along the same normal direction, the midpoint of their normal displacements satisfies
+\[
+\frac{s(\varepsilon)+s(-\varepsilon)}{2}=c\varepsilon^2+O(\varepsilon^4).
+\]
+Thus, the first-order displacement cancels and the interpolation error is of second order in $\varepsilon$ away from the singular point.
+\end{proposition}
+
+\begin{proof}
+The term linear in $k$ changes sign when $k$ is replaced by $-k$, so it cancels in the average. The even-order terms remain, and the next term after $c\varepsilon^2$ is of order $\varepsilon^4$.
+\end{proof}
+
+This argument requires a regular point and a meaningful correspondence between the two nearby surfaces. It does not apply at the singular point itself. Near the origin, the leading scaled geometry for $k<0$ can differ from that for $k>0$. The midpoint of two different local shapes can still differ from $S_0$ on the same scale as the two endpoints. Consequently, interpolation is not expected to improve the convergence exponent near the singular point in general, although it can reduce the error constant. Symmetric deformations are an important exception.
+
+\section{Interpolation Experiment}
+\label{sec:interpolation-experiment}
+
+The interpolation experiment used all ten reference surfaces and four perturbations chosen to represent different behaviours: $G=1$, $G=x$, $G=x+y$, and $G=x^2+y^2-z^2$. For each of the forty surface--perturbation pairs, five values of $\varepsilon$ were tested,
+\[
+10^{-2},\quad 10^{-2.5},\quad 10^{-3},\quad 10^{-3.5},\quad 10^{-4},
+\]
+on three grid resolutions. This gives 600 runs. The reconstruction error was measured against the reference surface in the same local comparison region used in the perturbation experiment, and the results were split into a neighbourhood of the singular point and a region farther away.
+
+Table~\ref{tab:interpolation-summary} shows the median errors at $N=128$ over all forty pairs. The vertex interpolation on exact surfaces is included to separate interpolation error from the additional error introduced by the extracted meshes.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{l c c c c}
+\toprule
+Method & Near $P$, $\varepsilon=10^{-2}$ & Near $P$, $\varepsilon=10^{-4}$ & Away, $\varepsilon=10^{-2}$ & Away, $\varepsilon=10^{-4}$ \\
+\midrule
+Direct mesh of $F$ & 0.0021 & 0.0021 & 0.0003 & 0.0003 \\
+Uninterpolated endpoints & 0.063 & 0.0053 & 0.069 & 0.0007 \\
+Vertex interpolation (mesh) & 0.048 & 0.0039 & 0.037 & 0.0003 \\
+Vertex interpolation (exact surfaces) & 0.048 & 0.0037 & 0.037 & 0.0003 \\
+SDF interpolation & 0.0095 & 0.0026 & 0.0060 & 0.0004 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption{Median interpolation errors at $N=128$ over the forty surface--perturbation pairs. The values are reported separately near the singular point and away from it.}
+\label{tab:interpolation-summary}
+\end{table}
+
+Away from the origin, the error decreases consistently with $\varepsilon$ and approaches the discretisation error of the mesh. Near the origin, the vertex interpolation has approximately the same convergence rate as the two endpoint surfaces. For example, for the Fermat cone with $G=1$, the fitted exponent near the singular point is approximately $0.335$ for the endpoint surfaces and for the interpolation. The interpolation reduces the constant but does not change the rate.
+
+SDF interpolation has the smallest median error near the singular point among the tested interpolation methods, but it does not solve the problem in every case. It performs particularly well for nearly symmetric perturbations. For other deformations, it can create a flat region or fail when one of the perturbed surfaces has moved outside the comparison box. The experiment therefore motivates a method that treats the singular neighbourhood separately.
+
+The topology results support the same conclusion. Vertex interpolation retains the connectivity of its source mesh and cannot restore a singular connection that is absent from that mesh. SDF interpolation can change connectivity, but does not always recover the topology of the original singular surface.
+
+\section{Weighted Cone Patch}
+\label{sec:weighted-cone-patch}
+
+The local structure of many isolated singularities is close to a cone over a curve surrounding the singular point. This structure can be used to reconstruct the interior of a small neighbourhood from its boundary. The method tested in the report is called the weighted cone patch because the copies of the boundary curve are scaled according to the weights of the principal part.
+
+Let $F_0$ be the weighted-homogeneous principal part of $F$, with weights $w=(w_x,w_y,w_z)$. Define
+\[
+\Phi_t(x,y,z)=\big(t^{w_x}x,t^{w_y}y,t^{w_z}z\big),\qquad 0<t\le1.
+\]
+By weighted homogeneity,
+\[
+F_0(\Phi_t(p))=tF_0(p).
+\]
+Thus, the transformation maps the zero set of $F_0$ into itself and moves points towards the origin. For equal weights, this is ordinary uniform scaling. For the horn-shaped $A_2$ singularity, the $z$ coordinate contracts at a different rate from $x$ and $y$.
+
+\begin{definition}[Link of an isolated singularity]
+For a sufficiently small radius $r>0$, the link of the singularity is the intersection
+\[
+L_r=S_0\cap\partial B_r,
+\]
+where $B_r$ is a neighbourhood of the origin and $\partial B_r$ is its boundary. The link records how the surface meets the boundary of the neighbourhood.
+\end{definition}
+
+\begin{theorem}[Local conic structure]
+\label{thm:local-conic-structure}
+For a sufficiently small neighbourhood of an isolated real analytic hypersurface singularity, the germ of the zero set is locally homeomorphic to the cone over its link. In particular, the local model is obtained by joining the link to a common apex at the singular point \cite{bochnak1998real,milnor1968singular}.
+\end{theorem}
+
+The theorem explains why a correct mesh near the origin must join all components of the link at the singular point. The link itself may have more than one connected component. Its cone is nevertheless connected and contractible, so its Euler characteristic is one.
+
+\subsection{Construction of the patch}
+
+The algorithm starts with a Marching Cubes mesh of $S_0$. Triangles inside a small box around the singular point are removed. The boundary edges of the remaining mesh form one or more loops that approximate the link. Their vertices are projected onto the polynomial surface using Newton iteration. Weighted-scaled copies of the loops are then inserted at progressively smaller distances from the origin. The new rings are connected by triangles, and the final ring is joined to the singular point itself. If the link has multiple components, each component produces its own sequence of rings, but all sequences share the same apex.
+
+The patch therefore uses the boundary of the neighbourhood to reconstruct the local geometry. It also places the singular point explicitly into the mesh, rather than relying on the grid to sample it in a favourable configuration. The method requires the location of the singular point and the weights of a non-degenerate weighted-homogeneous principal part. The implementation described in the report estimates the weights from Taylor coefficients up to degree three. It therefore covers the ten tested surfaces but does not automatically handle examples whose principal part requires higher-order Taylor coefficients, such as $x^2+y^2+z^4$.
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\thesisimage{pictures/report/interp/interp_A1_1_direct_S0_zoom.png}{\linewidth}{3.4cm}{Marching Cubes mesh near the $A_1$ singular point.}
+\caption{Direct Marching Cubes extraction.}
+\label{fig:patch-mc}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\thesisimage{pictures/report/interp/interp_A1_1_singular_cone_zoom.png}{\linewidth}{3.4cm}{Weighted cone patch near the $A_1$ singular point.}
+\caption{Weighted cone patch.}
+\label{fig:patch-cone}
+\end{subfigure}
+\caption{Comparison of the original Marching Cubes mesh with the weighted cone patch. The slots can be replaced with the corresponding close-up figures from the report.}
+\label{fig:patch-comparison}
+\end{figure}
+
+\subsection{Reconstruction using only the two perturbed surfaces}
+
+The patch can also be combined with vertex interpolation. In this hybrid method, the interpolated mesh is used outside the singular neighbourhood, where the interpolation error is of second order. Inside the neighbourhood, the boundary loops of the interpolated mesh are joined to the origin using the weighted scaling. Unlike the patch applied directly to $F$, this version does not use the original polynomial inside the patch; it uses the singular point and the weights together with the boundary of the interpolated mesh.
+
+The radius of the patch neighbourhood must include the region where the two perturbed surfaces differ significantly. The report describes a resolution- and weight-dependent choice for this hybrid method. The exact radius used for the standalone patch should be checked against the implementation because the algorithm description and the later discussion of the horn-shaped example in the report give different radius prescriptions.
+
+\section{Results of the Weighted Cone Patch}
+\label{sec:cone-patch-results}
+
+At resolution $N=128$, the median local error near the origin decreases for all ten surfaces when the weighted cone patch is used. Table~\ref{tab:patch-representatives} lists the four representative cases. The full ten-surface median in the report decreases from $0.0021$ for direct Marching Cubes to $0.00055$ for the weighted cone patch, an improvement by a factor of approximately four.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{c l c c c}
+\toprule
+Type & Representative surface & Marching Cubes & Cone patch & Improvement \\
+\midrule
+$A_1$ & $x^2+y^2-z^2+xyz$ & 0.0014 & 0.00021 & $6.7\times$ \\
+$A_2$ & $x^2+y^2+z^3$ & 0.0021 & 0.00055 & $3.8\times$ \\
+$D_4$ & $x^2+y^3-3yz^2$ & 0.0027 & 0.00087 & $3.1\times$ \\
+$\widetilde E_6$ & $x^3+y^3+z^3$ & 0.0019 & 0.00028 & $6.8\times$ \\
+\bottomrule
+\end{tabular}
+\caption{Median local error near the singular point for the four representative surfaces at $N=128$.}
+\label{tab:patch-representatives}
+\end{table}
+
+The improvement is not limited to geometric error. At $N=128$, the direct Marching Cubes mesh has the correct local topology in 160 of the 200 runs. The weighted cone patch and the hybrid reconstruction have the correct topology in all 200 runs at this resolution. Across all three resolutions and all tested parameter values, the report records correct topology in all 600 standalone cone-patch runs and in 599 of the 600 hybrid runs.
+
+The largest topological improvements occur for the double cone and the three-line $D_4$ point. Marching Cubes can leave the two nappes of the double cone separate, or preserve the three branches of the $D_4$ surface as three disconnected components. The cone patch joins the components at the singular point, as required by the local conic structure. Away from the patch neighbourhood, the mesh is unchanged, so the improvement is concentrated where it is needed.
+
+\section{Limitations and Future Work}
+\label{sec:reconstruction-limitations}
+
+The weighted cone patch is not a general solution for every singular surface. The current implementation assumes that the singular point is known, isolated, and sufficiently separated from other singular points. It also assumes that the principal part is weighted homogeneous and non-degenerate away from the origin. Because the implementation uses Taylor coefficients only up to degree three, higher-order cases require extending the derivative information. Non-isolated singularities, such as curves of singular points, are outside the current method.
+
+There are several natural directions for further work. The singular-point search could be used to locate candidate patch centres automatically. The Taylor expansion could be extended beyond degree three to cover higher-order singularities. The ring construction could also be improved for unequal weights, where the scaled triangles may become long and thin. Finally, the Tjurina algebra provides a systematic way to select perturbation directions instead of relying only on a predefined list of polynomials.
+
+\section{Conclusion}
+\label{sec:overall-conclusion}
+
+This thesis has examined implicit surfaces with isolated singular points and the difficulties that these points create for polygonal reconstruction. The theoretical chapters introduced implicit representations, local singularity properties and common isosurface extraction methods. The experimental part then studied how selected singular surfaces change when their defining functions are perturbed.
+
+The perturbation study included ten surfaces from four singularity types and 144 pairs of original functions and perturbation directions. The measured convergence rates agreed with the stated weighted-scaling predictions in 253 of the 268 fitted cases. The remaining cases were associated with mixed deformation effects or with distances close to the numerical resolution of the measurement. The experiments also showed that the positive and negative sides of the same perturbation can produce different real singular-point configurations.
+
+The reconstruction study showed that averaging the two perturbed implicit functions recovers the original scalar field, but does not improve the mesh extracted from that field. Mesh and signed-distance interpolation improve the approximation away from the singular point, while their local error generally decreases at the same rate as the perturbed surfaces. The weighted cone patch addresses this limitation by rebuilding the singular neighbourhood from its boundary and the weighted scaling of the principal part. In the tested experiments, it reduced the local geometric error and recovered the expected local topology.
+
+The results are limited to isolated singularities whose principal weighted-homogeneous parts can be identified from the derivatives currently used by the implementation. The numerical measurements also depend on the parameter interval, grid resolution and tolerances used in the computations. Extending the method to higher-order principal parts, non-isolated singularities and nearby multiple singular points remains part of future work.

@@ -1,0 +1,181 @@
+\chapter{Experimental Results}
+\label{ch:results}
+
+This chapter presents the main results of the perturbation experiment. To keep the discussion focused, one representative surface is used for each of the four singularity types. The complete experiment still includes all ten surfaces, and the aggregate results are included so that the representative examples are not treated as the only evidence. In particular, the two real forms of the $A_2$ and $D_4$ types are discussed separately where their geometry changes the outcome.
+
+\section{Representative Surfaces}
+\label{sec:representative-surfaces}
+
+The four representatives and their local data are listed in Table~\ref{tab:representative-data}. The weights describe the principal weighted-homogeneous part, while the Tjurina basis describes the first-order perturbation directions that can change the singularity.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{c l c c l}
+\toprule
+Type & Representative $F$ & $\mu$ & Weights & Basis of $T_F$ \\
+\midrule
+$A_1$ & $x^2+y^2-z^2+xyz$ & 1 & $(\frac12,\frac12,\frac12)$ & $\{1\}$ \\
+$A_2$ & $x^2+y^2+z^3$ & 2 & $(\frac12,\frac12,\frac13)$ & $\{1,z\}$ \\
+$D_4$ & $x^2+y^3-3yz^2$ & 4 & $(\frac12,\frac13,\frac13)$ & $\{1,y,z,z^2\}$ \\
+$\widetilde E_6$ & $x^3+y^3+z^3$ & 8 & $(\frac13,\frac13,\frac13)$ & $\{1,x,y,z,xy,xz,yz,xyz\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Local data for the four representative surfaces.}
+\label{tab:representative-data}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\thesisimage{pictures/report/exact/exact_A1_k0.png}{\linewidth}{3.2cm}{Slice through the $A_1$ double point.}
+\caption{The $A_1$ representative.}
+\label{fig:result-A1}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\thesisimage{pictures/report/exact/exact_A2a_k0.png}{\linewidth}{3.2cm}{Slice through the horn-shaped $A_2$ point.}
+\caption{The horn-shaped $A_2$ representative.}
+\label{fig:result-A2}
+\end{subfigure}
+\vspace{0.5cm}
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\thesisimage{pictures/report/exact/exact_D4b_k0.png}{\linewidth}{3.2cm}{Slice through the $D_4$ point with three real lines.}
+\caption{The three-line $D_4$ representative.}
+\label{fig:result-D4}
+\end{subfigure}
+\hfill
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\thesisimage{pictures/report/exact/exact_E6a_k0.png}{\linewidth}{3.2cm}{Slice through the Fermat cubic cone.}
+\caption{The $\widetilde E_6$ representative.}
+\label{fig:result-E6}
+\end{subfigure}
+\caption{Representative singular surfaces at $k=0$. The image slots can be replaced with the corresponding exact slices from the experimental report.}
+\label{fig:four-representatives}
+\end{figure}
+
+\subsection{The $A_1$ double point}
+
+The first representative is
+\[
+F(x,y,z)=x^2+y^2-z^2+xyz.
+\]
+Its quadratic part is $x^2+y^2-z^2$, and the Hessian at the origin is non-degenerate. By the Morse lemma, the higher-order term does not change the local type, so the origin is an $A_1$ singularity with Milnor number $\mu=1$.
+
+The Tjurina algebra has basis $\{1\}$. Therefore, constant perturbations are the only first-order directions that change the singularity. This is reflected in the measured rates. For $G=1$, the double cone is replaced by a hyperboloid and the distance to the original tip is proportional to $\sqrt{|k|}$. The measured exponent is $0.500$ for both signs of $k$. For linear perturbations, the origin remains on the surface but becomes regular; all tested linear directions have measured exponent close to $1$. Perturbations of order two or higher keep the origin singular and also produce rates close to $1$.
+
+No tested perturbation creates additional singular points near the origin. This is consistent with the Milnor number being one. The real geometry is nevertheless important for extraction: the direct Marching Cubes mesh can leave the two nappes of the double cone disconnected at the grid scale.
+
+\subsection{The horn-shaped $A_2$ cusp}
+
+The second representative is
+\[
+F(x,y,z)=x^2+y^2+z^3.
+\]
+Its real zero set is a horn ending at the origin. The weights are $(1/2,1/2,1/3)$, and the Tjurina basis is $\{1,z\}$. The constant and the $z$ direction are essential; the $x$ and $y$ directions are inessential to first order.
+
+For $G=1$, the measured rates are $0.341$ for $k<0$ and $0.333$ for $k>0$, in agreement with the predicted interval $[1/3,1/2]$. The essential perturbation $G=z$ gives different rates on the two sides: $0.500$ for negative $k$ and $0.739$ for positive $k$. Both values are within the predicted range $[1/2,3/4]$. This is an example of why the two signs of the parameter must be analysed separately.
+
+An inessential perturbation such as $G=x$ has a measured exponent of approximately $0.660$. Although its first-order class in the Tjurina algebra is zero, the perturbation still has a second-order geometric effect. Completing the square produces a shift together with a thin feature near the tip. Marching Cubes does not resolve this feature at the tested grid resolutions; the reported extraction error is approximately $0.0201$ for $G=x$. This result shows that an inessential first-order direction can still matter in a numerical reconstruction.
+
+\subsection{The $D_4$ point with three real lines}
+
+The selected $D_4$ representative is
+\[
+F(x,y,z)=x^2+y^3-3yz^2.
+\]
+The cubic part factors into three distinct real lines in the plane $x=0$. Its weights are $(1/2,1/3,1/3)$, its Milnor number is four, and the Tjurina basis is $\{1,y,z,z^2\}$.
+
+For the constant perturbation $G=1$, the measured rates are $0.332$ and $0.333$ for the two signs of $k$. Essential linear perturbations have rates close to $0.5$. The inessential direction $G=x$ gives a measured rate near $0.676$ because a first-order shift and a second-order change are both visible over the fitted parameter range.
+
+The perturbation $G=y$ illustrates the creation of singular points. For $k>0$, two additional ordinary double points appear, while for $k<0$ none are found. Their distance from the origin is proportional to $|k|^{1/2}$, so their movement exponent is $\gamma=0.50$. The two new points are not generally grid nodes, and the direct Marching Cubes mesh can pass near them without representing their singular character. In addition, the three real branches of the unperturbed $D_4$ point may remain separated in the extracted mesh, even though they meet at the singular point in the exact surface.
+
+The other tested $D_4$ representative, $x^2+y^3+z^3$, has only one real line in its cubic cross-section. It has the same complex singularity type but a different real geometry. This difference is important when interpreting the number of visible branches and the topology of the extracted mesh.
+
+\subsection{The homogeneous cubic cone $\widetilde E_6$}
+
+The fourth representative is the Fermat cubic cone
+\[
+F(x,y,z)=x^3+y^3+z^3.
+\]
+It is homogeneous of degree three, so its weights are $(1/3,1/3,1/3)$. Its Milnor number is eight, and the Tjurina basis contains all square-free monomials in the three variables.
+
+The constant perturbation $G=1$ gives the measured exponent $0.333$ on both sides. Every tested linear perturbation is essential and gives an exponent close to $0.5$. Perturbations of order two and three give rates close to $1$.
+
+The direction of a linear perturbation also determines whether new singular points appear. For $G=x+y$, two new $A_2$ singular points are found for $k<0$ and none for $k>0$. They approach the origin with exponent $\gamma=0.50$. A balanced direction, approximately $G=x+y+1.5874z$, instead creates two ordinary double points for $k<0$, also with exponent $\gamma=0.50$. A quadratic perturbation such as $G=x^2+y^2-z^2$ makes the origin an $A_1$ point and creates two further $A_1$ points moving linearly towards the origin.
+
+The three other cubic cones have the same weights and Milnor number, but the mixed terms and coefficients can change the particular directions in which new singular points appear. This is one reason the thesis retains an aggregate view of all four cones instead of assuming that the Fermat example covers every case.
+
+\section{Comparison Across All Ten Surfaces}
+\label{sec:group-comparison}
+
+The four representatives show the main mechanisms, but the full set of ten surfaces contains five groups of real geometric behaviour. In particular, the $A_2$ surfaces separate into horn-shaped and saddle-shaped real forms. The measured rates in Table~\ref{tab:group-rates} summarise the typical values for each group. The entries are representative rates rather than exact universal laws.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+Group & $G=1$ & Essential linear $G$ & Inessential linear $G$ & Order $\ge2$ \\
+\midrule
+Cubic cones ($\widetilde E_6$) & $1/3$ & $1/2$ & -- & $1$ \\
+Double point ($A_1$) & $1/2$ & -- & $1$ & $1$ \\
+Horn cusps ($A_2$) & $1/3$ & $1/2$ or $3/4$ & about $2/3$ (spike) & $1$ \\
+Saddle cusp ($A_2$) & $1/2$ & about $3/4$ & about $0.93$ & $1$ \\
+$D_4$ surfaces & $1/3$ & $1/2$ & $0.68$--$0.76$ & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{Typical measured convergence rates for the five real-geometric groups. Where the two signs differ, both behaviours are indicated in the text.}
+\label{tab:group-rates}
+\end{table}
+
+The results show that the order of the perturbation is not enough to predict the rate on its own. The local weights and the essential part of the perturbation also matter. In particular, a perturbation can contain both an essential part and an inessential part. Over the finite parameter interval used in the experiment, both effects may contribute to the fitted slope.
+
+\section{Agreement with the Scaling Predictions}
+\label{sec:prediction-agreement}
+
+There are 268 fitted rates after excluding the control perturbations $G=F$. Under the stated agreement criterion, 253 rates have confidence intervals that intersect the predicted range widened by $0.02$. The remaining fifteen cases fall into two main categories.
+
+Ten cases combine two effects. The essential part deforms the surface at a rate close to $|k|^{3/4}$, while an inessential part produces a shift of order $|k|$. Since the experiment fits over $10^{-4}\le |k|\le10^{-2}$, both effects can be visible and the log--log plot may not be a straight line. The fitted slopes, approximately $0.77$ to $0.88$, lie between the two expected rates. The narrow confidence intervals describe the scatter of the measured points; they do not prove that a single power law holds over all smaller values of $k$.
+
+The other five cases occur on the two $D_4$ surfaces, where the geometric deformation is at or below the numerical resolution of the distance calculation. The measured distance levels off near $1.5\cdot10^{-4}$. In these cases, the fitted exponents between approximately $0.17$ and $0.63$ describe the numerical floor rather than the true asymptotic behaviour of the surfaces.
+
+A separate limitation affects the stationary-point search. For some perturbations with $G=xy$, a second stationary point lies extremely close to the origin and the value of $H_k$ there is far below the numerical tolerance. It may therefore be grouped with the original point or classified as singular for only some parameter values. The report indicates that these points do not exactly lie on the perturbed surface. This limitation is relevant when interpreting individual singular-point counts, even though the total stationary-point multiplicity checks remained consistent.
+
+\section{Marching Cubes Near Singular Points}
+\label{sec:mc-singularity-results}
+
+Away from singular points, the median Marching Cubes extraction error decreases approximately by a factor of two when the grid spacing is halved. This is consistent with first-order geometric convergence for the tested data. Near singular points, two specific problems occur.
+
+First, thin parts of a surface can be missed completely. The narrow spike created by an inessential perturbation of the horn-shaped $A_2$ surface is not represented by the mesh at any tested resolution. In this situation, measuring only from mesh vertices to the exact surface would not detect the missing part. The reverse direction, from the surface to the mesh, is needed to reveal it.
+
+Second, singular points that do not coincide with grid nodes are not explicitly represented in the mesh. The grid may sample the surrounding surface accurately enough to create nearby triangles, but those triangles can make the singular neighbourhood appear smooth. The two additional double points created by the balanced perturbation of the Fermat cone provide an example: at the coarsest grid they can lie approximately half a cell away from the extracted mesh.
+
+Table~\ref{tab:mc-grid-errors} gives the median extraction errors for the four representative surfaces. The additional $A_2$ and $D_4$ real forms are discussed in the text and retained in the complete surface list in Chapter~\ref{ch:perturbation}; the table therefore stays focused on one representative of each singularity type.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{l c c c c}
+\toprule
+Type and representative form & $N=32$ & $N=64$ & $N=128$ & Observed order \\
+\midrule
+$A_1$: $x^2+y^2-z^2+xyz$ & 0.00555 & 0.00276 & 0.00139 & 0.99 \\
+$A_2$: $x^2+y^2+z^3$ & 0.00798 & 0.00411 & 0.00211 & 0.96 \\
+$D_4$: $x^2+y^3-3yz^2$ & 0.0109 & 0.00537 & 0.00234 & 1.20 \\
+$\widetilde E_6$: $x^3+y^3+z^3$ & 0.00718 & 0.00352 & 0.00169 & 1.06 \\
+\bottomrule
+\end{tabular}
+\caption{Median Marching Cubes extraction errors for selected surfaces. The reported errors are numerical estimates over the perturbations and sampled parameter values.}
+\label{tab:mc-grid-errors}
+\end{table}
+
+The $A_2$ saddle and the one-real-line $D_4$ form are not included as separate rows, but their different real geometry is discussed above and all ten defining polynomials remain listed in Chapter~\ref{ch:perturbation}. This keeps the numerical comparison to four representative rows without hiding the main geometric differences.
+
+\section{Summary}
+
+The perturbation results support three main observations. First, the convergence rate depends on the weighted structure of the original singularity and on the essential part of the perturbation, not only on the ordinary polynomial degree. Second, the positive and negative sides of the same perturbation can create different real singular-point configurations. Third, Marching Cubes can approximate the surface well away from the singular point while still missing a thin feature or reconstructing the wrong local topology. These observations motivate the reconstruction methods studied in the next chapter.

@@ -1,0 +1,222 @@
+\chapter{Perturbations of Singular Implicit Surfaces}
+\label{ch:perturbation}
+\label{ch:theory} % compatibility label used by the existing introduction
+
+This chapter introduces the family of surfaces used in the experiments and explains how its behaviour is measured. The aim is to connect the local mathematical properties of a singular point with the numerical results presented in Chapter~\ref{ch:results}. We consider polynomial surfaces because their derivatives and local algebraic properties can be evaluated directly.
+
+\section{The Perturbation Family}
+\label{sec:perturbation-family}
+
+Let $F:\mathbb{R}^3\to\mathbb{R}$ be a polynomial whose zero set contains an isolated singular point at the origin. We denote this point by $P=(0,0,0)$ and consider a second polynomial $G$ as a perturbation direction. The perturbed function and its zero set are
+\begin{equation}
+    H_k=F+kG,\qquad S_k=\{p\in\mathbb{R}^3:H_k(p)=0\},
+    \label{eq:perturbed-family}
+\end{equation}
+where $k\in\mathbb{R}$ is a small parameter. At $k=0$, the original singular surface is recovered: $S_0=\{F=0\}$. The positive and negative values of $k$ are considered separately because the two sides of the family may have different real geometry.
+
+\begin{definition}[Isolated singular point]
+Let $F$ be differentiable on a neighbourhood of $P\in\mathbb{R}^3$. A point $P$ is a singular point of the zero set $S=\{F=0\}$ if
+\[
+F(P)=0,\qquad \nabla F(P)=0.
+\]
+The singular point is isolated if there is a neighbourhood $U$ of $P$ in which no other point satisfies both conditions.
+\end{definition}
+
+The following observation determines what happens to the original point under the perturbation.
+
+\begin{proposition}[Behaviour of the original point]
+\label{prop:origin-under-perturbation}
+Suppose that $F(P)=0$ and $\nabla F(P)=0$. For every $k\ne0$:
+\begin{enumerate}
+    \item if $G(P)\ne0$, then $P\notin S_k$;
+    \item if $G(P)=0$ and $\nabla G(P)\ne0$, then $P\in S_k$ and is a regular point of $S_k$;
+    \item if $G(P)=0$ and $\nabla G(P)=0$, then $P$ remains singular on $S_k$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+At the origin, equation~\eqref{eq:perturbed-family} gives
+\[
+H_k(P)=F(P)+kG(P)=kG(P),
+\]
+and
+\[
+\nabla H_k(P)=\nabla F(P)+k\nabla G(P)=k\nabla G(P).
+\]
+The three cases follow directly from the definition of a regular and a singular point.
+\end{proof}
+
+For a polynomial $G$, the first nonzero homogeneous part determines its order at the origin. A constant perturbation has order zero and removes $P$ from the zero set. A nonzero linear perturbation has order one and makes $P$ regular. A perturbation of order at least two leaves $P$ singular. This statement concerns the point $P$ itself; it does not rule out the creation of other singular points close to it.
+
+\begin{remark}
+If the Hessian of $H_k$ at a persistent singular point is invertible, the critical point is non-degenerate and is locally described by the Morse lemma. In three variables, the signature of the quadratic form determines the real zero set. An indefinite form gives a double-cone type zero set, while a definite form has an isolated real zero. Thus, Hessian corank zero identifies a non-degenerate critical point, but the real shape must also be described using the signs of its eigenvalues.
+\end{remark}
+
+\section{Local Invariants and Singularity Types}
+\label{sec:local-invariants}
+
+The experiments use four classes of isolated singular points. Their labels refer to the local algebraic type, while the signs and coefficients in the defining polynomial determine how each type appears over the real numbers. Normal forms and the associated local algebras are standard tools in singularity theory \cite{arnold2012singularities,greuel2007introduction}.
+
+\begin{definition}[Milnor number]
+Let $F$ be a holomorphic function germ at the origin with an isolated critical point. Its Milnor number is
+\[
+\mu(F,0)=\dim_{\mathbb{C}}\frac{\mathbb{C}\{x,y,z\}}
+{(\partial_xF,\partial_yF,\partial_zF)},
+\]
+where $\mathbb{C}\{x,y,z\}$ denotes the ring of convergent power series at the origin. For a real polynomial, the definition is applied to its complexification.
+\end{definition}
+
+The Milnor number measures the algebraic multiplicity of the isolated critical point. For example, if $F=x^2+y^2+z^3$, its partial derivatives are $2x$, $2y$ and $3z^2$. The quotient is spanned by $1$ and $z$, so $\mu=2$. Under a sufficiently small deformation, the total multiplicity of the nearby complex critical points is conserved, provided the critical points remain in a suitable neighbourhood. A critical point of $H_k$ is a singular point of the perturbed surface only if it is real and also satisfies $H_k=0$. The Milnor number therefore constrains the possible number of singular points, but does not by itself determine which critical points lie on the zero set \cite{milnor1968singular}.
+
+\begin{definition}[Tjurina algebra and essential perturbation]
+The Tjurina algebra of the hypersurface germ defined by $F$ is
+\[
+T_F=\frac{\mathbb{C}\{x,y,z\}}
+{(F,\partial_xF,\partial_yF,\partial_zF)}.
+\]
+The class $[G]$ of a perturbation $G$ in this quotient is its essential part. If $[G]=0$, the perturbation is called inessential to first order. If $[G]\ne0$, it represents a nonzero first-order deformation direction.
+\end{definition}
+
+The quotient identifies perturbations that differ by combinations of the defining equation and its partial derivatives. These terms correspond, to first order, to a change of local coordinates or multiplication of the equation by a non-vanishing factor. The quotient therefore separates genuine first-order changes from perturbations that only move or stretch the surface. This interpretation is standard in the deformation theory of hypersurface singularities \cite{greuel2007introduction}.
+
+For the four representatives used later, the report gives the following bases of the Tjurina algebras:
+\begin{center}
+\small
+\begin{tabular}{c l l c}
+\toprule
+Type & Representative $F$ & Basis of $T_F$ & $\mu$ \\
+\midrule
+$A_1$ & $x^2+y^2-z^2+xyz$ & $\{1\}$ & 1 \\
+$A_2$ & $x^2+y^2+z^3$ & $\{1,z\}$ & 2 \\
+$D_4$ & $x^2+y^3-3yz^2$ & $\{1,y,z,z^2\}$ & 4 \\
+$\widetilde E_6$ & $x^3+y^3+z^3$ & $\{1,x,y,z,xy,xz,yz,xyz\}$ & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These bases explain why the same perturbation can have a different effect on different surfaces. For example, a linear perturbation is inessential for the $A_1$ representative, whereas all three coordinate directions are essential for the homogeneous cubic cone. The Tjurina algebra is therefore used together with the order of $G$ when interpreting the measured rates.
+
+\section{Weighted Scaling and Convergence Rates}
+\label{sec:weighted-scaling}
+
+The distance between the perturbed surface and the original surface is expected to decrease as $k$ approaches zero. We describe this behaviour by an exponent $\alpha$:
+\begin{equation}
+    d(k)\approx C|k|^\alpha,
+    \label{eq:distance-rate}
+\end{equation}
+where $C$ is a positive constant. A larger value of $\alpha$ means faster convergence as $k\to0$. The rate of a singular point $q(k)$ approaching the origin is described in the same way by $\|q(k)\|\approx c|k|^\gamma$.
+
+Some singularities have variables that enter with different powers. Weighted coordinates are useful in these cases.
+
+\begin{definition}[Weighted-homogeneous polynomial]
+Let $w=(w_x,w_y,w_z)$ be a triple of positive real numbers. The weighted degree of the monomial $x^ay^bz^c$ is
+\[
+d_w(x^ay^bz^c)=aw_x+bw_y+cw_z.
+\]
+A polynomial $F_0$ is weighted homogeneous of weighted degree one if
+\[
+F_0(t^{w_x}x,t^{w_y}y,t^{w_z}z)=tF_0(x,y,z)
+\]
+for all $t>0$. This weighted structure is central to the study of quasihomogeneous singularities \cite{saito1971quasihomogene,arnold2012singularities}.
+\end{definition}
+
+For example, the polynomial $x^2+y^2+z^3$ has weights
+\[
+w=\left(\frac12,\frac12,\frac13\right),
+\]
+because each of its three monomials has weighted degree one. The weights of the representatives are summarised below.
+\begin{center}
+\small
+\begin{tabular}{l c}
+\toprule
+Leading weighted-homogeneous part $F_0$ & Weights $w$ \\
+\midrule
+$x^2+y^2-z^2$ & $(\frac12,\frac12,\frac12)$ \\
+$x^2\pm y^2+z^3$ & $(\frac12,\frac12,\frac13)$ \\
+$x^2+y^3+z^2$ & $(\frac12,\frac13,\frac12)$ \\
+$x^2+y^3+z^3$ and $x^2+y^3-3yz^2$ & $(\frac12,\frac13,\frac13)$ \\
+Homogeneous cubic cones & $(\frac13,\frac13,\frac13)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $d_w(G)$ be the smallest weighted degree among the monomials of $G$. Near the origin, the leading part of $F$ has size comparable to $t$, while the perturbation has size comparable to $|k|t^{d_w(G)}$ under the weighted scaling. Balancing these contributions gives
+\[
+t\asymp |k|t^{d_w(G)},\qquad
+ t\asymp |k|^{1/(1-d_w(G))}
+\]
+when $d_w(G)<1$. The coordinate lengths then scale as $t^{w_x}$, $t^{w_y}$ and $t^{w_z}$. This leads to the estimate
+\begin{equation}
+\alpha\in\left[
+\min\left(1,\frac{w_{\min}}{1-d_w(G)}\right),
+\min\left(1,\frac{w_{\max}}{1-d_w(G)}\right)
+\right],
+\label{eq:weighted-alpha-estimate}
+\end{equation}
+where $w_{\min}$ and $w_{\max}$ are the smallest and largest weights. When $d_w(G)\ge1$, the estimate used in the experiments is $\alpha=1$.
+
+\begin{remark}
+Equation~\eqref{eq:weighted-alpha-estimate} is a scaling estimate, not a general theorem guaranteeing that every measured exponent lies in the stated interval. The real geometry, the sign of $k$, and the range of parameter values used in the fit can affect the observed slope. The estimate is therefore compared with numerical measurements rather than treated as a proof of the measured rate.
+\end{remark}
+
+For the $A_2$ example $F=x^2+y^2+z^3$, the perturbation $G=1$ has $d_w(G)=0$, which gives the predicted interval $[1/3,1/2]$. For $G=z$, the weighted degree is $1/3$ and the predicted interval is $[1/2,3/4]$. For a homogeneous cubic cone, all weights equal $1/3$; a perturbation whose lowest ordinary degree is $m<3$ gives the estimate $\alpha=1/(3-m)$.
+
+\section{Experimental Design and Numerical Measurements}
+\label{sec:experimental-design}
+
+The experiments contain ten reference surfaces and four singularity types. The full set is listed in Table~\ref{tab:all-tested-surfaces}. The four surfaces used as the main examples in Chapter~\ref{ch:results} are marked as representatives. The other six surfaces are retained in the aggregate comparisons, because they show whether the same behaviour persists under changes of signs and coefficients.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{c l l}
+\toprule
+Type & Defining polynomial $F$ & Role in the thesis \\
+\midrule
+$A_1$ & $x^2+y^2-z^2+xyz$ & Representative \\
+$A_2$ & $x^2+y^2+z^3$ & Representative (horn) \\
+$A_2$ & $x^2-y^2+z^3$ & Additional real form (saddle) \\
+$A_2$ & $x^3+y^3+z^2+x^2$ & Additional example \\
+$D_4$ & $x^2+y^3+z^3$ & Additional real form (one real line) \\
+$D_4$ & $x^2+y^3-3yz^2$ & Representative (three real lines) \\
+$\widetilde E_6$ & $x^3+y^3+z^3$ & Representative \\
+$\widetilde E_6$ & $x^3+y^3-z^3$ & Additional example \\
+$\widetilde E_6$ & $x^3+y^3+z^3+xyz$ & Additional example \\
+$\widetilde E_6$ & $x^3+2y^3+3z^3+2xyz$ & Additional example \\
+\bottomrule
+\end{tabular}
+\caption{The ten surfaces included in the perturbation experiment.}
+\label{tab:all-tested-surfaces}
+\end{table}
+
+Each surface was combined with the same thirteen perturbations,
+\[
+1,\ x,\ y,\ z,\ x+y,\ x+z,\ x+y+z,\ 2x-y+3z,\ x^2,\ x^2+y^2-z^2,\ xy,\ x^3,\ x^2y+y^2z+z^2x,
+\]
+and with $G=F$, which is a control because $H_k=(1+k)F$ has the same zero set for $k\ne-1$. Each of the four homogeneous cubic cones was also combined with one additional balanced linear perturbation found by a direction search. This gives 144 pairs $(F,G)$.
+
+For each pair, the surface was evaluated at eighteen nonzero parameter values, nine negative and nine positive. Their absolute values ranged from $10^{-4}$ to $10^{-2}$. The reference surface $S_0$ was evaluated on the same three grids. The grid domain was $[-0.4,0.4]^3$, with resolutions $N=32$, $64$ and $128$ and corresponding spacings $h=0.025$, $0.0125$ and $0.00625$.
+
+The geometric comparison is made in the box $Q=[-0.18,0.18]^3$ around the origin. We use the following two-sided distance:
+\begin{equation}
+ d_Q(S_k,S_0)=\max\left\{
+ \sup_{p\in S_k\cap Q}\operatorname{dist}(p,S_0),\
+ \sup_{p\in S_0\cap Q}\operatorname{dist}(p,S_k)
+ \right\}.
+ \label{eq:local-two-sided-distance}
+\end{equation}
+Points are restricted to $Q$, but their distances are measured to the complete other surface. This avoids introducing an artificial distance at the boundary of the comparison box. The quantity in~\eqref{eq:local-two-sided-distance} is a local, two-sided Hausdorff-type measure rather than the Hausdorff distance between the two globally restricted sets.
+
+\begin{definition}[Measured convergence rate]
+For a fixed sign of $k$, the measured convergence rate $\alpha$ is the slope obtained by fitting
+\[
+\log d_Q(S_k,S_0)=\log C+\alpha\log|k|
+\]
+to the computed distance values. The negative and positive sides are fitted separately.
+\end{definition}
+
+The distances are numerical estimates. Surface points are generated from Marching Cubes meshes and projected towards the polynomial zero sets using Newton iteration. Additional samples and stationary points are included, and closest-point equations are solved numerically. The term \emph{reference surface} is therefore used for the polynomial surface against which the mesh is measured; it does not mean that every distance was obtained by a closed-form analytic calculation.
+
+The fitted exponents are computed by least squares in logarithmic coordinates, with 95\% Student-$t$ confidence intervals. A rate is counted as agreeing with the scaling prediction when its confidence interval intersects the predicted interval after that interval has been widened by $0.02$. Under this criterion, 253 of the 268 fitted rates agree. The remaining fifteen cases are discussed in Chapter~\ref{ch:results}. The control $G=F$ gives $S_k=S_0$ and is not assigned a finite convergence rate, which is why the total number of fitted rates is smaller than twice the number of perturbation pairs.
+
+The numerical stationary-point calculations were also checked against the expected Milnor-number multiplicities. The reported totals were consistent in all 2592 tested parameter cases. This is a numerical consistency check of the computation, not a substitute for a proof of the conservation of number.

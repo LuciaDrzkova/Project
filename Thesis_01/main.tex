@@ -282,7 +282,8 @@ Let $f(x,y,z)$ be a differentiable scalar field. The gradient of $f$ is
 \end{definition}
 
 \begin{theorem}%[Surface Normal]
-If $\nabla f(p) \neq 0$, then the unit normal vector to the implicit surface at $p$ is
+    \label{thm:surface-normal}
+If $\nabla f(p) \neq 0$, then one choice of unit normal vector to the implicit surface at $p$ is
 \[
 \mathbf{n}(p) = \frac{\nabla f(p)}{\|\nabla f(p)\|}.
 \]
@@ -341,24 +342,38 @@ If $f$ is continuously differentiable and $0$ is a regular value of $f$, then th
 
 This result ensures that, under regularity conditions, implicit surfaces behave as smooth geometric objects with well-defined local structure. The following section investigates what happens when this regularity fails.
 
+
 \section{Singularities of Implicit Surfaces}
 \label{sec:singularities}
 
-Recall that a point $p$ on an implicit surface $S=\{p \mid f(p)=0\}$ is \emph{singular} if $\nabla f(p) = 0$ (Definition~\ref{def:regular-singular}). By Theorem~\ref{thm:manifold}, singular points are precisely those where $S$ may fail to be locally manifold-like, since the surface normal and tangent plane are no longer well-defined there. We now study the geometric and numerical consequences of this condition systematically.
+Recall that a point $p$ on an implicit surface $S=\{p\mid f(p)=0\}$
+is \emph{singular} if $\nabla f(p)=0$
+(Definition~\ref{def:regular-singular}). At such points the usual
+condition for local smoothness fails, and the surface may exhibit
+different geometric and topological behaviour. We now introduce the
+main concepts needed to describe these singularities.
 
 \subsection{Isolated and Non-Isolated Singular Points}
 \label{sec:isolated}
 
-Singular points do not have to be single points. They can also form whole curves on the surface, and the two situations behave very differently, both in theory and in numerical computation.
+Singular points may occur individually or form entire curves on a
+surface. These two situations are important because their local
+geometric behaviour can differ significantly.
 
 \begin{definition}
 \label{def:isolated}
-A singular point $p$ of the implicit surface $S=\{f=0\}$ is called \emph{isolated} if there is a neighbourhood $U$ of $p$ such that $p$ is the only singular point of $S$ in $U$.
+A singular point $p$ of the implicit surface $S=\{f=0\}$ is called
+\emph{isolated} if there is a neighbourhood $U$ of $p$ such that $p$
+is the only singular point of $S$ in $U$.
 \end{definition}
 
-The apex of the cone in Figure~\ref{fig:cone} is isolated, since the gradient $\nabla f=(-2x,2y,2z)$ vanishes only at the origin. A standard example of a non-isolated singularity is the Whitney umbrella $f(x,y,z)=x^2-y^2z$ \cite{umehara2022differential}. Its gradient $(2x,-2yz,-y^2)$ vanishes on the whole $z$-axis, and every point of the axis lies on the surface, so the surface is singular along a line. In this thesis we work only with isolated singular points.
+The apex of the cone in Figure~\ref{fig:cone} is isolated, since
+$\nabla f=(-2x,2y,2z)$ vanishes only at the origin. In contrast,
+the Whitney umbrella $f(x,y,z)=x^2-y^2z$ has a non-isolated
+singularity along the $z$-axis, where its gradient $(2x,-2yz,-y^2)$ vanishes \cite{umehara2022differential}.
 
-The local shape of a surface near a singular point is described, as a first approximation, by the lowest-order terms of $f$.
+The local shape of a surface near a singular point is described, as a first
+approximation, by the lowest-order terms of $f$.
 
 \begin{definition}
 \label{def:tangent-cone}
@@ -366,28 +381,75 @@ Let $f$ be a polynomial with $f(p)=0$ and write
 \[
 f(p+u)=f_m(u)+f_{m+1}(u)+\dots,
 \]
-where $f_j$ is a homogeneous polynomial of degree $j$ and $f_m\neq0$. The number $m$ is called the \emph{multiplicity} of $f$ at $p$, and the zero set $\{u\in\mathbb{R}^3 \mid f_m(u)=0\}$ is called the \emph{tangent cone} of $S$ at $p$ \cite{dimca1992singularities}.
+where $f_j$ is a homogeneous polynomial of degree $j$ and $f_m\neq0$.
+The number $m$ is called the \emph{multiplicity} of $f$ at $p$, and the
+zero set $\{u\in\mathbb{R}^3\mid f_m(u)=0\}$ is called the
+\emph{tangent cone} of $S$ at $p$ \cite{dimca1992singularities}.
 \end{definition}
 
-A point is regular exactly when $m=1$, and then the tangent cone is the tangent plane. At a singular point $m\ge2$, which is the higher algebraic multiplicity mentioned in the previous section. For the cone $f=-x^2+y^2+z^2$ the tangent cone is the surface itself. For $f=x^2+y^2+z^3$ the tangent cone is $\{x^2+y^2=0\}$, which in $\mathbb{R}^3$ is only the $z$-axis and says nothing about the actual shape of the surface, a thin horn (Chapter~\ref{ch:experiments}). For such surfaces the ordinary degree has to be replaced by a weighted degree (Definition~\ref{def:quasihomogeneous}).
+For the given defining polynomial, a point is regular exactly when
+$m=1$, in which case the tangent cone is the tangent plane.
+At a singular point $m\geq2$. For the cone
+$f=-x^2+y^2+z^2$, the tangent cone is the surface itself.
+For $f=x^2+y^2+z^3$ the tangent cone is $\{x^2+y^2=0\}$, which in $\mathbb{R}^3$ is only the $z$-axis and does not describe the actual shape of the surface, a thin horn ending at the origin. 
+
+To describe different scaling behaviours of the variables, we use
+the concept of weighted homogeneity.
+
+\begin{definition}
+\label{def:quasihomogeneous}
+A polynomial $F$ is \emph{quasi-homogeneous} (or weighted homogeneous)
+with weights $w=(w_x,w_y,w_z)$, where $w_x,w_y,w_z>0$, if
+\[
+F(t^{w_x}x,t^{w_y}y,t^{w_z}z)=tF(x,y,z)
+\qquad\text{for all }t>0.
+\]
+The weighted degree of a monomial $x^ay^bz^c$ is
+\[
+d_w(x^ay^bz^c)=aw_x+bw_y+cw_z.
+\]
+Thus, all monomials of a quasi-homogeneous polynomial have weighted
+degree $1$.
+\end{definition}
+
+For example, $x^2+y^2+z^3$ is quasi-homogeneous with weights
+$(\frac12,\frac12,\frac13)$. These weights provide a more accurate
+description of its local scaling than ordinary polynomial degree.
+
 
 \subsection{Non-Degenerate Singular Points and the Morse Lemma}
 
-The Morse lemma describes the local behaviour of a smooth function near a non-degenerate critical point. A point $P$ is a critical point of a function $F$ if $\nabla F(P)=0$. It is called \emph{non-degenerate} if its Hessian matrix is invertible, that is,
+The Morse lemma describes the local behaviour of a smooth function near a
+non-degenerate critical point. A point $P$ is a critical point of a function
+$F$ if $\nabla F(P)=0$. It is called \emph{non-degenerate} if its Hessian
+matrix is invertible, that is,
 \[
-\det(\operatorname{Hess}F(P))\neq 0.
+\det(\operatorname{Hess}F(P))\neq0.
 \]
 
 \begin{theorem}[Morse lemma \cite{milnor1963morse}]
 \label{thm:morse}
-Let $F:U\to\mathbb R$ be a smooth function, where $U\subseteq\mathbb R^n$ is an open set, and let $P\in U$ be a non-degenerate critical point of $F$. Then there exists a local coordinate system $(u_1,\dots,u_n)$ centered at $P$ in which
+Let $F:U\to\mathbb{R}$ be a smooth function, where
+$U\subseteq\mathbb{R}^n$ is an open set, and let $P\in U$ be a
+non-degenerate critical point of $F$. Then there exists a local coordinate
+system $(u_1,\dots,u_n)$ centred at $P$ in which
 \[
-F=F(P)-u_1^2-\cdots-u_\lambda^2+u_{\lambda+1}^2+\cdots+u_n^2,
+F=F(P)-u_1^2-\cdots-u_\lambda^2
++u_{\lambda+1}^2+\cdots+u_n^2,
 \]
-where $\lambda$ is the number of negative eigenvalues of the Hessian of $F$ at $P$, counted with multiplicity.
+where $\lambda$ is the number of negative eigenvalues of the Hessian
+of $F$ at $P$, counted with multiplicity.
 \end{theorem}
 
-In other words, near a non-degenerate critical point the function can be represented by a quadratic expression after a suitable change of coordinates, and the signs of the quadratic terms are determined by the Hessian. For a surface $\{F=0\}$ in $\mathbb{R}^3$ with $F(P)=0$ there are only two real possibilities. If $\lambda=0$ or $\lambda=3$, the surface near $P$ is $u_1^2+u_2^2+u_3^2=0$, a single isolated point. If $\lambda=1$ or $\lambda=2$, it is $u_1^2+u_2^2-u_3^2=0$ (up to the order of the coordinates), a double cone.
+In other words, near a non-degenerate critical point the function can be
+represented by a quadratic expression after a suitable change of
+coordinates. For a surface $\{F=0\}$ in $\mathbb{R}^3$ with $F(P)=0$
+there are two possible real geometries. If $\lambda=0$ or $\lambda=3$,
+the surface locally consists only of the isolated point $P$. If
+$\lambda=1$ or $\lambda=2$, it is locally equivalent to a double cone,
+\[
+u_1^2+u_2^2-u_3^2=0.
+\]
 
 \begin{example}
 \label{ex:morse}
@@ -404,255 +466,136 @@ the Hessian at the origin is
 0&0&-2
 \end{pmatrix}.
 \]
-Since this matrix is invertible, the origin is a non-degenerate critical point. By the Morse lemma, the equation is locally equivalent to $u^2+v^2-w^2=0$, so near the origin the surface is a double cone. In the notation introduced below, the origin is an $A_1$ singularity.
+Since this matrix is invertible, the origin is a non-degenerate critical
+point. By the Morse lemma, the equation is locally equivalent to
+$u^2+v^2-w^2=0$, so near the origin the surface is a double cone.
 \end{example}
 
 \subsection{Milnor and Tjurina Numbers}
 
-When the Hessian is not invertible, the singular point is degenerate and the Morse lemma does not apply. The degree of degeneracy is then measured by two numbers from singularity theory. Let $\mathcal{O}$ denote the ring of convergent power series in $x,y,z$ near the origin; for example, expressions such as $1+x^2+y^2+xz+z^3+\dots$ belong to this ring. All singular points below are moved to the origin by a translation.
+When the Hessian is not invertible, the singular point is degenerate and
+the Morse lemma does not apply. The degree of degeneracy is then measured
+by two numbers from singularity theory. Let
+$\mathcal{O}=\mathbb{C}\{x,y,z\}$ denote the ring of convergent complex
+power series near the origin. For real polynomials, these definitions are
+understood after complexification. All singular points below are moved to
+the origin by a translation.
 
-\begin{definition}[Milnor and Tjurina numbers \cite{milnor1968singular,greuel2007introduction}]
+\begin{definition}[Milnor and Tjurina numbers
+\cite{milnor1968singular,greuel2007introduction}]
 \label{def:milnor}
-Let $F\in\mathcal{O}$ with $F(0)=0$. The \emph{Milnor algebra} and the \emph{Tjurina algebra} of $F$ at the origin are
+Let $F\in\mathcal{O}$ with $F(0)=0$. The \emph{Milnor algebra} and
+the \emph{Tjurina algebra} of $F$ at the origin are
 \[
-M_F=\mathcal{O}\big/\big(\partial_xF,\partial_yF,\partial_zF\big),\qquad
+M_F=\mathcal{O}\big/\big(\partial_xF,\partial_yF,\partial_zF\big),
+\qquad
 T_F=\mathcal{O}\big/\big(F,\partial_xF,\partial_yF,\partial_zF\big),
 \]
-and their dimensions as vector spaces are the \emph{Milnor number} $\mu(F)$ and the \emph{Tjurina number} $\tau(F)$.
+and their dimensions as vector spaces are the \emph{Milnor number}
+$\mu(F)$ and the \emph{Tjurina number} $\tau(F)$.
 \end{definition}
 
-The quotient means that two power series are treated as equal if they differ by a combination of the partial derivatives (and, for $T_F$, of $F$ itself). For the surface $F=x^2+y^2+z^3$ the partial derivatives are $2x$, $2y$ and $3z^2$. Every power series is, modulo these three, equal to a combination of $1$ and $z$, so $M_F$ is spanned by $1$ and $z$ and $\mu=2$. For the double point of Example~\ref{ex:morse} the linear parts $2x$, $2y$, $-2z$ of the partial derivatives allow us to remove every term containing $x$, $y$ or $z$, so only the constant remains and $\mu=1$.
+The quotient means that two power series are treated as equal if they
+differ by a combination of the partial derivatives (and, for $T_F$,
+of $F$ itself). For the surface $F=x^2+y^2+z^3$, the partial derivatives
+are $2x$, $2y$ and $3z^2$. Every power series is, modulo these three,
+equal to a combination of $1$ and $z$, so $M_F$ is spanned by $1$ and
+$z$ and $\mu=2$. For the double point of Example~\ref{ex:morse}, the
+linear parts $2x$, $2y$ and $-2z$ of the partial derivatives allow us
+to remove every term containing $x$, $y$ or $z$, so only the constant
+remains and $\mu=1$.
 
 \begin{theorem}[\cite{greuel2007introduction}]
 \label{thm:mu-finite}
-The Milnor number $\mu(F)$ is finite if and only if the origin is an isolated zero of $\nabla F$ in $\mathbb{C}^3$.
+The Milnor number $\mu(F)$ is finite if and only if the origin is an
+isolated zero of $\nabla F$ in $\mathbb{C}^3$.
 \end{theorem}
 
-If $\mu(F)<\infty$, the origin is in particular an isolated singular point of the real surface. The converse does not hold: $F=(x^2+y^2)^2+z^2$ has only the real critical point $0$, but over the complex numbers $\nabla F$ vanishes on the curve $\{x^2+y^2=0,\ z=0\}$, so $\mu=\infty$. All surfaces in this thesis have a finite Milnor number.
-
-A special role is played by polynomials that become homogeneous once every variable is given its own weight.
-
-\begin{definition}
-\label{def:quasihomogeneous}
-A polynomial $F$ is \emph{quasi-homogeneous} (or weighted homogeneous) with weights $w=(w_x,w_y,w_z)$, $w_x,w_y,w_z>0$, if
-\[
-F(t^{w_x}x,t^{w_y}y,t^{w_z}z)=t\,F(x,y,z)\qquad\text{for all }t>0.
-\]
-The \emph{weighted degree} of a monomial $x^ay^bz^c$ is $d_w(x^ay^bz^c)=aw_x+bw_y+cw_z$, so $F$ is quasi-homogeneous exactly when all its monomials have weighted degree $1$.
-\end{definition}
-
-A homogeneous polynomial of degree $d$ is quasi-homogeneous with all weights equal to $1/d$. The polynomial $x^2+y^2+z^3$ is quasi-homogeneous with the weights $(\tfrac12,\tfrac12,\tfrac13)$: shrinking $x$ and $y$ by $t^{1/2}$ and $z$ by $t^{1/3}$ scales every term by the same factor $t$.
-
-\begin{theorem}[Saito \cite{saito1971quasihomogene}]
-\label{thm:saito}
-Let $F$ have an isolated singular point at the origin. Then $\tau(F)\le\mu(F)$, and $\tau(F)=\mu(F)$ if and only if $F$ is quasi-homogeneous in suitable local coordinates.
-\end{theorem}
-
-For quasi-homogeneous polynomials the Milnor number can even be read off from the weights alone.
-
-\begin{theorem}[Milnor and Orlik \cite{milnor1970isolated}]
-\label{thm:milnor-orlik}
-Let $F$ be quasi-homogeneous with weights $w=(w_x,w_y,w_z)$ and with an isolated singular point at the origin. Then
-\[
-\mu(F)=\Big(\frac{1}{w_x}-1\Big)\Big(\frac{1}{w_y}-1\Big)\Big(\frac{1}{w_z}-1\Big).
-\]
-\end{theorem}
-
-For $x^2+y^2+z^3$ this gives $1\cdot1\cdot2=2$, in agreement with the computation above, and for a homogeneous cubic with an isolated singular point it gives $2\cdot2\cdot2=8$.
+If $\mu(F)<\infty$, the origin is in particular an isolated singular
+point of the real surface. The converse does not hold:
+$F=(x^2+y^2)^2+z^2$ has only the real critical point $0$, but over the
+complex numbers $\nabla F$ vanishes on the curve
+$\{x^2+y^2=0,\ z=0\}$, so $\mu=\infty$. This distinction between
+real and complex isolation is important when applying results from
+singularity theory to real implicit surfaces.
 
 \subsection{Normal Forms}
 
-Two polynomials that look different can describe the same singular point after a change of coordinates. We say that two germs $F$ and $\tilde F$ at the origin are \emph{right equivalent} if there is a local diffeomorphism $\Psi$ with $\Psi(0)=0$ and $\tilde F=F\circ\Psi$. The Milnor and Tjurina numbers do not change under right equivalence \cite{greuel2007introduction}, and isolated singular points are classified up to right equivalence by \emph{normal forms}, the simplest equations in each class.
+Different polynomials can describe the same local singularity after
+a suitable change of coordinates. Two holomorphic germs $F$ and
+$\widetilde F$ are called \emph{right equivalent} if there exists a
+local biholomorphic coordinate transformation $\Psi$, fixing the
+origin, such that $\widetilde F=F\circ\Psi$. The Milnor and Tjurina
+numbers are invariant under right equivalence
+\cite{greuel2007introduction}. A \emph{normal form} is a simpler
+representative of such an equivalence class.
 
-\begin{theorem}[Arnold \cite{arnold1985singularities}]
-\label{thm:simple}
-The simple singularities of functions of three variables are, up to right equivalence over $\mathbb{C}$ and up to adding squares of further variables,
+The simple isolated singularities of functions of three variables are
+classified by the ADE notation \cite{arnold1985singularities}. Their
+normal forms include
 \[
-A_k:\ x^{k+1}+y^2+z^2\ (k\ge1),\qquad
-D_k:\ x^2y+y^{k-1}+z^2\ (k\ge4),
+\begin{aligned}
+A_k &: \quad x^{k+1}+y^2+z^2, \qquad k\geq1,\\
+D_k &: \quad x^2y+y^{k-1}+z^2, \qquad k\geq4,\\
+E_6 &: \quad x^3+y^4+z^2,\\
+E_7 &: \quad x^3+xy^3+z^2,\\
+E_8 &: \quad x^3+y^5+z^2.
+\end{aligned}
 \]
-\[
-E_6:\ x^3+y^4+z^2,\qquad E_7:\ x^3+xy^3+z^2,\qquad E_8:\ x^3+y^5+z^2 .
-\]
-The index is the Milnor number: $\mu(A_k)=\mu(D_k)=\mu(E_k)=k$.
-\end{theorem}
+The index of each type is its Milnor number. Over the real numbers,
+the signs of the terms can produce different geometric forms. For
+example, an $A_1$ singularity can have the form of a double cone,
+while an $A_2$ singularity can be represented by
+$x^2\pm y^2+z^3$, giving a horn or a pinched saddle depending on
+the sign of the quadratic part. Real forms of $D_4$ include
+$x^2+y^3+z^3$ and $x^2+y^3-3yz^2$. The cubic part can contain
+either one or three distinct real lines through the origin, which
+changes the real geometry.
 
-Over the real numbers each class splits further according to the signs of the terms. Our ten test surfaces have four types, listed in Table~\ref{tab:normal-forms}.
-
-\begin{table}[!h]
-\centering
-\small
-\begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{l l c c l}
-\toprule
-Type & Normal form & $\mu$ & Weights $(w_x,w_y,w_z)$ & What it looks like \\
-\midrule
-$A_1$ & $x^2+y^2-z^2$ & $1$ & $(\frac12,\frac12,\frac12)$ & double cone \\
-$A_2$ & $x^2\pm y^2+z^3$ & $2$ & $(\frac12,\frac12,\frac13)$ & cusp: a horn or a pinched saddle \\
-$D_4$ & $x^2+y^3+z^3$, \ $x^2+y^3-3yz^2$ & $4$ & $(\frac12,\frac13,\frac13)$ & one or three pieces pinched along lines \\
-$\tilde E_6$ & $x^3+y^3+z^3+t\,xyz$, \ $t^3\neq-27$ & $8$ & $(\frac13,\frac13,\frac13)$ & a cone over a cubic curve \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-\caption[Normal forms]{Normal forms of the singularity types used in this thesis \cite{arnold1985singularities,arnold2012singularities}. Over the real numbers $A_2$ and $D_4$ have several forms that differ by signs.}
-\label{tab:normal-forms}
-\end{table}
-
-The labels $A_1$, $A_2$, $D_4$ and $\tilde E_6$ describe the local algebraic structure of a singular point. Type $A_1$ represents an ordinary double point. Its quadratic part is non-degenerate, and the set of its real zeros can take the form of a double cone, as in Example~\ref{ex:morse}. Type $A_2$ represents a cusp-type singularity with the normal form $x^2\pm y^2+z^3$. The sign of the quadratic part determines the real geometry: a positive definite form gives a thin horn ending in a tip, whereas an indefinite form gives a configuration resembling a saddle. Type $D_4$ has a normal form consisting of a quadratic term and a cubic polynomial in the remaining variables, for example $x^2+y^3-3yz^2$. The cubic part may contain one or three distinct real lines through the origin. This changes the real appearance of the surface, even though the algebraic type remains $D_4$.
-
-The type $\tilde E_6$ describes a cone over a smooth homogeneous cubic curve. Its defining polynomial is homogeneous of degree three, and the singular point at the origin has the Milnor number $\mu=8$. It is not a simple singularity: it comes in a one-parameter family, because the modulus of the elliptic curve cannot be changed by coordinate changes \cite{arnold1985singularities}. It should not be confused with the simple singularity $E_6$, whose normal form is $x^3+y^4+z^2$ and whose Milnor number is $6$. Among the isolated singular points of cubic surfaces, $\tilde E_6$ is the most degenerate one; the others are $A_1,\dots,A_5$, $D_4$, $D_5$ and $E_6$ \cite{bruce1979classification}.
+Another important type is the simple elliptic singularity
+$\widetilde E_6$. It is represented by a homogeneous cubic polynomial
+whose projective zero set is a smooth cubic curve. An example is
+$F(x,y,z)=x^3+y^3+z^3+txyz,\qquad t^3\neq-27.$
+The corresponding surface is a cone over a cubic curve, and its
+singular point at the origin has Milnor number $\mu=8$. Unlike the
+simple singularity $E_6$, which has Milnor number $6$,
+$\widetilde E_6$ belongs to a one-parameter family because the
+modulus of the elliptic curve cannot be changed by coordinate
+transformations \cite{arnold1985singularities,bruce1979classification}.
+The distinction between these normal forms is useful when describing
+the local algebraic structure of different singular points.
 
 \subsection{Local Topology: the Conic Structure Theorem}
 \label{sec:conic}
 
-The last result of this section describes the topology of a surface near a singular point, whatever its type. For $\varepsilon>0$ let $B_\varepsilon(p)$ be the closed ball and $\partial B_\varepsilon(p)$ the sphere of radius $\varepsilon$ around $p$.
+The local topology near a singular point can be described using the
+intersection of the surface with a sufficiently small sphere.
+For $\varepsilon>0$, let $B_\varepsilon(p)$ be the closed ball
+around $p$ and define
+\[
+K=S\cap\partial B_\varepsilon(p).
+\]
+The set $K$ is called the \emph{link} of the singularity.
 
-\begin{theorem}[Conic structure theorem, Milnor \cite{milnor1968singular}]
+\begin{theorem}[Conic structure theorem \cite{bochnak1998real}]
 \label{thm:conic}
-Let $V\subset\mathbb{R}^n$ be a real algebraic set and $p\in V$. For every sufficiently small $\varepsilon>0$ the intersection $V\cap B_\varepsilon(p)$ is homeomorphic to the cone over the \emph{link} $K=V\cap\partial B_\varepsilon(p)$, that is, to the union of all segments joining $p$ with the points of $K$.
+Let $V\subset\mathbb{R}^n$ be a real algebraic set and $p\in V$.
+For every sufficiently small $\varepsilon>0$, the intersection
+$V\cap B_\varepsilon(p)$ is homeomorphic to the cone over its link
+$K=V\cap\partial B_\varepsilon(p)$.
 \end{theorem}
 
-If $p$ is an isolated singular point of a surface in $\mathbb{R}^3$, the link $K$ is, for small $\varepsilon$, a finite union of disjoint closed curves \cite{milnor1968singular}. The link of the double cone consists of two circles, one for each nappe. The link of the horn $x^2+y^2+z^3$ is a single circle, and so is the link of the Fermat cone $x^3+y^3+z^3$ (Chapter~\ref{ch:experiments}).
+For an isolated singular point of a surface in $\mathbb{R}^3$, the
+link is a finite union of disjoint closed curves. For example, the
+link of a double cone consists of two circles, one for each nappe,
+while the link of the horn $x^2+y^2+z^3$ is a single circle.
 
-\begin{corollary}
-\label{cor:cone-topology}
-Under the assumptions of Theorem~\ref{thm:conic}, $V\cap B_\varepsilon(p)$ is connected and contractible, and its Euler characteristic is $\chi=1$, however many components the link has.
-\end{corollary}
+Since a cone is contractible, the local neighbourhood is connected
+and has Euler characteristic $\chi=1$. This gives a useful
+topological reference for evaluating meshes near isolated singular
+points: the different parts of the surface must remain connected
+through the singular point.
 
-\begin{proof}
-A cone over any space is contractible, since it can be shrunk to its apex along the segments. A contractible space is connected and has the Euler characteristic of a point, which is $1$ \cite{hatcher2002algebraic}.
-\end{proof}
-
-This simple fact is the basis of the topological evaluation in this thesis: a correct mesh of the surface in a small box around an isolated singular point must be connected and must have $\chi=1$. A mesh in which the two nappes of a double cone do not touch has two components and $\chi=2$ instead. Besides describing a singular point as it is, one can also try to resolve it, which is the subject of the next section, or perturb it, which is studied in Section~\ref{sec:unfolding} and in Chapter~\ref{ch:theory}.
-
-\begin{comment}
-\subsection{Geometric Interpretation of Singularities}
-
-Geometrically, singularities correspond to locations where the surface loses local flatness, changes topology, or exhibits self-degeneracy, as in the cone example of Figure~\ref{fig:cone}. Such behavior is crucial in both theoretical geometry and numerical computation, as it affects stability in surface reconstruction and rendering algorithms \cite{bloomenthal2000implicit}. These degeneracies occur in several qualitatively distinct forms, which are classified below.
-
-
-\subsection{Types of Singular Behavior}
-
-These forms are best understood using the singularity theory of smooth mappings, which classifies them via local normal forms \cite{arnold2012singularities}.
-
-\begin{definition}[Types of singular behavior]
-The following local forms are commonly encountered:
-\begin{itemize}
-    \item \textbf{Cusp}: a smooth curve or surface locally forms a pointed tip,
-          typically from higher-order degeneracy of derivatives.
-    \item \textbf{Swallowtail}: a higher-order singularity with self-intersecting local
-          structure and a curvature-sign change in multiple directions.
-    \item \textbf{Pinch point}: two local sheets of a surface touch tangentially
-          without forming a smooth intersection.
-    \item \textbf{Higher-order degeneracy}: not only the first derivative but also
-          higher-order derivatives vanish or become linearly dependent, producing
-          complex local geometry.
-\end{itemize}
-\end{definition}
-
-These types can also be distinguished according to whether they affect only a small
-neighborhood of a point or the global topology of the surface.
-
-\subsection{Local versus Global Singular Structure}
-
-\begin{itemize}
-    \item \textbf{Local singularities} depend only on the behavior of $f$ in an
-          infinitesimal neighborhood of a point.
-    \item \textbf{Global singularities} affect the topology of the entire surface, such
-          as self-intersections or disconnected components.
-\end{itemize}
-
-While local singularities determine differential properties, global singular structures
-influence the topology and connectivity of the implicit surface. Beyond their theoretical
-interest, singularities have direct consequences for numerical methods that reconstruct
-implicit surfaces from sampled data.
-
-\subsection{Numerical Difficulties in Polygonization}
-
-Numerical procedures rely on the gradient to estimate normals and classify voxel cells,
-and both operations become unreliable when the gradient is close to zero. Near such
-points, numerical methods may fail due to unstable normal estimation, ambiguous cell
-classification, missed or duplicated surface components, and incorrect topology
-reconstruction.
-
-\begin{theorem}[Numerical Instability Near Singularities]
-Let $S = \{p \mid f(p)=0\}$ be an implicit surface and let $p_s$ be a singular point such
-that $\nabla f(p_s)=0$. Then numerical approximation of the surface normal and local
-topology near $p_s$ becomes ill-conditioned.
-\end{theorem}
-
-This instability is a fundamental limitation of discrete polygonization methods and
-motivates adaptive refinement techniques and alternative implicit evaluation strategies
-\cite{bloomenthal2000implicit}.
-
-\subsection*{Summary}
-
-Singularities represent points where the standard manifold structure of an implicit
-surface fails, producing both rich geometric phenomena (cusps, swallowtails, pinch
-points) and significant numerical challenges. The next two sections address,
-respectively, how such singularities can be resolved theoretically, and how they behave
-under perturbation; Chapter 2 then turns to how numerical algorithms can be made more
-robust in their presence.
-
-\section{Blowup and Resolution of Singularities}
-
-A natural question is whether singularities can be systematically resolved, that is, replaced by a smoother structure capturing the same geometric information without the degeneracy. Consider the context of piecewise smooth dynamical systems. For non-unique singularities such as the visible-invisible two-fold, the non-uniqueness suggests geometric desingularization methods such as regularization and blowup. These ideas are developed systematically in \cite{kristiansen2019resolution}, which combines geometric singular perturbation theory with blowup techniques to resolve non-hyperbolic behavior.
-
-\begin{definition}%[Motivation for desingularization]
-Let $X^\pm$ define a piecewise smooth vector field with switching manifold $\Sigma = \{y=0\}$. A singularity $q \in \Sigma$ is called \emph{non-deterministic} if the associated Filippov flow is not uniquely defined at $q$. Desingularization embeds the PWS system into a smooth family $X_\epsilon$ such that the limiting dynamics as $\epsilon \to 0^+$ recover the original system while resolving forward non-uniqueness.
-\end{definition}
-
-The central tool is the blowup transformation, which replaces a singular point with a
-higher-dimensional manifold capturing directional information of the flow, separating
-the different directions from which trajectories can approach it.
-
-\begin{definition}[Blowup in $\mathbb{R}^3$]
-Consider a singular point $y=\epsilon=0$. The blowup transformation introduces
-polar-type coordinates
-\[
-(y,\epsilon) = \rho(\bar{y}, \bar{\epsilon}), \quad (\bar{y},\bar{\epsilon}) \in S^1,
-\ \rho \geq 0,
-\]
-where $S^1 = \{(\bar{y},\bar{\epsilon}) \in \mathbb{R}^2 \mid \bar{y}^2 +
-\bar{\epsilon}^2 = 1\}$. Under this transformation, the singular point is replaced by the
-circle $S^1$, which encodes all possible directional approaches to the singularity.
-\end{definition}
-
-\begin{theorem}[Resolution via blowup and regularization \cite{kristiansen2019resolution}]
-Let $X_\epsilon$ be a regularized PWS system near a visible--invisible two-fold
-singularity $q$. Then, under the blowup transformation and appropriate directional
-charts, the system admits a desingularized vector field $X$ on the blown-up space.
-Moreover:
-\begin{itemize}
-    \item The singular two-fold point $q$ lifts to a circle of equilibria
-          $\bar{q} \cong S^1$.
-    \item The dynamics near $\bar{q}$ separates into invariant directional charts
-          corresponding to different asymptotic regimes.
-    \item Stable and unstable sliding regions of the original system correspond to
-          normally hyperbolic invariant manifolds in the blown-up space.
-    \item Loss of hyperbolicity at folds and two-folds becomes a geometric degeneracy
-          that can be resolved via local analysis in directional charts.
-\end{itemize}
-Consequently, forward evolution through the singularity can be uniquely extended in the
-regularized system.
-\end{theorem}
-
-To work concretely within the blown-up space, one introduces directional charts such as
-\[
-(y,\epsilon) = (\epsilon \hat{y}, \epsilon) \quad \text{or} \quad (y,\epsilon) =
-(y, y \hat{\epsilon}),
-\]
-which correspond to different regions of the blown-up sphere and allow the desingularized
-vector field to be expressed using standard dynamical systems tools. In the
-visible--invisible two-fold, for instance, trajectories entering the singularity are
-lifted to trajectories on the blown-up circle, where invariant objects such as canards
-and sliding flows become separated into distinct geometric objects that can be studied in
-a regular setting. In summary, the blowup method shows that singular dynamics in the
-original PWS system can be reinterpreted as smooth dynamics on a higher-dimensional
-manifold, where local topology is preserved under regularization while the fine structure
-of trajectories near the two-fold is governed by invariant manifolds in the blown-up
-space \cite{kristiansen2019resolution}.
-\end{comment}
 
 \section{Blowup and Resolution of Singularities}
 \label{sec:blowup}
@@ -732,118 +675,10 @@ Any generic three-parameter unfolding $X_\Lambda$ with parameters $\Lambda = (\l
 
 where $\alpha$ represents higher-order terms. The parameters $\lambda_i$ allow the system to "unfold," revealing complex behaviors like heteroclinic cycles and Shiľnikov homoclinic orbits that are otherwise hidden at the singularity \cite{ibanez2005shil}.
 
-\begin{comment}
-This mathematical sense of unfolding – a family of systems deforming away from a degenerate one – is not unique to dynamical systems. A structurally analogous idea appears in an entirely different field, structural biology, where the same vocabulary of "unfolding" and "stability" is used to describe how a molecule’s three-dimensional configuration responds to applied force. The next subsection draws on this analogy purely for illustration; it does not extend the dynamical-systems theory above but offers a physical intuition for what it means for a stable configuration to be deformed away from equilibrium.
-
-\subsection{Physical and Mechanical Stability}
-
-In physical systems modeled as implicit structures—such as molecular surfaces—stability is often defined by the system's ability to maintain its tertiary structure by minimizing energy and surface exposure \cite{soncini2007mechanical}.
-
-\begin{itemize}
-    \item \textbf{Definition of Stability:} Stability is characterized by the interaction of the system (e.g., a polypeptide) with its environment, where the hydrophobic effect is a dominant contributor.
-    \item \textbf{Unfolding Process:} A forced unfolding is a dynamic process where a folded configuration is subjected to elongation, causing a progressive loosening of structure. For instance, during the unfolding of alpha-actinin domains, the number of hydrogen bonds ($N_h$) markedly decreases (e.g., from 213 to 68 at 300\% elongation), while the hydrophobic surface available to the solvent increases by approximately 90\%.
-\end{itemize}
-
-The magnitude of the force $F(t)$ applied during a mechanical unfolding can be modeled using a harmonic potential:
-
-\begin{equation}
-    F(t) = k \cdot [vt - x(t)]
-\end{equation}
-
-where $k$ is the spring constant, $v$ is the pulling speed, and $x(t)$ is the coordinate of the system. This energetic perspective complements the mathematical view: while mathematical unfolding describes the topological transitions, mechanical stability describes the resilience of the geometric form against such transitions \cite{ibanez2005shil, soncini2007mechanical}.
-\end{comment}
 
 \subsection{Relation to Implicit Surface Reconstruction}
 
 The same ideas apply to implicit surfaces. A surface with a singular point is not structurally stable: an arbitrarily small change of the defining function can remove the singular point, change its type or create new ones, and isosurface extraction algorithms such as Marching Cubes react to exactly such small changes of the sampled scalar field. Embedding the singular surface into a family of perturbed surfaces, an unfolding, makes these changes visible and allows them to be classified \cite{arnold2012singularities,greuel2007introduction}. Chapter~\ref{ch:theory} develops this point of view for one-parameter families $F+kG$.
-
-\begin{comment}
-\section{Unfolding and Stability}
-
-While blowup resolves individual singularities, a complementary question is how singular structures behave under perturbation of the system, that is, how they bifurcate as parameters vary. The presentation here follows the framework of generic unfoldings of nilpotent singularities studied in \cite{ibanez2005shil}.
-
-\begin{definition}[Structural stability and bifurcation set]
-A vector field $X \in \mathcal{X}$ is structurally stable if there exists a neighbourhood
-$U$ of $X$ such that every $Y \in U$ is topologically equivalent to $X$. The bifurcation
-set is
-\[
-B = \{ X \in \mathcal{X} : X \text{ is not structurally stable} \}.
-\]
-\end{definition}
-
-A central difficulty in dynamical systems is understanding the structure of $B$, even in
-low dimensions such as $\mathbb{R}^3$. As discussed in \cite{ibanez2005shil}, one of the
-most tractable subsets of $B$ corresponds to vector fields with non-hyperbolic
-singularities, which act as organizing centers of bifurcations.
-
-\subsection{Perturbation and stability of singular structures}
-
-A key idea is to study how a singularity behaves when embedded into a parameter family,
-formalized by the notion of an unfolding.
-
-\begin{definition}[Unfolding]
-Let $X_0$ be a vector field with a singularity at the origin. A $k$-parameter unfolding
-of $X_0$ is a family $X_\lambda$, $\lambda \in \mathbb{R}^k$, such that
-$X_0 = X_{\lambda=0}$ and $X_\lambda$ depends smoothly on $\lambda$.
-\end{definition}
-
-In \cite{ibanez2005shil}, generic unfoldings of the nilpotent singularity of codimension
-three in $\mathbb{R}^3$ are shown to generate rich bifurcation structures, including
-homoclinic and heteroclinic dynamics.
-
-\begin{definition}[Nilpotent singularity of codimension three]
-A vector field near the origin in $\mathbb{R}^3$ has a nilpotent singularity of
-codimension three if its linear part is nilpotent and, after a suitable change of
-coordinates, it can be written as
-\[
-y\frac{\partial}{\partial x} + z\frac{\partial}{\partial y} + \left( ax^2 + bxy + cxz +
-dy^2 + \cdots \right)\frac{\partial}{\partial z},
-\]
-with $a \neq 0$ ensuring codimension three behavior.
-\end{definition}
-
-Although the main object of study in \cite{ibanez2005shil} is this non-hyperbolic
-nilpotent singularity, nearby hyperbolic equilibria play a crucial role in the unfolding,
-particularly in the creation of heteroclinic cycles.
-
-\begin{definition}[Stable and unstable manifolds]
-Let $p$ be a hyperbolic equilibrium of a vector field $X$. The stable manifold $W^s(p)$
-is the set of points whose forward orbits converge to $p$, while the unstable manifold
-$W^u(p)$ consists of points whose backward orbits converge to $p$.
-\end{definition}
-
-\subsection{Unfolding as local deformation analysis}
-
-In the case studied in \cite{ibanez2005shil}, a generic 3-parameter unfolding of the
-nilpotent singularity produces systems of the form
-\[
-\dot{x} = y, \quad
-\dot{y} = z, \quad
-\dot{z} = l + my + nz + x^2 + \cdots,
-\]
-where $(l,m,n)$ are unfolding parameters. As these vary, the dynamics changes
-qualitatively, and one of the most striking consequences is the emergence of chaotic
-behavior via Shilnikov-type dynamics.
-
-\begin{theorem}[Existence of Shilnikov configurations in unfoldings \cite{ibanez2005shil}]
-Any generic unfolding of the nilpotent singularity of codimension three in $\mathbb{R}^3$
-contains parameter values for which the system exhibits Shilnikov-type dynamics. In
-particular, such unfoldings contain heteroclinic cycles that break to produce Shilnikov
-homoclinic orbits.
-\end{theorem}
-
-For a critical parameter value, the system exhibits a heteroclinic cycle connecting two
-saddle-type equilibria; when the parameters are perturbed, this cycle breaks and gives
-rise to homoclinic orbits of Shilnikov type, leading to chaotic dynamics and infinitely
-many horseshoes in arbitrarily small neighbourhoods \cite{ibanez2005shil}. This shows that
-Shilnikov dynamics is not exceptional but structurally embedded in the unfolding of
-sufficiently degenerate singularities: such qualitative phenomena persist under small
-parameter perturbations, which explains their robustness in numerical simulations, even
-though individual connecting orbits may be destroyed under perturbation. Unfoldings thus
-serve as a bridge between local singularity theory and global dynamical complexity: the
-geometry of invariant manifolds under unfolding fully determines the emergence of complex
-dynamics such as Shilnikov homoclinic orbits \cite{ibanez2005shil}.
-\end{comment}
 
 
 \chapter{Numerical Isosurface Extraction}
@@ -970,40 +805,6 @@ A well-known limitation of the original Marching Cubes algorithm is that the sam
     \label{fig:ambiguity_comparison}
 \end{figure}
 
-\begin{comment}
-\begin{definition}
-    \textbf{(Asymptotic Decider)}
-Given bilinearly interpolated scalar values on a cube face, the decision of how to
-connect edges is based on evaluating the saddle point of the interpolation function.
-\end{definition}
-
-Chernyaev further extended the algorithm with \emph{Marching Cubes 33}, which introduces
-a more complete case table and resolves remaining ambiguities by refining cube
-subdivision rules \cite{chernyaev1995marching}.
-
-\subsection{Topological Correctness Improvements}
-
-Lewiner et al.\ later proposed an efficient reformulation of Marching Cubes that
-guarantees consistent topology by systematically resolving ambiguous cases
-\cite{lewiner2003efficient}.
-
-\begin{theorem}
-    \textbf{(Topological Consistency Guarantee)}
-Under the refined case classification scheme of Lewiner et al., the resulting mesh is
-guaranteed to be free of cracks and topological inconsistencies for regular scalar
-fields.
-\end{theorem}
-
-Despite these improvements, Marching Cubes can still fail near singular points where the
-gradient is undefined or highly unstable: small perturbations in vertex values can lead
-to different triangulations, causing visual artifacts or incorrect topology, especially
-where the scalar field changes rapidly or is poorly sampled
-\cite{lorensen1998marching,lewiner2003efficient}. Marching Cubes nonetheless remains
-foundational; the Asymptotic Decider and Marching Cubes 33 significantly improve its
-robustness and topological guarantees
-\cite{lorensen1998marching,nielson1991asymptotic,chernyaev1995mc33,lewiner2003mc}.
-\end{comment}
-
 \section{Marching Tetrahedra}
 
 The ambiguity issues in Marching Cubes are directly related to the hexahedral nature of the grid cells of this algorithm, which allows for several possible triangulations in certain configurations. The Marching Tetrahedra algorithms eliminates such ambiguities.
@@ -1059,192 +860,104 @@ In regions where Hermite constraints are sparse or poorly conditioned, for insta
 With precise Hermite data, the vertices obtained through QEF minimization will lie very close to the isosurface along with retaining the first order geometry of edges and corners. Dual Contouring technique thus evolves from interpolation based surface extraction to optimization based surface reconstruction technique utilizing Hermite data, enabling superior feature preservation and more flexible topology handling \cite{ju2002dual,kobbelt2001feature}.
 
 \section{Differential Properties in Polygonization}
-\begin{comment}
-Polygonal isosurface extraction methods aim not only to reconstruct geometry but also to
-approximate the differential properties of the underlying implicit surface, namely
-surface normals, curvature, and geometric error, all essential for visual fidelity and
-numerical correctness.
-
-\begin{definition}
-    \textbf{(Surface Normals on Polygonal Meshes)}
-Given a triangle mesh $\mathcal{M}$ approximating an isosurface, the normal vector at a
-vertex is typically a weighted average of adjacent face normals,
-\[
-\mathbf{n}_v = \frac{\sum_{f \in \mathcal{N}(v)} w_f \mathbf{n}_f}{\left\|\sum_{f \in
-\mathcal{N}(v)} w_f \mathbf{n}_f \right\|},
-\]
-where $\mathcal{N}(v)$ is the set of adjacent faces and $w_f$ a weighting factor based on
-area or angle.
-\end{definition}
-
-Rusinkiewicz shows that such averaging schemes give robust normal estimates on discrete
-meshes, especially combined with local neighborhood analysis
-\cite{rusinkiewicz2004estimating}. Beyond normals, the second-order geometry of the
-surface is captured by curvature.
-
-\begin{definition}
-    \textbf{(Curvature on Triangle Meshes)}
-Curvature describes how a surface deviates from being planar; for a polyhedral surface
-it is approximated using discrete differential operators applied to vertex
-neighborhoods.
-\end{definition}
-
-Taubin introduces a tensor-based formulation of curvature estimation on polygonal
-meshes, derived from local variations of normals \cite{taubin1995estimating}.
-
-\begin{theorem}
-    \textbf{(Discrete Curvature Approximation)}
-Let $\mathcal{M}$ be a sufficiently dense triangulation of a smooth surface. Then the
-discrete curvature tensor converges to the continuous curvature tensor as the mesh
-resolution increases.
-\end{theorem}
-
-\textit{Proof sketch.} Convergence follows from the consistency of local surface
-approximations and the stability of weighted normal averaging in shrinking neighborhoods
-\cite{taubin1995estimating}.
-
-\subsection{Curvature-Sensitive Reconstruction}
-
-Regions of high curvature typically require finer sampling to preserve geometric detail,
-while flatter regions can be approximated with fewer primitives; Rusinkiewicz
-demonstrates that curvature estimation can also improve smoothing, remeshing, and feature
-detection \cite{rusinkiewicz2004estimating}. Beyond curvature, it is also important to
-quantify how closely a polygonal mesh approximates the original surface.
-
-\begin{definition}
-    \textbf{(Geometric Error Metrics)}
-Let $\mathcal{S}$ be the original implicit surface and $\mathcal{M}$ its polygonal
-approximation. The geometric error at $\mathbf{x} \in \mathcal{M}$ is the Euclidean
-distance to the closest point on $\mathcal{S}$,
-\[
-E(\mathbf{x}) = \min_{\mathbf{y} \in \mathcal{S}} \|\mathbf{x} - \mathbf{y}\|.
-\]
-\end{definition}
-
-Cignoni et al.\ formalize this notion in the Metro framework for measuring deviation
-between meshes and reference surfaces \cite{cignoni1998metro}.
-
-\begin{theorem}
-    \textbf{(Error Accumulation in Polygonization)}
-Let $\mathcal{M}_h$ be a mesh generated with resolution parameter $h$. Then the
-geometric error satisfies $E(\mathcal{M}_h) = \mathcal{O}(h)$ under uniform sampling
-assumptions.
-\end{theorem}
-
-This follows from the relationship between sampling density and approximation accuracy
-in surface reconstruction \cite{cignoni1998metro}.
-
-\subsection{Relation to Quadric Error Metrics}
-
-Garland and Heckbert introduced quadric error metrics for measuring and minimizing
-geometric deviation during surface simplification; although designed for decimation, the
-same quadratic-error idea is closely related to error control in reconstruction.
-
-\begin{definition}
-    \textbf{(Quadric Error Metric)}
-Each vertex is associated with a quadratic form representing the squared distance to a
-set of planes, whose optimal position minimizes $E(\mathbf{x}) = \mathbf{x}^T Q
-\mathbf{x}$, where $Q$ is the accumulated error matrix.
-\end{definition}
-
-This formulation provides a computationally efficient way to approximate geometric
-deviation \cite{garland1997surface}. Beyond geometric accuracy, the topology of the
-reconstructed surface must also be correct: it must preserve the right connectivity and
-avoid artificial holes or self-intersections. Edelsbrunner and Mücke introduced
-$\alpha$-shapes as a formal framework for defining the topology of a point set based on a
-scale parameter $\alpha$ \cite{edelsbrunner1994three}.
-
-\begin{theorem}
-    \textbf{(Topological Consistency of Alpha Shapes)}
-For a sufficiently dense sampling of a compact surface, the $\alpha$-shape converges to
-the correct topological structure of the original object for an appropriate choice of
-$\alpha$.
-\end{theorem}
-
-If a surface is under-sampled in regions of high curvature, however, polygonization may
-introduce spurious handles or disconnected components, which alpha-shape theory explains
-as incorrect scale selection \cite{edelsbrunner1994three}.
-
-Taken together, normals, curvature, and geometric error provide the essential feedback
-for evaluating and improving polygonal isosurface reconstruction, connecting discrete
-mesh representations back to the underlying smooth geometry with which this chapter began
-\cite{rusinkiewicz2004estimating,taubin1995curvature,cignoni1998metro,garland1997quadric,edelsbrunner1994three}.
-\end{comment}
 
 \label{sec:poly-quality}
 
-The extraction methods of this chapter produce a triangle mesh that should approximate the implicit surface. To compare different methods, and as the thesis assignment requires, to judge their geometric accuracy and topological correctness, we need to say precisely what a good approximation is. This section collects the notions used for that: normals, the distance between a mesh and a surface, and simple topological invariants of a mesh. At the end we look at what happens to these quantities near a singular point.
+The extraction methods discussed in this chapter produce triangle meshes approximating an implicit surface. To compare their geometric accuracy and topological correctness, we introduce three important properties: surface normals, geometric error, and mesh topology. We also discuss the difficulties that arise near singular points.
 
 \subsection{Normals of the Extracted Mesh}
 
-For an implicit surface the normal is known exactly at every regular point: by the theorem on the surface normal in Chapter~\ref{ch:implicit} it is $\nabla f/\|\nabla f\|$. Marching Cubes implementations therefore usually assign to every mesh vertex the normalized gradient at that vertex \cite{lorensen1998marching,bloomenthal1997introduction}. Another option, which uses only the mesh, is to average the normals of the triangles around a vertex, weighted by their areas or angles \cite{Botsch}. Near a regular point both give almost the same result. Near a singular point the gradient is small and changes direction quickly, so normalizing it divides a small and inexact vector by its small length; the computed normal is then unreliable and neighbouring vertices can get very different normals. Normals are not used in our evaluation for this reason, but this instability returns in Chapter~\ref{ch:method}, where we try to follow the gradient direction near the singular point.
+For an implicit surface, the normal at a regular point is given by the normalized gradient, as stated in Theorem~\ref{thm:surface-normal} in Chapter~\ref{ch:implicit}. Marching Cubes implementations commonly estimate mesh vertex normals from the gradient of the scalar field \cite{bloomenthal1997introduction}. Alternatively, normals can be calculated by averaging the normals of adjacent triangles, weighted by their areas or angles \cite{Botsch}.
+
+Near regular points, both approaches provide similar results. However, at a singular point the gradient vanishes, making its normalization undefined. Even close to such a point, small gradient values can produce unreliable normal estimates that are sensitive to numerical errors.
 
 \subsection{Geometric Accuracy}
 
-The geometric error of a mesh is the distance between the mesh and the surface it approximates. The standard way to measure it is the Hausdorff distance, used for example in the Metro tool for comparing meshes \cite{cignoni1998metro}.
+The geometric error measures how closely a reconstructed mesh approximates the original surface. A standard measure for comparing two geometric objects is the Hausdorff distance.
 
 \begin{definition}
 \label{def:hausdorff}
-For a point $p$ and a closed set $B\subset\mathbb{R}^3$ let $\operatorname{dist}(p,B)=\inf_{q\in B}\|p-q\|$. The \emph{one-sided distance} from a closed set $A$ to $B$ is $\sup_{p\in A}\operatorname{dist}(p,B)$, and the \emph{Hausdorff distance} of $A$ and $B$ is
+For a point $p$ and a closed set $B\subset\mathbb{R}^3$, let
+$\operatorname{dist}(p,B)=\inf_{q\in B}\|p-q\|$.
+For two non-empty compact sets $A,B\subset\mathbb{R}^3$,
+their \emph{Hausdorff distance} is
 \[
-d_H(A,B)=\max\Big\{\sup_{p\in A}\operatorname{dist}(p,B),\ \sup_{p\in B}\operatorname{dist}(p,A)\Big\}
+d_H(A,B)=\max\left\{
+\sup_{p\in A}\operatorname{dist}(p,B),
+\sup_{q\in B}\operatorname{dist}(q,A)
+\right\}
 \]
 \cite{rockafellar1998variational}.
 \end{definition}
 
-The two one-sided distances measure different things. The distance from the mesh to the surface is small if every point of the mesh lies close to the surface. The distance from the surface to the mesh is small if every part of the surface is represented by some part of the mesh. A mesh that misses a part of the surface completely can still have all its vertices on the surface, and only the second one-sided distance reveals this. For this reason we always measure both directions. In Chapter~\ref{ch:theory} we use a local version of this distance, restricted to a box around the singular point (Definition~\ref{def:local-hausdorff}).
+The two directions measure different errors: mesh-to-surface distance measures how far the mesh deviates from the original surface, while surface-to-mesh distance detects parts of the surface that were missed.
+
+Cignoni et al.\ introduced \emph{Metro}, a software tool for comparing triangulated surfaces using surface sampling. It reports numerical measurements, including maximum and mean approximation errors, and visualizes deviations using colour maps \cite{cignoni1998metro}. Its measurements are estimates rather than exact Hausdorff distances.
 
 \subsection{Topological Correctness}
 
-A mesh can be close to the surface and still have the wrong topology, for example two pieces where there should be one. We describe the topology of a mesh by a few simple quantities \cite{Botsch,edelsbrunner2010computational}.
+A geometrically accurate mesh can still have incorrect connectivity, such as disconnected components or artificial holes. We therefore also examine the topology of the reconstructed mesh \cite{Botsch,edelsbrunner2010computational}.
 
 \begin{definition}
 \label{def:mesh-topology}
-Let $\mathcal{M}$ be a triangle mesh with $V$ vertices, $E$ edges and $F$ triangles. An edge is a \emph{boundary edge} if it belongs to exactly one triangle and a \emph{non-manifold edge} if it belongs to more than two triangles. The \emph{Euler characteristic} of $\mathcal{M}$ is
+Let $\mathcal{M}$ be a triangle mesh with $V$ vertices,
+$E$ edges and $F$ faces. An edge is a \emph{boundary edge}
+if it belongs to exactly one triangle, and a
+\emph{non-manifold edge} if it belongs to more than two triangles.
+The \emph{Euler characteristic} is
 \[
-\chi(\mathcal{M})=V-E+F .
+\chi(\mathcal{M})=V-E+F.
 \]
 \end{definition}
 
-\begin{theorem}[\cite{hatcher2002algebraic,edelsbrunner2010computational}]
+\begin{theorem}[Euler characteristic
+\cite{hatcher2002algebraic,edelsbrunner2010computational}]
 \label{thm:euler}
-The Euler characteristic depends only on the topology of the mesh: homeomorphic meshes have the same $\chi$. A compact connected orientable surface of genus $g$ with $b$ boundary curves has $\chi=2-2g-b$.
+For a compact, connected, orientable surface of genus $g$
+with $b$ boundary components, the Euler characteristic is
+\[
+\chi=2-2g-b.
+\]
+It is a topological invariant of the surface.
 \end{theorem}
 
-For example a disk has $\chi=1$, an annulus $\chi=0$ and a sphere $\chi=2$. The Euler characteristic adds over connected components, so two separate disks have $\chi=2$, while two disks that meet in one point (which is not a surface any more, but still a triangle mesh) have $\chi=1+1-1=1$. Together with Corollary~\ref{cor:cone-topology} this gives a simple test: near an isolated singular point, a correct mesh is connected and has $\chi=1$. The test is not complete, since different surfaces can have the same $\chi$, but it detects exactly the failures that occur at singular points: pieces that should meet at the singular point but do not. In addition we count boundary edges that are not caused by cutting the mesh with a box (holes) and non-manifold edges.
+For example, a disk has $\chi=1$, an annulus has $\chi=0$, and a sphere has $\chi=2$.
+
+This is particularly relevant near isolated singular points. By the Conic Structure Theorem~\ref{thm:conic} in Chapter~\ref{ch:implicit}, a sufficiently small neighbourhood of an isolated algebraic singularity is homeomorphic to a cone over its link. Since a cone is contractible, its Euler characteristic is $1$. Thus, a mesh representing this complete neighbourhood should be connected and have $\chi=1$.
+
+The Euler characteristic alone does not determine the complete topology. We therefore also count boundary edges not caused by clipping the extraction domain and non-manifold edges to detect holes and invalid connectivity.
 
 \subsection{Behaviour Near Singular Points}
 
-The extraction methods of this chapter were designed for regular surfaces, and near a singular point their assumptions fail in a few concrete ways. The first one is a direct consequence of the construction of Marching Cubes.
+Standard polygonization methods encounter several difficulties near singular points. First, Marching Cubes creates vertices through interpolation along voxel edges. Therefore, a singular point can become an exact mesh vertex only if it lies on a grid edge (including a grid vertex). Otherwise, the mesh can approximate its neighbourhood without explicitly representing the singular point \cite{lorensen1998marching,wenger2013}.
 
-\begin{proposition}
-\label{prop:mc-vertices}
-Every vertex of a Marching Cubes mesh lies on an edge of the voxel grid whose endpoints have values on different sides of the iso-value, or at a grid node with a value equal to the iso-value. In particular, a singular point that lies on no grid edge is never a vertex of the mesh.
-\end{proposition}
+Second, if all eight corners of a voxel have scalar values on the same side of the iso-value, Marching Cubes produces no triangles in that cell. Consequently, thin surface features entirely contained within a voxel can be missed.
 
-\begin{proof}
-Marching Cubes creates vertices only by the edge interpolation of Definition~\ref{def:edge-interp}, which is applied to edges with a sign change and gives a point of the segment $v_av_b$; for $\alpha\in\{0,1\}$ this point is an endpoint.
-\end{proof}
+Topological ambiguities introduce another problem. The Asymptotic Decider resolves ambiguous cube-face configurations \cite{nielson1991asymptotic}, while Marching Cubes 33 addresses additional ambiguities inside the cube \cite{chernyaev1995marching}. Lewiner et al.\ provide an efficient implementation of this method with topological guarantees for the trilinear interpolant \cite{lewiner2003efficient}. However, these guarantees concern the interpolated field and do not necessarily preserve the topology of the original implicit surface near a singularity.
 
-So the mesh can pass near a singular point but triangulates the cells around it as if the surface were smooth there. The second failure concerns thin features. If all eight corners of a cell have the same sign, Marching Cubes produces no triangle in that cell, even if a part of the surface thinner than a cell passes through it. Near a singular point such thin parts are typical, since the surface can narrow down to a tip, as for the horn $x^2+y^2+z^3$. The third failure concerns topology. The Asymptotic Decider \cite{nielson1991asymptotic}, Marching Cubes 33 \cite{chernyaev1995marching} and its implementation with topological guarantees \cite{lewiner2003efficient} resolve the ambiguous configurations of Section~\ref{sec:marching-cubes} so that the mesh has the topology of the trilinear interpolant in every cell. Near a singular point the trilinear interpolant itself can have a different topology than the surface, for example two nappes of a cone that do not touch, and no choice of triangulation can repair this. Methods with stronger guarantees, such as the isotopic approximation of Plantinga and Vegter \cite{plantinga2004isotopic}, assume that the surface has no singular points at all, and the method of Stander and Hart \cite{stander1997guaranteeing} tracks the critical points of $f$ to guarantee the topology of the polygonization, building on Morse theory, which works with non-degenerate critical points. A survey of polygonization methods for implicit surfaces can be found in \cite{araujo2015survey}. A method that represents the neighbourhood of a singular point faithfully therefore has to use additional knowledge about the singularity. Chapter~\ref{ch:theory} develops this knowledge, and Chapter~\ref{ch:method} uses it.
+Other approaches provide stronger guarantees under different assumptions. Plantinga and Vegter construct isotopic approximations of regular implicit curves and surfaces \cite{plantinga2004isotopic}, while Stander and Hart use interval analysis to locate critical points and account for topology changes during polygonization \cite{stander1997guaranteeing}. These methods do not provide a general solution for reconstructing arbitrary singular neighbourhoods.
 
-
-% =============================================================================
+Therefore, standard polygonization methods alone cannot guarantee a correct representation of a singular neighbourhood. Additional information about the local singularity is needed, motivating the singularity-aware voxel method investigated in this thesis.
 \chapter{Perturbations of Isolated Singularities}
 \label{ch:theory}
 % =============================================================================
 
-Section~\ref{sec:singularities} described the singular points of an implicit surface, and Chapter~\ref{ch:extraction} showed that these are exactly the places where voxel methods like Marching Cubes become unreliable. One way to understand a singular point better is to disturb it a little and look at what the disturbance does, which is the idea of unfolding from Section~\ref{sec:unfolding}. In this chapter we apply this idea to implicit surfaces. We consider
+%Chapter~\ref{ch:implicit} introduced isolated singularities of implicit surfaces, while Chapter~\ref{ch:extraction} discussed why they are difficult for voxel-based extraction methods. 
+We now study how a singular surface changes when its defining function is perturbed. Consider the one-parameter family
 \[
-H_k=F+kG,\qquad S_k=\{p\in\mathbb{R}^3 \mid H_k(p)=0\},
+H_k=F+kG,\qquad S_k=\{p\in\mathbb{R}^3\mid H_k(p)=0\},
 \]
-where $F$ has an isolated singular point at the origin $P$ and $G$ is a fixed polynomial. For $k=0$ we get the singular surface $S_0$, for small $k\neq0$ a nearby surface. We ask:
+where $F$ has an isolated singular point at the origin $P$ and $G$ is a fixed
+polynomial. The surface $S_0$ is singular at $P$, while the nearby surfaces $S_k$
+may have a different local shape or singularity type. We focus on three questions:
 \begin{enumerate}
-    \item[(Q1)] How fast does $S_k$ approach $S_0$ near $P$ as $k\to0$?
-    \item[(Q2)] What happens to $P$: does it stay on the surface, does it stay singular? Are new singular points created, how many, of which type, and how fast do they approach $P$?
-    \item[(Q3)] How much of this does a uniform voxel grid show?
+    \item[(Q1)] How quickly does $S_k$ approach $S_0$ near $P$ as $k\to0$?
+    \item[(Q2)] Does $P$ remain on the surface and singular? Can other singular
+    points appear near it?
+    \item[(Q3)] Which of these changes can be resolved by a uniform voxel grid?
 \end{enumerate}
-The two signs of $k$ are treated separately, because $k<0$ and $k>0$ can behave quite differently. The chapter is theoretical. Results from the literature are quoted with their source, and the statements derived for this thesis are proved. The numerical methods that compute the quantities defined here are described in Chapter~\ref{ch:method}, and the measurements are reported in Chapter~\ref{ch:experiments}.
+We consider positive and negative values of $k$ separately, since the two sides can
+produce different geometries.
 
 % -----------------------------------------------------------------------------
 \section{One-Parameter Families of Implicit Surfaces}
@@ -1252,117 +965,163 @@ The two signs of $k$ are treated separately, because $k<0$ and $k>0$ can behave 
 
 \begin{definition}
 \label{def:family}
-Let $F,G:\mathbb{R}^3\to\mathbb{R}$ be polynomials. The \emph{one-parameter family} defined by $F$ and $G$ consists of the functions and surfaces
+Let $F,G:\mathbb{R}^3\to\mathbb{R}$ be polynomials. The \emph{one-parameter family}
+defined by $F$ and $G$ is
 \begin{equation}
 \label{eq:family}
-H_k=F+kG,\qquad S_k=\{p\in\mathbb{R}^3 \mid H_k(p)=0\},\qquad k\in\mathbb{R}.
+H_k=F+kG,\qquad
+S_k=\{p\in\mathbb{R}^3\mid H_k(p)=0\},\qquad k\in\mathbb{R}.
 \end{equation}
-We call $S_0=\{F=0\}$ the \emph{singular surface}, $G$ the \emph{perturbation} and $k$ the \emph{parameter} of the family.
+Here $S_0=\{F=0\}$ is the original surface, $G$ is the perturbation and $k$ is its
+parameter.
 \end{definition}
 
-We always assume that $S_0$ has an isolated singular point $P$ (Definition~\ref{def:isolated}) and, after a translation, that $P$ is the origin. All statements are local: they concern the part of $S_k$ near $P$, for small $|k|$. We measure local quantities in the closed box
+We assume that $S_0$ has an isolated singular point $P$, translated to the origin.
+Unless stated otherwise, all statements concern a fixed neighbourhood of $P$ and
+sufficiently small $|k|$. We use the box
 \begin{equation}
 \label{eq:box}
-Q_a=\{p\in\mathbb{R}^3 \mid \|p\|_\infty\le a\}=[-a,a]^3,\qquad
+Q_a=\{p\in\mathbb{R}^3\mid \|p\|_\infty\le a\}=[-a,a]^3,
+\qquad
 \|p\|_\infty=\max\{|p_1|,|p_2|,|p_3|\}.
 \end{equation}
-A box is used instead of a ball because it is aligned with the voxel grid of Chapter~\ref{ch:extraction}. Nothing in this chapter depends on this choice: since $\|p\|_\infty\le\|p\|_2\le\sqrt3\,\|p\|_\infty$, every box contains a ball and is contained in a ball of comparable size, so limits and rates of convergence are the same for boxes and balls, and only constants change.
+The box is convenient because it is aligned with the voxel grid. Using a ball
+instead would change only constants, since the Euclidean and maximum norms are
+equivalent in $\mathbb{R}^3$.
 
 \begin{definition}
 \label{def:stationary}
-A point $q$ is a \emph{stationary point} of $H_k$ if $\nabla H_k(q)=0$. It is a \emph{singular point of the surface} $S_k$ if, in addition, $H_k(q)=0$.
+A point $q$ is a \emph{stationary point} of $H_k$ if $\nabla H_k(q)=0$. It is a
+\emph{singular point of the surface} $S_k$ if it is stationary and also satisfies
+$H_k(q)=0$.
 \end{definition}
 
-The distinction matters throughout. A perturbation typically creates several stationary points near $P$, but only those on the zero level are singular points of the surface; a stationary point with $H_k(q)\neq0$ does not lie on $S_k$ at all.
+A perturbation may create stationary points that do not lie on the zero level and therefore are not singular points of $S_k$.
 
-The first part of question (Q2), what happens at the point $P$ itself, can be answered without any computation. Because $F(P)=0$ and $\nabla F(P)=0$,
+At the original singular point $P=0$, the assumptions $F(P)=0$ and
+$\nabla F(P)=0$ give
 \begin{equation}
 \label{eq:at-origin}
-H_k(P)=k\,G(P),\qquad \nabla H_k(P)=k\,\nabla G(P),\qquad
-\operatorname{Hess}H_k(P)=\operatorname{Hess}F(P)+k\operatorname{Hess}G(P).
+H_k(P)=kG(P),\qquad
+\nabla H_k(P)=k\nabla G(P),\qquad
+\operatorname{Hess}H_k(P)=\operatorname{Hess}F(P)
++k\operatorname{Hess}G(P).
 \end{equation}
-
-\begin{proposition}
-\label{prop:fate}
-Let $k\neq0$.
-\begin{enumerate}
-    \item If $G(P)\neq0$, then $P\notin S_k$: the surface \emph{leaves} $P$.
-    \item If $G(P)=0$ and $\nabla G(P)\neq0$, then $P$ is a \emph{regular} point of $S_k$.
-    \item If $G(P)=0$ and $\nabla G(P)=0$, then $P$ \emph{stays singular}.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-All three statements follow from \eqref{eq:at-origin} and Definition~\ref{def:regular-singular}.
-\end{proof}
-
-In the third case the type of the singular point is decided by the Hessian and the higher terms. How degenerate it is can be read from the \emph{corank} of $P$, the number of zero eigenvalues of $\operatorname{Hess}H_k(P)$. Corank $0$ means that the Hessian is invertible, so by the Morse lemma (Theorem~\ref{thm:morse}) $P$ is an ordinary double point $A_1$; a larger corank means a more degenerate point. For example $x^3+y^3+z^3+kx^2$ has the leading terms $kx^2+y^3+z^3$, the normal form of $D_4$: the singular point persists but becomes simpler, with $\mu=4$ instead of $8$. Proposition~\ref{prop:fate} says nothing about singular points away from $P$; those are the subject of Sections~\ref{sec:conservation} and~\ref{sec:diagonal}.
+Consequently, for $k\ne0$ there are three possibilities. If $G(P)\ne0$, then
+$P\notin S_k$. If $G(P)=0$ but $\nabla G(P)\ne0$, then $P$ remains on the
+surface but becomes regular. If both $G(P)=0$ and $\nabla G(P)=0$, then $P$ remains
+singular. In the last case, its type is determined by the Hessian and higher-order
+terms. In particular, an invertible Hessian gives a non-degenerate critical point,
+which is locally of type $A_1$ by the Morse lemma (Theorem~\ref{thm:morse}).
 
 \begin{definition}
 \label{def:order}
-Write $G=G_0+G_1+G_2+\cdots$, with $G_j$ homogeneous of degree $j$. The \emph{order} of $G$ at $P$ is the smallest $m$ with $G_m\neq0$.
+Write the Taylor expansion of $G$ at $P$ as
+$G=G_0+G_1+G_2+\cdots$, where each $G_j$ is homogeneous of degree $j$. The
+\emph{order} of $G$ at $P$ is the smallest $m$ for which $G_m\ne0$.
 \end{definition}
 
-The order is local and does not have to equal the degree: $G=x^2+x$ has degree two but order one. In terms of the order, Proposition~\ref{prop:fate} reads: $m=0$ means that $P$ leaves the surface, $m=1$ that $P$ becomes regular, and $m\ge2$ that $P$ stays singular.
+Thus, order $0$ means that $P$ leaves the surface, order $1$ means that it becomes
+regular, and order at least $2$ means that it remains singular. The order is a local
+property and need not equal the polynomial degree; for example, $G=x^2+x$ has
+degree two but order one.
 
 % -----------------------------------------------------------------------------
 \section{Measuring How Far Two Surfaces Are}
 \label{sec:convergence}
 
-We compare $S_k$ with $S_0$ inside the box $Q_a$ around $P$.
+To compare $S_k$ with $S_0$ near $P$, we use a local version of the Hausdorff
+distance.
 
 \begin{definition}
 \label{def:local-hausdorff}
-For closed sets $A,B\subset\mathbb{R}^3$ the \emph{local Hausdorff distance} in the box $Q_a$ is
+For closed sets $A,B\subset\mathbb{R}^3$, their \emph{local Hausdorff distance} in
+$Q_a$ is
 \[
-d_a(A,B)=\max\Big\{\sup_{p\in A\cap Q_a}\operatorname{dist}(p,B),\ \sup_{p\in B\cap Q_a}\operatorname{dist}(p,A)\Big\},
+d_a(A,B)=\max\left\{
+\sup_{p\in A\cap Q_a}\operatorname{dist}(p,B),\;
+\sup_{p\in B\cap Q_a}\operatorname{dist}(p,A)
+\right\},
 \]
-with the convention $\sup\emptyset=0$. We write $d(k)=d_a(S_k,S_0)$.
+where $\operatorname{dist}(p,B)=\inf_{q\in B}\|p-q\|$ and
+$\sup\emptyset=0$. We write $d(k)=d_a(S_k,S_0)$ when the box is fixed.
 \end{definition}
 
-In words: take every point of one surface inside the box, find how far it is from the other surface, and take the worst case, in both directions. If $d(k)$ is small, every part of each surface near $P$ is close to the other surface. The points are taken inside the box, but their distance is measured to the whole other surface, so the parts of the other surface just outside the box are not counted as errors. For $a=\infty$ this is the Hausdorff distance of Definition~\ref{def:hausdorff}.
+The definition measures both directions: points of either surface inside the box
+are compared with the whole other surface. In particular, the nearest point is
+allowed to lie outside $Q_a$. This avoids treating the artificial boundary of the
+box as part of the geometric error. Unlike the global Hausdorff distance defined
+in Definition~\ref{def:hausdorff}, this quantity restricts which points are tested
+and therefore measures only the behaviour near $P$. Letting $a\to\infty$ gives
+the global two-sided Hausdorff expression; for compact sets this is exactly the
+Hausdorff distance of Definition~\ref{def:hausdorff}, while for non-compact sets it
+may be infinite. It is not the same as taking the Hausdorff distance between
+$A\cap Q_a$ and $B\cap Q_a$, because distances here are measured to the complete
+opposite surface.
 
-To describe how fast quantities go to zero we use the usual asymptotic notation.
-
-\begin{definition}
-\label{def:bigO}
-Let $\beta\ge0$. We write $f(k)=O(|k|^\beta)$ (``$f$ is of order $|k|^\beta$'') if there are constants $C>0$ and $k_0>0$ with $|f(k)|\le C|k|^\beta$ for $0<|k|<k_0$, and $f(k)=\Theta(|k|^\beta)$ if moreover $|f(k)|\ge c|k|^\beta$ for some $c>0$.
-\end{definition}
-
-For example, ``the surface moves by $O(|k|)$'' means that it moves by a distance at most proportional to $|k|$.
+Throughout this chapter, we use $f(k)=O(|k|^\beta)$, for $\beta\ge0$, to mean that
+$|f(k)|\le C|k|^\beta$ for some $C>0$ and all sufficiently small nonzero $k$.
+We write $f(k)=\Theta(|k|^\beta)$ when there is also a lower bound
+$|f(k)|\ge c|k|^\beta$ for some $c>0$. Thus, $\Theta$ describes a quantity that
+is bounded both above and below by the same power of $|k|$.
 
 \begin{definition}
 \label{def:rate}
-Let $k\to0$ from one side. The surface $S_k$ converges to $S_0$ with \emph{rate} $\alpha>0$ if $d(k)=\Theta(|k|^\alpha)$; we then write
+The surfaces $S_k$ converge to $S_0$ with \emph{rate} $\alpha>0$ from one side
+of $k=0$ if $d(k)=\Theta(|k|^\alpha)$. We use
 \[
-d(k)\approx C\,|k|^\alpha\qquad\text{for small }|k|,
+d(k)\approx C|k|^\alpha
 \]
-and call $C$ the \emph{constant}. Similarly, singular points $q(k)$ of $S_k$ converge to $P$ with rate $\gamma$ if $\|q(k)\|=\Theta(|k|^\gamma)$.
+as a convenient description of this behaviour, where $C$ indicates the scale of
+the deformation. Similarly, a singular point $q(k)$ converges to $P$ with rate
+$\gamma$ if $\|q(k)\|=\Theta(|k|^\gamma)$.
 \end{definition}
 
-A larger $\alpha$ means faster convergence. The rate $\alpha=1$ means that the surface moves proportionally to $k$; $\alpha=\tfrac13$ means that it moves much more, since $|k|^{1/3}\gg|k|$ for small $k$ (for $k=10^{-3}$: $0.1$ against $0.001$). The constant $C$ tells how large the deformation is, not how fast it shrinks. On a log--log plot, where both axes use logarithmic scales, $d(k)\approx C|k|^\alpha$ becomes the straight line $\log d=\log C+\alpha\log|k|$ with slope $\alpha$, which is how the rate is measured in Chapter~\ref{ch:experiments}.
+A larger exponent means faster convergence. For example, $\alpha=1$ describes
+linear convergence, whereas $\alpha=\frac13$ is slower because
+$|k|^{1/3}\gg|k|$ when $|k|$ is small. On a log--log plot, a power-law relation
+$d(k)\approx C|k|^\alpha$ appears approximately as a straight line with slope
+$\alpha$.
 
-Some facts about the convergence hold without computing anything. First, every limit of points $q_k\in S_k\cap Q_a$ lies on $S_0$, for every $G$: since $G$ is bounded on $Q_a$, $F(q_k)=-kG(q_k)\to0$. Second, if $F$ takes both signs in every neighbourhood of a point $p\in S_0$, then $S_k$ meets every neighbourhood of $p$ for small $|k|$. For the cubic cones of our experiments this gives the following statement.
+For a homogeneous cubic $F$ whose zero set has no singular point other than the
+origin, the sets $S_k$ approach $S_0$ locally from both sides of $k=0$ in the
+following sense. First, if $k_n\to0$ and points $p_n\in S_{k_n}$ converge to a
+point $p$, then $p$ must lie on $S_0$. This follows from
+$F(p_n)=-k_nG(p_n)\to0$. Second, every point of $S_0$ can be approached by
+points of $S_k$ for all sufficiently small positive or negative $k$. At a
+nonzero point of $S_0$, this is because the point is regular and $F$ takes both
+positive and negative values nearby. At the origin, the same property follows
+from the fact that a homogeneous cubic is odd: $F(-p)=-F(p)$. Since $kG$ is
+small near the origin when $k$ is small, these opposite signs persist for
+$H_k=F+kG$, and continuity gives a zero between the two points.
+This two-sided behaviour does not hold for every isolated real singularity. For
+example, $x^2+y^2+z^2+k=0$ is empty for $k>0$ and is a sphere of radius
+$\sqrt{|k|}$ for $k<0$. Thus, convergence to the isolated zero at the origin is
+only one-sided in this case.
 
-\begin{proposition}
-\label{prop:set-convergence}
-Let $F$ be a homogeneous cubic with an isolated singular point at the origin. Then for every polynomial $G$ and every $a>0$ the surfaces $S_k$ converge to $S_0$ inside $Q_a$ in the sense of sets (Painlevé--Kuratowski convergence \cite{rockafellar1998variational}), from both sides of $k=0$.
-\end{proposition}
+An upper bound for one direction of the local distance follows from the
+\L{}ojasiewicz inequality.
 
-\begin{proof}
-Limits of points of $S_k\cap Q_a$ lie on $S_0$ by the first fact. For the second, let $p\in S_0$ and let $U$ be a convex neighbourhood of $p$. The gradient $\nabla F$ is homogeneous of degree two, so if it vanished at some $q\neq0$ it would vanish on the whole line through $q$, and the singular point would not be isolated. Hence every $p\neq0$ of $S_0$ is a regular point, and $F$ takes both signs in $U$. For $p=0$ choose $u$ with $F(u)\neq0$; then $F(tu)=t^3F(u)$ and $F(-tu)=-t^3F(u)$ have opposite signs, and both points lie in $U$ for small $t>0$. In both cases there are $a',b'\in U$ with $F(a')<0<F(b')$. For $|k|$ small enough $H_k$ keeps these signs, and by the intermediate value theorem it vanishes on the segment $[a',b']\subset U$. Hence $S_k\cap U\neq\emptyset$.
-\end{proof}
-
-Set convergence can fail where $F$ does not change sign. For $x^2+y^2+z^2+k$ the surface is empty for $k>0$ and a sphere of radius $\sqrt{|k|}$ for $k<0$, so the convergence is only one-sided.
-
-An upper bound on the distance follows from the Łojasiewicz inequality.
-
-\begin{theorem}[Łojasiewicz inequality \cite{lojasiewicz1959division,bochnak1998real}]
+\begin{theorem}[\L{}ojasiewicz inequality
+\cite{lojasiewicz1959division,bochnak1998real}]
 \label{thm:lojasiewicz}
-Let $F$ be a polynomial and $K\subset\mathbb{R}^3$ compact. There are constants $c>0$ and $\ell\ge1$ such that $|F(p)|\ge c\operatorname{dist}(p,S_0)^\ell$ for all $p\in K$.
+Let $F$ be a polynomial and $K\subset\mathbb{R}^3$ compact. There are constants
+$c>0$ and $\ell\ge1$ such that
+\[
+|F(p)|\ge c\,\operatorname{dist}(p,S_0)^\ell
+\qquad\text{for all }p\in K.
+\]
 \end{theorem}
 
-On $S_k$ we have $|F|=|k||G|$, so no point of $S_k\cap K$ is farther than $(|k|\max_K|G|/c)^{1/\ell}$ from $S_0$: one half of the local Hausdorff distance is always $O(|k|^{1/\ell})$. For a homogeneous cubic with $\nabla F\neq0$ away from the origin one can take $\ell=3$. On the unit sphere $F$ vanishes only to first order at its zeros, so $|F(u)|\ge c\operatorname{dist}(u,S_0)\ge c\operatorname{dist}(u,S_0)^3$ there, and both sides scale by $t^3$ under $u\mapsto tu$ because $S_0$ is a cone. The precise rate is given by the scaling argument of the next section.
+On $S_k$, we have $|F|=|kG|$. Since $G$ is bounded on $K$, the theorem gives
+\[
+\sup_{p\in S_k\cap K}\operatorname{dist}(p,S_0)=O(|k|^{1/\ell}).
+\]
+This bounds the distance from $S_k$ to $S_0$, but does not by itself bound the
+opposite direction. If $F$ is a homogeneous cubic and $S_0$ is smooth away from
+its apex, one can take $\ell=3$: on the unit sphere, $F$ vanishes to first order
+along its zero set, and homogeneity transfers the resulting estimate to all
+scales.
 
 % -----------------------------------------------------------------------------
 \section{Scaling Estimate for the Convergence Rate}
@@ -1371,426 +1130,718 @@ On $S_k$ we have $|F|=|k||G|$, so no point of $S_k\cap K$ is farther than $(|k|\
 
 \subsection{The Idea in One Variable}
 
-Consider $f_k(x)=x^3+kx$. For $k=0$ its only zero is $x=0$, a triple zero. For $k<0$ there are three zeros, $0$ and $\pm\sqrt{-k}$; for $k>0$ only $0$ remains, but the graph turns from a horizontal inflection into a steep crossing (Figure~\ref{fig:one-variable}). Both changes happen at the same length scale $|x|\approx\sqrt{|k|}$, which can be predicted without solving anything: the two terms $x^3$ and $kx$ are of equal size when $|x|^3=|k|\,|x|$, that is, $|x|=|k|^{1/2}$. For $|x|\gg|k|^{1/2}$ the cubic term dominates and $f_k$ looks like $f_0$, for $|x|\ll|k|^{1/2}$ the perturbation dominates. The same balance for $f_k(x)=x^3+k$ gives $|x|^3=|k|$, the scale $|k|^{1/3}$, and indeed the zero is $x=-k^{1/3}$.
+A simple example shows how the size of a perturbation determines the scale of
+the change. Consider
+\[
+f_k(x)=x^3+kx=x(x^2+k).
+\]
+When $k=0$, the graph crosses the axis at the origin with a horizontal tangent.
+For $k<0$, two additional zeros appear at $x=\pm\sqrt{-k}$, while for $k>0$
+the origin remains the only zero. The new zeros therefore occur at the scale
+$|x|=\sqrt{|k|}$. This can be predicted by balancing the two terms,
+\[
+|x|^3=|k|\,|x|\quad\Longrightarrow\quad |x|=|k|^{1/2}.
+\]
+For a constant perturbation, $f_k(x)=x^3+k$, the same argument gives the scale
+$|x|=|k|^{1/3}$. This simple balancing idea also helps describe the deformation
+of surfaces in several variables.
 
 \begin{figure}[!h]
 \centering
 \begin{tikzpicture}
 \begin{axis}[width=0.62\textwidth, height=0.42\textwidth,
-    xlabel={$x$}, ylabel={$f_k(x)$}, xmin=-0.32, xmax=0.32, ymin=-0.012, ymax=0.012,
+    xlabel={$x$}, ylabel={$f_k(x)$}, xmin=-0.15, xmax=0.15,
+    ymin=-0.0055, ymax=0.0055,
     axis lines=middle, legend pos=north west, legend cell align=left,
     legend style={font=\small}, yticklabel style={/pgf/number format/fixed}]
-\addplot[black, thick, domain=-0.3:0.3, samples=120] {x^3};
+\addplot[black, thick, domain=-0.15:0.15, samples=120] {x^3};
 \addlegendentry{$k=0$}
-\addplot[blue, thick, domain=-0.3:0.3, samples=120] {x^3-0.01*x};
-\addlegendentry{$k=-0.01$}
-\addplot[red, thick, dashed, domain=-0.3:0.3, samples=120] {x^3+0.01*x};
-\addlegendentry{$k=+0.01$}
-\addplot[gray, densely dotted] coordinates {(-0.1,-0.012) (-0.1,0.012)};
-\addplot[gray, densely dotted] coordinates {(0.1,-0.012) (0.1,0.012)};
+\addplot[blue, thick, domain=-0.15:0.15, samples=120] {x^3-0.01*x};
+\addlegendentry{$k=-10^{-2}$}
+\addplot[red, thick, dashed, domain=-0.15:0.15, samples=120] {x^3+0.01*x};
+\addlegendentry{$k=+10^{-2}$}
+\addplot[gray, densely dotted] coordinates {(-0.1,-0.0055) (-0.1,0.0055)};
+\addplot[gray, densely dotted] coordinates {(0.1,-0.0055) (0.1,0.0055)};
 \end{axis}
 \end{tikzpicture}
-\caption[Scaling in one variable]{$f_k(x)=x^3+kx$. The changes caused by the perturbation are confined to $|x|\lesssim\sqrt{|k|}=0.1$ (dotted lines); outside, the three graphs are almost the same.}
+\caption[Scaling in one variable]{$f_k(x)=x^3+kx$. The value $|k|=10^{-2}$
+is chosen only for illustration. The dotted lines at $x=\pm0.1$ mark the two
+additional zeros for $k<0$ and show the scale $|x|=\sqrt{|k|}$.}
 \label{fig:one-variable}
 \end{figure}
 
 \subsection{Weights and the Scaling Estimate}
 
-For some surfaces the variables enter the equation with different powers. In $F=x^2+y^2+z^3$ the variables $x$ and $y$ appear in quadratic form, while $z$ appears in cubic form, so the balance has to be done with a different length in each direction. This is what the weights of Definition~\ref{def:quasihomogeneous} are for.
+Different variables may approach a singular point at different rates. For
+example, $F=x^2+y^2+z^3$ has weights
+$w=(\frac12,\frac12,\frac13)$. Weighted homogeneity and principal parts are
+standard tools in singularity theory \cite{arnold1985singularities,greuel2007introduction}.
 
 \begin{definition}
 \label{def:principal-part}
-Let $w=(w_x,w_y,w_z)$ be positive weights. The \emph{principal part} $F_0$ of $F$ is the sum of its terms of weighted degree $1$, provided all other terms have weighted degree larger than $1$. For a perturbation $G$, the \emph{weighted order} $d_w(G)$ is the minimum of $d_w(x^ay^bz^c)$ over the monomials $x^ay^bz^c$ of $G$.
+For positive weights $w=(w_x,w_y,w_z)$, the weighted degree of a monomial is
+$d_w(x^ay^bz^c)=aw_x+bw_y+cw_z$. The \emph{principal part} $F_0$ consists
+of the terms of weighted degree $1$, when all remaining terms have greater
+weighted degree. The \emph{weighted order} $d_w(G)$ is the smallest weighted
+degree among the monomials of $G$.
 \end{definition}
 
-The principal parts and weights of the surfaces used in the experiments are listed below.
-\begin{center}
-\small
-\begin{tabular}{l l}
-\toprule
-Principal part $F_0$ & Weights $w$ \\
-\midrule
-$x^2+y^2-z^2$ & $(\frac12,\frac12,\frac12)$ \\
-$x^2\pm y^2+z^3$ & $(\frac12,\frac12,\frac13)$ \\
-$x^2+y^3+z^2$ & $(\frac12,\frac13,\frac12)$ \\
-$x^2+y^3+z^3$, $x^2+y^3-3yz^2$ & $(\frac12,\frac13,\frac13)$ \\
-the four cubic cones & $(\frac13,\frac13,\frac13)$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-On a region where the coordinates have the sizes $t^{w_x}$, $t^{w_y}$ and $t^{w_z}$, the principal part of $F$ has size approximately $t$, while the perturbation has size approximately $|k|\,t^{d_w(G)}$. Balancing these terms gives
+Under the scaling
 \[
-t=|k|\,t^{d_w(G)}
-\quad\Longrightarrow\quad
-t=\lambda(k):=|k|^{1/(1-d_w(G))}
+(x,y,z)\mapsto(t^{w_x}x,t^{w_y}y,t^{w_z}z),
 \]
-when $d_w(G)<1$. We call $\lambda(k)$ the \emph{characteristic scale} of the family. The deformation is concentrated in the \emph{inner region} around $P$, whose size along the axis $i$ is $\lambda(k)^{w_i}$; outside it, in the \emph{outer region}, $S_k$ stays close to $S_0$ and moves only by $O(|k|)$. This gives the following scaling estimate for the convergence rate:
+the principal part scales like $t$, while the perturbation scales like
+$|k|t^{d_w(G)}$. Balancing the two gives the characteristic scale
 \begin{equation}
-\alpha\in
-\left[
-\min\left(1,\frac{w_{\min}}{1-d_w(G)}\right),\
-\min\left(1,\frac{w_{\max}}{1-d_w(G)}\right)
-\right],
-\label{eq:r-alpha}
+\label{eq:lambda}
+\lambda(k)=|k|^{1/(1-d_w(G))},\qquad d_w(G)<1.
 \end{equation}
-where $w_{\min}$ and $w_{\max}$ are the smallest and the largest weight. If $d_w(G)\ge1$, the estimated rate is $\alpha=1$. This principle has its background in the theory of deformations of quasi-homogeneous singularities \cite{arnold1985singularities,greuel2007introduction}.
+The corresponding spatial scales are $\lambda^{w_x}$, $\lambda^{w_y}$ and
+$\lambda^{w_z}$. They lead to the following rough estimate for the convergence
+rate:
+\begin{equation}
+\label{eq:r-alpha}
+\alpha\in\left[
+\min\!\left(1,\frac{w_{\min}}{1-d_w(G)}\right),
+\min\!\left(1,\frac{w_{\max}}{1-d_w(G)}\right)
+\right],
+\end{equation}
+where $w_{\min}$ and $w_{\max}$ are the smallest and largest weights. This is a
+scaling estimate rather than a general guarantee; the actual rate also depends
+on the real shape of the surface and on the perturbation. For example, for
+$F=x^2+y^2+z^3$ and $G=1$, it predicts
+$\alpha\in[\frac13,\frac12]$. If $d_w(G)\ge1$, the expected change is
+linear in $|k|$ or smaller.
 
-For example, for $F=x^2+y^2+z^3$ and $G=1$ we have $d_w(G)=0$, which gives the predicted range $\alpha\in[\frac13,\frac12]$. For $G=z$ we have $d_w(G)=\frac13$, which gives $\alpha\in[\frac12,\frac34]$. For the ordinary double point all weights are $\frac12$: $G=1$ gives $\alpha=\frac12$, and $G=x$, with $d_w(x)=\frac12$, gives $\alpha=1$, so a linear perturbation moves an ordinary double point linearly and does not open it at first order. For the cubic cones all weights are $\frac13$, and if the lowest terms of $G$ have the ordinary degree $m<3$ the estimate reduces to
+If $F$ and $G$ are homogeneous of degrees $d$ and $m<d$, respectively, the
+scaling is exact. With $\sigma=\operatorname{sign}(k)$,
+$\lambda=|k|^{1/(d-m)}$ and
+$M_\sigma=\{u\in\mathbb{R}^3\mid F(u)+\sigma G(u)=0\}$, substitution gives
+\begin{equation}
+\label{eq:self-similar}
+S_k=\lambda M_\sigma,\qquad
+ d_a(S_k,S_0)=\lambda\,d_{a/\lambda}(M_\sigma,S_0).
+\end{equation}
+If
+$C_\sigma=\lim_{b\to\infty}d_b(M_\sigma,S_0)$ exists and is finite and
+positive, then
 \[
-\alpha=\frac{1}{3-m}.
+d_a(S_k,S_0)=C_\sigma|k|^{1/(d-m)}(1+o(1)).
 \]
+The convergence rate is therefore $1/(d-m)$, while the constant may differ
+for positive and negative $k$.
 
-These values are scaling estimates rather than guaranteed bounds. The exponent observed in the experiments also depends on the real geometry of the surface and on the sign of $k$, and the predicted ranges are therefore compared with the measured rates in Chapter~\ref{ch:experiments}. In one case the estimate is exact.
-
-\begin{proposition}[Self-similarity]
-\label{prop:self-similar}
-Let $F$ be homogeneous of degree $d$ and $G$ homogeneous of degree $m<d$, let $k\neq0$, $\sigma=\operatorname{sign}k$ and $\lambda=|k|^{1/(d-m)}$. Then
-\begin{enumerate}
-    \item $S_k=\lambda M_\sigma$, where $M_\sigma=\{u \mid F(u)+\sigma G(u)=0\}$ is the \emph{model surface};
-    \item $d_a(S_k,S_0)=\lambda\,d_{a/\lambda}(M_\sigma,S_0)$, and $d_a(S_k,S_0)/\lambda$ increases to the Hausdorff distance $C_\sigma=d_\infty(M_\sigma,S_0)$ as $k\to0$ with fixed sign $\sigma$.
-\end{enumerate}
-Consequently, if $0<C_\sigma<\infty$, then $d_a(k)=C_\sigma|k|^{1/(d-m)}(1+o(1))$, and the rate of convergence is exactly $\alpha=1/(d-m)$.
-\end{proposition}
-
-\begin{proof}
-(1) $H_k(\lambda u)=\lambda^dF(u)+k\lambda^mG(u)=\lambda^d\big(F(u)+\sigma G(u)\big)$, because $k\lambda^m=\sigma\lambda^{d-m}\lambda^m$. (2) The cone satisfies $S_0=\lambda S_0$, and $\lambda Q_{a/\lambda}=Q_a$, so all points and distances in Definition~\ref{def:local-hausdorff} scale by $\lambda$. The box $Q_{a/\lambda}$ grows as $\lambda\to0$, and $d_b$ is nondecreasing in $b$, with the limit $d_\infty$.
-\end{proof}
-
-So for a homogeneous $G$ the family is exactly self-similar for each sign of $k$: $S_k$ is a fixed surface, scaled by $|k|^{1/(d-m)}$. The model surfaces for $k<0$ and $k>0$ are in general different, which is why the constants $C_-$ and $C_+$ can differ even when the rates agree. For the cubic cones the rate is exactly $\frac13$ for $G=1$, $\frac12$ for linear $G$ and $1$ for homogeneous quadratic $G$; the constant $C_\sigma$ depends on the direction of $G$, not only on its order.
-
-\subsection{Relation to the Blowup}
-
-The substitution $p=\lambda(k)u$ is the weighted blowup of Section~\ref{sec:blowup}, applied to the point $(p,k)=(0,0)$ of the four-dimensional space of positions and parameters, with the weight $1$ (or $w_i$) for the spatial variables and the weight $d-m$ (or $1-d_w(G)$) for $k$. The model surfaces $M_\pm$ are what is seen in the directional charts $\bar k=\pm1$ \cite{kristiansen2019resolution}. In this sense the blowup, introduced in Chapter~\ref{ch:implicit} for dynamical systems, resolves the singular limit $k\to0$ of a family of implicit surfaces: it separates the inner region, where the surface is a fixed model, from the outer region, where it is the singular surface.
 
 % -----------------------------------------------------------------------------
 \section{Essential and Inessential Perturbations}
 \label{sec:essential}
 
-The scaling explains the size of the deformation. It does not explain which perturbations really change the singularity. Some perturbations only move or stretch the surface without changing the local type of the singular point.
+The scaling estimate describes the size of a deformation, but it does not tell
+whether the perturbation genuinely changes the singularity. Some perturbations
+only move or reparameterize the surface to first order.
 
-\begin{proposition}
-\label{prop:first-order}
-Let $G=a_x\partial_xF+a_y\partial_yF+a_z\partial_zF+bF$ with polynomials $a_x,a_y,a_z,b$, and let $a=(a_x,a_y,a_z)$. Then
+In particular, suppose
 \[
-\big(1+k\,b(p)\big)\,F\big(p+k\,a(p)\big)=F(p)+kG(p)+O(k^2)
+G=a_x\partial_xF+a_y\partial_yF+a_z\partial_zF+bF,
 \]
-uniformly for $p$ in a bounded set.
-\end{proposition}
+where $a_x,a_y,a_z,b$ are polynomials and $a=(a_x,a_y,a_z)$. Taylor expansion
+gives
+\begin{equation}
+\label{eq:first-order}
+(1+kb(p))F(p+ka(p))=F(p)+kG(p)+O(k^2),
+\end{equation}
+uniformly for $p$ in a bounded set. Near the origin, the factor $1+kb$ is close
+to one and the map $p\mapsto p+ka(p)$ is a small coordinate change. Therefore,
+perturbations of this form do not change the singularity to first order.
 
-\begin{proof}
-By Taylor's theorem, $F(p+ka(p))=F(p)+k\,a(p)\cdot\nabla F(p)+O(k^2)$. Multiplying by $1+kb(p)$ gives $F+k\big(a\cdot\nabla F+bF\big)+O(k^2)=F+kG+O(k^2)$.
-\end{proof}
-
-Near $P$ the factor $1+kb$ is close to $1$ and does not change the zero set, and $p\mapsto p+ka(p)$ is a small change of coordinates. So, to first order in $k$, adding $kG$ is equivalent to a change of coordinates and a multiplication of the equation by a factor close to $1$: the singularity is only moved or stretched, not genuinely changed. For example, for $F=x^3$ and $G=x^2=\tfrac13\partial_xF$,
-\[
-x^3+kx^2=\Big(x+\frac{k}{3}\Big)^3-\frac{k^2}{3}x-\frac{k^3}{27},
-\]
-so adding $kx^2$ is, to first order in $k$, equivalent to replacing $x$ by $x+\frac{k}{3}$, and the remaining terms are of order $k^2$ or higher.
-
-To separate the perturbations that genuinely change the singularity from those that only move or stretch it, we use the Tjurina algebra $T_F=\mathcal O/(F,\partial_xF,\partial_yF,\partial_zF)$ of Definition~\ref{def:milnor}.
+To describe the directions that can change the singularity, we use the Tjurina
+algebra from Definition~\ref{def:milnor}.
 
 \begin{definition}
 \label{def:essential}
-The class $[G]\in T_F$ of a perturbation $G$ is called its \emph{essential part}. If $[G]=0$, the perturbation is \emph{inessential}; if $[G]\neq0$, it has a nonzero essential part. Written in a basis of $T_F$, the coefficients of $[G]$ are the \emph{essential coordinates} of $G$.
+The class $[G]\in T_F$ of a perturbation is called its \emph{essential part}. If
+$[G]=0$, the perturbation is \emph{inessential} to first order; otherwise it has
+a nonzero essential part. The coefficients of $[G]$ in a basis of $T_F$ are its
+\emph{essential coordinates}.
 \end{definition}
 
-By Proposition~\ref{prop:first-order}, an inessential perturbation only moves or stretches the surface to first order, and any genuine change of the singularity, if it occurs, comes from terms of order $k^2$ or higher. The basis elements of $T_F$ are the independent directions in which the singularity can be changed; they are the coordinates of the versal deformation of the singularity \cite{greuel2007introduction,arnold1985singularities}.
+Thus, the Tjurina algebra identifies perturbation directions that are independent
+up to first-order coordinate changes and multiplication of the defining equation
+by a non-vanishing factor. Its basis elements describe the independent directions
+in a versal deformation of the singularity
+\cite{greuel2007introduction,arnold1985singularities}.
 
-\begin{example}
-\label{ex:tjurina-A1}
-Consider $F=x^2+y^2-z^2+xyz$. Its partial derivatives are
-\[
-\partial_xF=2x+yz,\qquad \partial_yF=2y+xz,\qquad\partial_zF=-2z+xy.
-\]
-Their linear terms $2x$, $2y$ and $-2z$ are independent, so the variables $x$, $y$ and $z$ can be eliminated: all terms containing them are equivalent to zero, and only the constant term remains. The Tjurina algebra has the basis $\{1\}$. Only a constant perturbation has a nonzero essential part; perturbations such as $x$, $y$, $z$ or $xy$ are inessential.
-\end{example}
-
-For the ordinary double point the second-order effect of an inessential linear perturbation can be written down explicitly. For $F=\frac12u^{\top}Au$ with $A$ invertible and $G=c\cdot u$, completing the square gives
-\[
-F+kG=\tfrac12\,\big(u+kA^{-1}c\big)^{\top}A\,\big(u+kA^{-1}c\big)-\tfrac{k^2}{2}\,c^{\top}A^{-1}c ,
-\]
-a translation by $O(|k|)$ plus a constant of order $k^2$. The cone opens at the scale $\sqrt{k^2}=|k|$, in agreement with $\alpha=1$ from the scaling estimate.
+For the ordinary double point
+$F=x^2+y^2-z^2+xyz$, the partial derivatives have independent linear terms
+$2x$, $2y$ and $-2z$. Its Tjurina algebra therefore has basis $\{1\}$: a constant
+perturbation is essential, while perturbations such as $x$, $y$, $z$ and $xy$ are
+inessential to first order.
 
 % -----------------------------------------------------------------------------
 \section{Conservation of the Milnor Number}
 \label{sec:conservation}
 
-The Milnor number also has a counting interpretation, which controls how many singular points a perturbation can create.
+The Milnor number also controls how many stationary points can appear near the
+original singularity. The following standard result is known as conservation of
+number.
 
-\begin{theorem}[Conservation of number \cite{milnor1968singular,greuel2007introduction}]
+\begin{theorem}[Conservation of number
+\cite{milnor1968singular,greuel2007introduction}]
 \label{thm:conservation}
-Let $F$ have an isolated critical point at the origin with Milnor number $\mu$. There are a neighbourhood $U$ of the origin in $\mathbb{C}^3$ and $\delta>0$ such that for $0<|k|<\delta$ the critical points of $H_k=F+kG$ in $U$ are isolated and the sum of their Milnor numbers equals $\mu$.
+Suppose that the complexification of $F$ has an isolated critical point at the
+origin with Milnor number $\mu$. For a sufficiently small neighbourhood $U$ of
+the origin in $\mathbb{C}^3$ and sufficiently small $|k|$, the critical points
+of $H_k=F+kG$ in $U$ are isolated and the sum of their Milnor numbers is $\mu$.
 \end{theorem}
 
-This means that the total multiplicity of the stationary points is preserved, even if the original critical point splits into several different points. However, this does not mean that all stationary points are singular points of the perturbed surface. A stationary point $q$ is a singular point of $S_k$ only if it is real and also satisfies $H_k(q)=0$ (Definition~\ref{def:stationary}). Two consequences are used in this thesis.
-\begin{enumerate}
-    \item A perturbation creates at most $\mu$ singular points near $P$: at most $8$ for the cubic cones, $4$ for $D_4$, $2$ for $A_2$ and $1$ for $A_1$.
-    \item A numerical search for stationary points that finds points whose multiplicities add up to $\mu$ is consistent with having found all of them (Section~\ref{sec:r-method}).
-\end{enumerate}
-Which stationary points are real depends on the sign of $k$; points that are real for one sign are often complex for the other, which is another reason why the two sides of $k=0$ can behave differently.
+In other words, the total multiplicity of the stationary points is preserved,
+even if the original point splits into several points. Only stationary points
+that are real and also satisfy $H_k(q)=0$ are singular points of the real surface.
+Since each isolated critical point has Milnor number at least one, the number of
+such singular points cannot exceed $\mu$. The result applies when the complex
+critical point is isolated; an isolated real singular point alone does not always
+ensure this condition.
 
 % -----------------------------------------------------------------------------
 \section{Linear Perturbations of Diagonal Cubic Cones}
 \label{sec:diagonal}
 
-For the cones $F=a_1x_1^3+a_2x_2^3+a_3x_3^3$, $a_i\neq0$, which include the Fermat cones $x^3+y^3\pm z^3$, all singular points of $F+kG$ with a linear $G$ can be found in closed form.
-
-\begin{proposition}
-\label{prop:linear}
-Let $F=a_1x_1^3+a_2x_2^3+a_3x_3^3$ with $a_i\neq0$, $G=c_1x_1+c_2x_2+c_3x_3\neq0$ and $k\neq0$.
-\begin{enumerate}
-    \item The stationary points of $H_k$ satisfy $3a_ix_i^2=-kc_i$; they are real if and only if $kc_ia_i\le0$ for all $i$.
-    \item At every stationary point $q$, $H_k(q)=\frac{2k}{3}G(q)$.
-    \item $S_k$ has a singular point if and only if the stationary points are real and there are signs $\varepsilon_i\in\{\pm1\}$ with
-          \begin{equation}
-          \label{eq:balance}
-          \sum_{i:\,c_i\neq0}\varepsilon_i\,c_i\Big|\frac{c_i}{a_i}\Big|^{1/2}=0 .
-          \end{equation}
-          Each such choice of signs gives one singular point, $q_i=\varepsilon_i\sqrt{|kc_i/(3a_i)|}$, at the distance $\|q\|=\sqrt{|k|/3}\,\big(\sum_i|c_i/a_i|\big)^{1/2}$ from the origin.
-    \item The singular point is an ordinary double point ($A_1$) if all $c_i$ are nonzero, and a cusp ($A_2$) if exactly one of them vanishes.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(1) is the equation $\nabla H_k=0$. (2) At a stationary point $a_ix_i^3=x_i\cdot a_ix_i^2=-\frac k3c_ix_i$, so $F(q)=-\frac k3G(q)$ and $H_k(q)=\frac{2k}{3}G(q)$. (3) By (2), $q$ is singular exactly when $G(q)=0$, and inserting $q_i$ gives $\sqrt{|k|/3}$ times the left side of \eqref{eq:balance}. (4) The Hessian at $q$ is $\operatorname{diag}(6a_iq_i)$. If all $q_i\neq0$ it is invertible and $q$ is $A_1$ by the Morse lemma. If $c_j=0$, then $q_j=0$, the Hessian has one zero entry, and together with the cubic term $a_jx_j^3$ in that direction this is the normal form of $A_2$. If two of the $c_i$ vanish, the sum in \eqref{eq:balance} has a single nonzero term and cannot vanish.
-\end{proof}
-
-The proposition gives one more reason why the rate of the singular points is $\gamma=\frac12$, the same as the characteristic scale $\lambda(k)=|k|^{1/2}$ of linear perturbations. For $F=x^3+y^3+z^3$ and $k<0$ the stationary points are real exactly when all $c_i\ge0$, and the balance condition reads $\sum\varepsilon_ic_i^{3/2}=0$. Thus $G=x$ ($\pm1\neq0$) and $G=x+y+z$ ($\pm1\pm1\pm1\neq0$) create no singular points, $G=x+y$ creates two cusps $(\pm s,\mp s,0)$ with $s=\sqrt{|k|/3}$, and $G=x+y+2^{2/3}z$, for which $1+1-(2^{2/3})^{3/2}=0$, creates two ordinary double points. For the family $G=x+y+cz$ with $c\ge0$ the values of $H_k$ at the stationary points are proportional to $\pm1\pm1\pm c^{3/2}$, and one of them vanishes only for $c=0$ and for $c=2^{2/3}\approx1.5874$. Every other $c$, for example $c=1$, gives a smooth $S_k$. A small change of the direction of $G$ moves the stationary points off the surface, which is why the directions that create singular points have to be searched for (Section~\ref{sec:r-sweep}).
-
-The two Fermat cones are related by the reflection $\rho(x,y,z)=(x,y,-z)$: $x^3+y^3-z^3=(x^3+y^3+z^3)\circ\rho$, hence
+A useful explicit case is a diagonal homogeneous cubic
+\[
+F=a_1x_1^3+a_2x_2^3+a_3x_3^3,\qquad a_i\ne0,
+\]
+perturbed by $G=c_1x_1+c_2x_2+c_3x_3\ne0$. The stationary points of $H_k=F+kG$
+satisfy
+\[
+3a_ix_i^2=-kc_i.
+\]
+They are real precisely when $kc_i a_i\le0$ for every $i$. At each such point
+$q$, the stationary-point equations also give
+\[
+H_k(q)=\frac{2k}{3}G(q).
+\]
+Therefore, a stationary point lies on the perturbed surface exactly when
+$G(q)=0$. For each nonzero $c_i$, write
+\[
+q_i=\varepsilon_i\sqrt{\left|\frac{kc_i}{3a_i}\right|},
+\qquad \varepsilon_i\in\{-1,1\},
+\]
+while $q_i=0$ if $c_i=0$. The condition $G(q)=0$ becomes
 \begin{equation}
-\label{eq:reflection}
-(x^3+y^3-z^3)+kG=\big(x^3+y^3+z^3+k\,(G\circ\rho)\big)\circ\rho .
+\label{eq:balance}
+\sum_{i:c_i\ne0}\varepsilon_i c_i
+\left|\frac{c_i}{a_i}\right|^{1/2}=0.
 \end{equation}
-A result for $x^3+y^3+z^3$ and the perturbation $G\circ\rho$ is therefore a result for $x^3+y^3-z^3$ and $G$, mirrored. A fixed perturbation such as $x+z$, however, is a different perturbation for the two cones.
+Thus, the existence of singular points is determined by a balance between the
+coefficients of the perturbation. If all three $c_i$ are nonzero, any such point
+has an invertible Hessian and is of type $A_1$. If exactly one coefficient is
+zero, the Hessian has one zero direction with a cubic leading term, giving an
+$A_2$ singularity. If two coefficients are zero, the balance condition cannot
+hold for a nonzero perturbation. These points, when they exist, lie at distance
+\[
+\|q\|=\sqrt{\frac{|k|}{3}}
+\left(\sum_{i=1}^3\left|\frac{c_i}{a_i}\right|\right)^{1/2}
+\]
+from the origin, so their distance has rate $\gamma=\frac12$.
 
 % -----------------------------------------------------------------------------
 \section{Consequences for Voxel-Based Extraction}
 \label{sec:voxel}
 
-We can now answer question (Q3) in general terms. A uniform grid with spacing $h$ represents features of the size of a few cells or more. The characteristic scale $\lambda(k)$ therefore splits every family into two regimes. If the inner region is large compared with $h$, it is resolved and the extracted mesh shows the opened or deformed singular point. If it is smaller than a cell, the mesh of $S_k$ is numerically indistinguishable from that of $S_0$ and shows a singular-looking surface, although $S_k$ is smooth. For the cubic cones the deformation has the size $|k|^{1/3}$ for $m=0$, $|k|^{1/2}$ for $m=1$ and about $|k|/3$ for $G=x^2$; with $|k|=10^{-3}$ and $h=0.00625$ these are $16$, $5$ and $0.05$ grid cells.
+The characteristic spatial scales from Section~\ref{sec:scaling} can be compared
+with the grid spacing $h$. This gives a practical indication of whether the
+deformation is likely to be visible in the extracted mesh. If the relevant
+scales are several times larger than $h$, the grid can represent the change. If
+they are smaller than a voxel, the mesh may look almost identical to the mesh of
+$S_0$, even when $S_k$ is smooth near $P$. The exact threshold depends on the
+shape of the surface and its position relative to the grid.
 
-The singular surface itself is a harder case. For $k=0$ the cone has structure at every scale: zooming in at the apex shows the same cone again, so no uniform grid resolves it. By Proposition~\ref{prop:mc-vertices} a singular point that is not on a grid edge is never a mesh vertex, and a part of the surface thinner than a cell can disappear completely. Both happen in the experiments. The singular point is represented exactly only when it coincides with a grid node, as the origin does for the symmetric grids used here; the singular points that move with $k$ generally do not.
+The singular surface itself is also difficult to resolve. A homogeneous cone
+has the same shape at every scale around its apex, so refining a uniform grid
+reduces the size of the unresolved region but does not remove the singularity.
+Marching Cubes places new mesh vertices on grid edges, so the singular point is
+represented exactly as a mesh vertex only when it lies on a grid edge
+\cite{lorensen1998marching,wenger2013}. Features thinner than a voxel may also
+be missed when all eight corner samples have the same sign.
 
-On the other hand, this chapter also shows what can be used. If $F$ is quasi-homogeneous near $P$, or a small perturbation of a quasi-homogeneous polynomial, the surface near $P$ is a scaled copy of a fixed shape, and the scaling is known in advance from the weights. Chapter~\ref{ch:method} builds an extraction method on exactly this observation.
+This section combines the scaling argument developed above with the sampling
+properties of Marching Cubes discussed in Chapter~\ref{ch:extraction}. It
+explains why a local reconstruction near the singular point may be needed in
+addition to the standard grid-based extraction.
 
 % =============================================================================
 \chapter{Singularity-Aware Extraction}
 \label{ch:method}
 % =============================================================================
 
-Chapter~\ref{ch:theory} described what a perturbation does near an isolated singular point and why a uniform voxel grid cannot show all of it. The goal of this thesis is a voxel method that models the neighbourhood of a singular point faithfully. This chapter develops two approaches to this goal and then combines them. The first one, in Section~\ref{sec:r-interp}, tries to reconstruct the singular surface $S_0$ from two nearby surfaces $S_{-\varepsilon}$ and $S_{+\varepsilon}$, which are often smooth near $P$ and are extracted well by Marching Cubes. The second one, in Section~\ref{sec:r-cone}, changes the extraction itself near $P$, using the weighted scaling of Section~\ref{sec:r-scaling}. Section~\ref{sec:r-method} describes how the geometric and topological quality of all meshes, and the quantities of Chapter~\ref{ch:theory}, are measured, and Section~\ref{sec:implementation} describes the implementation.
+Chapter~\ref{ch:theory} described how perturbations change an isolated singularity
+and why a uniform voxel grid may fail to capture these changes. The goal of this
+chapter is to develop a voxel method that models the neighbourhood of a singular
+point more accurately.
+
+We first investigate whether the singular surface $S_0$ can be reconstructed
+from two nearby surfaces, $S_{-\varepsilon}$ and $S_{+\varepsilon}$
+(Section~\ref{sec:r-interp}). We then introduce the weighted cone patch, which
+modifies the extraction near the singular point using the scaling described in
+Section~\ref{sec:r-scaling}. Finally, we explain how the reconstructions are
+measured and describe the implementation.
 
 % -----------------------------------------------------------------------------
 \section{Reconstructing $S_0$ from $S_{-\varepsilon}$ and $S_{+\varepsilon}$}
 \label{sec:r-interp}
 
-Near $P$ the surfaces $S_{\pm\varepsilon}$ are often smooth and are extracted well by Marching Cubes, while $S_0$ is not. If the ``average'' of $S_{-\varepsilon}$ and $S_{+\varepsilon}$ were much closer to $S_0$ than either of them, one could compute the singular surface from two regular ones. The first thing to ask is what exactly is averaged.
+Near the singular point $P$, the surfaces $S_{-\varepsilon}$ and
+$S_{+\varepsilon}$ are often smooth and can be extracted well by Marching Cubes.
+The original surface $S_0$, however, may contain a singularity that is difficult
+to represent. This raises the question of whether the two nearby surfaces can be
+used to reconstruct it.
 
 \subsection{Averaging the Implicit Functions}
 
-The simplest idea is to average the values on the voxel grid: take a small box around $P$, compute $H_{-\varepsilon}$ and $H_{+\varepsilon}$ on the same grid, give every node the value $\frac12H_{-\varepsilon}+\frac12H_{+\varepsilon}$ and run Marching Cubes.
+The simplest approach is to average the values of the two implicit functions at every voxel-grid node. We then extract the zero level of these averaged values using Marching Cubes.
 
-\begin{proposition}
-\label{prop:average}
-For every $\varepsilon$ and every perturbation $G$,
+\textit{For every $\varepsilon$ and every perturbation $G$,
 \[
-\tfrac12\big(H_{-\varepsilon}+H_{+\varepsilon}\big)=F .
+\frac12\big(H_{-\varepsilon}+H_{+\varepsilon}\big)
+=
+\frac12\big((F-\varepsilon G)+(F+\varepsilon G)\big)
+=F.
 \]
-Consequently the Marching Cubes mesh of the averaged grid values is the Marching Cubes mesh of $F$ on the same grid.
-\end{proposition}
+Therefore, averaging the two implicit functions gives exactly the original function $F$. Marching Cubes produces the same mesh as when extracting $S_0$ directly on the same grid.}
 
-\begin{proof}
-$\frac12\big((F-\varepsilon G)+(F+\varepsilon G)\big)=F$. Marching Cubes depends only on the values at the grid nodes, and these are the values of $F$.
-\end{proof}
 
-In the program the largest difference between the averaged values and the values of $F$ is $3\cdot10^{-17}$, which is rounding error, and Marching Cubes produces exactly the mesh of $F$, triangle for triangle. So this averaging is not wrong. It is the best reconstruction that the grid values allow, and it keeps the singular point, because $S_0$ has it. But it is not better than extracting $S_0$ directly, and near $P$ the direct mesh has the defects described in Section~\ref{sec:poly-quality}: an error of about a third of a cell and, for some surfaces, the wrong topology (Chapter~\ref{ch:experiments}). To do better near $P$ the extraction itself has to change there, which is done in Section~\ref{sec:r-cone}.
+In the implementation, the largest difference between the averaged values and
+the values of $F$ is about $3\cdot10^{-17}$, which is only rounding error. The
+resulting meshes are identical, triangle for triangle.
 
-The real question is therefore whether the \emph{geometry} can be interpolated, that is, whether $S_0$ can be obtained when only the two surfaces are known, as meshes or as distance fields.
+This approach is mathematically exact, but it does not improve the extraction.
+It simply returns the original problem: Marching Cubes still has to represent
+the singular neighbourhood of $P$. As discussed in
+Section~\ref{sec:poly-quality}, this can lead to geometric errors and incorrect
+topology. To improve the result, the extraction itself must change near $P$.
+
+A more interesting question is whether the \emph{geometry} of the two surfaces
+can be interpolated. We therefore compare several approaches that use the
+surfaces as meshes or distance fields.
 
 \subsection{Interpolating the Geometry}
 \label{sec:interp-variants}
 
-We compare the following reconstructions.
+We compare the following reconstructions:
+
 \begin{description}
-    \item[Vertex interpolation (mesh).] Every vertex $v$ of the mesh of $S_{-\varepsilon}$ is paired with the closest point $c(v)$ of the mesh of $S_{+\varepsilon}$ and moved to the midpoint $\tfrac12(v+c(v))$; the triangles of the mesh of $S_{-\varepsilon}$ are kept. The same is done starting from $S_{+\varepsilon}$. The closest point is used as the correspondence because two independently extracted meshes have no common vertex numbering; it is computed with the point--triangle distance of \cite{ericson2004realtime}.
-    \item[Vertex interpolation (exact).] The same on the exact surfaces: $v$ is first moved to the closest point of the exact $S_{-\varepsilon}$, and $c(v)$ is the closest point of the exact $S_{+\varepsilon}$, both computed as in Section~\ref{sec:r-method}. This removes the extraction error of the two meshes and measures the error of the interpolation itself.
-    \item[Distance-field interpolation (SDF).] Let $\varphi_\pm(p)$ be the signed distance from $p$ to the mesh of $S_{\pm\varepsilon}$, with the sign taken from the grid values of $H_{\pm\varepsilon}$ \cite{jones2006distance}. The reconstruction is the zero level of $\tfrac12(\varphi_-+\varphi_+)$, extracted by Marching Cubes on the same grid. It is the set of points that lie ``halfway'' between the two surfaces, and unlike vertex interpolation it may have a different topology than either of them.
-    \item[Endpoints.] For comparison, the meshes of $S_{-\varepsilon}$ and $S_{+\varepsilon}$ themselves (no interpolation) and the direct Marching Cubes mesh of $F$.
+    \item[Vertex interpolation (mesh).]
+    Each vertex $v$ of the mesh of $S_{-\varepsilon}$ is paired with the closest
+    point $c(v)$ on the mesh of $S_{+\varepsilon}$. The vertex is moved to the
+    midpoint $\frac12(v+c(v))$, while the original triangles are kept. The same
+    procedure is repeated in the opposite direction. Closest points are computed
+    using the point--triangle distance of \cite{ericson2004realtime}.
+
+    \item[Vertex interpolation (exact).]
+    This uses the same idea, but the closest points are computed on the exact
+    polynomial surfaces instead of their meshes. It removes the extraction error
+    of the two input meshes and allows us to measure the interpolation error
+    itself.
+
+    \item[Distance-field interpolation (SDF).]
+    Let $\varphi_-(p)$ and $\varphi_+(p)$ be the signed distances from $p$ to the
+    two meshes, with signs determined by the grid values of
+    $H_{-\varepsilon}$ and $H_{+\varepsilon}$ \cite{jones2006distance}. We
+    extract the zero level of
+    $\frac12(\varphi_-+\varphi_+)$ using Marching Cubes. Unlike vertex
+    interpolation, this approach can change the topology of the reconstruction.
+
+    \item[Endpoints.]
+    The original meshes of $S_{-\varepsilon}$ and $S_{+\varepsilon}$, together
+    with the direct Marching Cubes mesh of $F$, serve as reference results.
 \end{description}
 
-\subsection{What to Expect}
+\subsection{Expected Behaviour}
 \label{sec:r-interp-theory}
 
-Away from $P$ the interpolation should work very well, because the first-order changes of the two sides cancel.
+Away from $P$, the interpolation should work well because the first-order
+displacements of the two surfaces cancel.
 
-\begin{proposition}
-\label{prop:second-order}
-Let $p_0$ be a regular point of $S_0$ and $n=\nabla F(p_0)/\|\nabla F(p_0)\|$ the unit normal there. There are $\delta>0$ and a smooth function $s(k)$, defined for $|k|<\delta$, such that $p_0+s(k)\,n$ lies on $S_k$, $s(0)=0$ and
+\textit{
+Let $p_0$ be a regular point of $S_0$, and let
+$n=\nabla F(p_0)/\|\nabla F(p_0)\|$ be its unit normal. For sufficiently small
+$|k|$, the nearby surface intersects the normal line at
+$p_0+s(k)n$, where
 \[
-s(k)=-k\,\frac{G(p_0)}{\|\nabla F(p_0)\|}+c\,k^2+O(k^3)
+s(k)=
+-k\,\frac{G(p_0)}{\|\nabla F(p_0)\|}
++c\,k^2+O(k^3)
 \]
-for some constant $c$. In particular the midpoint satisfies $\tfrac12\big(s(\varepsilon)+s(-\varepsilon)\big)=c\,\varepsilon^2+O(\varepsilon^4)$, while each endpoint is $O(\varepsilon)$ away from $S_0$.
-\end{proposition}
+for some constant $c$. The first-order term changes sign with $k$, so it cancels when the two displacements are averaged:
+\[
+\frac12\big(s(\varepsilon)+s(-\varepsilon)\big)
+=c\,\varepsilon^2+O(\varepsilon^4).
+\]
+Thus, the midpoint is only $O(\varepsilon^2)$ away from $S_0$, while each individual surface is generally $O(\varepsilon)$ away.}
 
-\begin{proof}
-Let $\Phi(s,k)=F(p_0+sn)+kG(p_0+sn)$. Then $\Phi(0,0)=0$ and $\partial_s\Phi(0,0)=\nabla F(p_0)\cdot n=\|\nabla F(p_0)\|\neq0$. By the implicit function theorem there is a smooth $s(k)$ with $\Phi(s(k),k)=0$ and $s(0)=0$, and differentiating gives $s'(0)=-\partial_k\Phi(0,0)/\partial_s\Phi(0,0)=-G(p_0)/\|\nabla F(p_0)\|$. With $c=s''(0)/2$ the Taylor expansion of $s$ gives the formula. In $s(\varepsilon)+s(-\varepsilon)$ the odd powers of $\varepsilon$ cancel, which leaves $2c\varepsilon^2+O(\varepsilon^4)$.
-\end{proof}
+The same cancellation is expected when using closest-point correspondences.
+However, the argument above describes the normal displacement and applies
+directly only at regular points.
 
-Pairing by closest points instead of along the normal changes the midpoint only by $O(\varepsilon^2)$, so away from $P$ the interpolation error should be of second order in $\varepsilon$. The proposition holds only where the distance to $P$ is large compared with the inner scale $\lambda(\varepsilon)$ of Section~\ref{sec:r-scaling}, because the constant $c$ and the size of $\delta$ depend on $\|\nabla F(p_0)\|$, which goes to zero at $P$.
+This improvement does not extend to the singular point. Near $P$, the behaviour
+is governed by the inner scaling from Section~\ref{sec:r-scaling}. According to
+the homogeneous scaling relation \eqref{eq:self-similar}, the two sides of the
+perturbation generally produce different model surfaces at the same scale
+$\lambda(\varepsilon)$. Their midpoint therefore remains at that scale and does
+not necessarily approach $S_0$ faster than the original surfaces. The
+interpolation may reduce the error constant, but it does not generally improve
+the convergence rate near $P$.
 
-Near $P$ we should expect no gain in the rate. Inside the inner region the surface $S_k$ is, to leading order, a fixed model surface scaled by $\lambda(|k|)$ (Proposition~\ref{prop:self-similar}), and the model surfaces for $k<0$ and $k>0$ are in general different, for example a hyperboloid of one sheet and one of two sheets. The midpoint of two different shapes of size $\lambda(\varepsilon)$ is again a shape of size $\lambda(\varepsilon)$ that differs from $S_0$, so near $P$ the interpolation error should decrease with the same rate $\varepsilon^\alpha$ as the endpoints, and only the constant can be smaller. The exceptions are deformations whose two sides are mirror images of each other with respect to $S_0$.
-
-Finally, vertex interpolation keeps the triangles of the source mesh, so its topology is the topology of $S_{-\varepsilon}$ (or $S_{+\varepsilon}$). If the perturbation removes the singular point, because the surface leaves $P$ or becomes regular there (Proposition~\ref{prop:fate}), the source is smooth near $P$ and the reconstruction cannot have the pinch of $S_0$ at $P$. Chapter~\ref{ch:experiments} confirms all three expectations. They show that the neighbourhood of $P$ has to be treated differently, which is the subject of the next section.
+There are also topological limitations. If $G(P)\ne0$, the point $P$ leaves
+$S_k$. If $G(P)=0$ but $\nabla G(P)\ne0$, it remains on the surface but becomes
+regular. These cases follow directly from Eq.~\eqref{eq:at-origin} in
+Chapter~\ref{ch:theory}. Vertex interpolation keeps the triangles of its source
+mesh, so it cannot recreate the singular point if the source surface is smooth
+there. The experiments in Chapter~\ref{ch:experiments} confirm these limitations.
 
 % -----------------------------------------------------------------------------
 \section{The Weighted Cone Patch}
 \label{sec:r-cone}
 
-Section~\ref{sec:r-interp} leaves two facts. First, averaging the implicit values reconstructs $F$ exactly (Proposition~\ref{prop:average}), so no reconstruction from $S_{\pm\varepsilon}$ can be better than a good extraction of $S_0$ itself. Second, all defects are confined to a small neighbourhood of $P$, and the structure of $S_0$ there is known from the weighted scaling. The weighted cone patch uses the second fact to change the extraction near $P$.
+The previous section showed that interpolation can improve the reconstruction
+away from $P$, but it does not reliably recover the singular neighbourhood.
+The weighted cone patch addresses this problem by changing the extraction near
+$P$.
 
 \subsection{The Idea}
 \label{sec:r-cone-idea}
 
-Let $F_0$ be the principal part of $F$ at $P=0$ with the weights $w=(w_x,w_y,w_z)$ (Definition~\ref{def:principal-part}), and for $t>0$ let
+Let $F_0$ be the principal part of $F$ at $P=0$, with positive weights
+$w=(w_x,w_y,w_z)$. Define the weighted scaling
 \[
-\Phi_t(x,y,z)=\big(t^{w_x}x,\ t^{w_y}y,\ t^{w_z}z\big).
+\Phi_t(x,y,z)=
+\big(t^{w_x}x,\ t^{w_y}y,\ t^{w_z}z\big),
+\qquad t>0.
 \]
-Then $F_0(\Phi_t(p))=t\,F_0(p)$, so $\Phi_t$ maps the surface $\{F_0=0\}$ into itself, and for $t<1$ it moves every point of it towards $P$. For the cubic cones, with $w=(\tfrac13,\tfrac13,\tfrac13)$, $\Phi_t$ is the ordinary scaling by $t^{1/3}$. For the horn $x^2+y^2+z^3$ the orbits $t\mapsto(t^{1/2}x,t^{1/2}y,t^{1/3}z)$ follow the horn into its tip.
-
-\begin{proposition}
-\label{prop:cone-structure}
-Let $F_0$ be quasi-homogeneous with weights $w$, let $B=[-r,r]^3$ and let $L=\{F_0=0\}\cap\partial B$. Then
+Since $F_0$ is quasi-homogeneous of weighted degree $1$,
 \[
-\{F_0=0\}\cap B=\{P\}\cup\{\Phi_t(q) \mid q\in L,\ 0<t\le1\},
+F_0(\Phi_t(p))=tF_0(p).
 \]
-and every point of $\{F_0=0\}\cap B$ other than $P$ is $\Phi_t(q)$ for exactly one pair $(q,t)$. Consequently $\{F_0=0\}\cap B$ is homeomorphic to the cone over $L$; it is connected, contractible and has Euler characteristic $\chi=1$.
-\end{proposition}
+Therefore, this scaling maps $\{F_0=0\}$ onto itself and moves its points
+towards the origin when $t<1$.
 
-\begin{proof}
-For $p\neq0$ the function $t\mapsto\|\Phi_t(p)\|_\infty=\max_i t^{w_i}|p_i|$ is continuous and strictly increasing, with limit $0$ for $t\to0$ and $\infty$ for $t\to\infty$. So the orbit $\{\Phi_t(p) \mid t>0\}$ meets $\partial B$ in exactly one point. If $p\in\{F_0=0\}\cap B$, $p\neq0$, this point $q=\Phi_s(p)$ lies on $\{F_0=0\}$ (since $F_0(q)=sF_0(p)=0$), so $q\in L$, and $s\ge1$ because $\|p\|_\infty\le r$. Since $\Phi_a\circ\Phi_b=\Phi_{ab}$, we get $p=\Phi_{1/s}(q)$ with $0<1/s\le1$. Conversely every $\Phi_t(q)$ with $q\in L$, $t\le1$, lies in $B$ and on $\{F_0=0\}$. Uniqueness follows from the uniqueness of the intersection point of an orbit with $\partial B$. The map $L\times[0,1]\to\{F_0=0\}\cap B$, $(q,t)\mapsto\Phi_t(q)$ (with $\Phi_0=0$), is continuous and surjective and identifies exactly the points $L\times\{0\}$; since $L$ is compact, it induces a homeomorphism from the cone over $L$. The last statement is Corollary~\ref{cor:cone-topology}.
-\end{proof}
+For cubic cones, all weights are $\frac13$, so this is ordinary scaling. For
+the surface $x^2+y^2+z^3=0$, the weights are
+$(\frac12,\frac12,\frac13)$. Its points approach the tip at different rates
+along the coordinate directions.
 
-So the part of $\{F_0=0\}$ inside the box is built from scaled copies of its boundary curve $L$. The polynomial $F$ differs from $F_0$ by terms of weighted degree larger than $1$, which are small near $P$, so for $F$ the same holds up to a small correction that Newton's method can remove. Topologically it holds exactly, by the conic structure theorem (Theorem~\ref{thm:conic}): for a small enough box, $S_0\cap B$ is homeomorphic to the cone over its link $S_0\cap\partial B$, so a correct mesh of $S_0\cap B$ is connected and has $\chi=1$, however many components the link has.
+\textit{Let $B=[-r,r]^3$ and let
+$L=\{F_0=0\}\cap\partial B$ be the boundary curve of the principal part.
+Every point of $\{F_0=0\}\cap B$, except the origin, can be represented
+uniquely as
+\[
+p=\Phi_t(q),\qquad q\in L,\quad 0<t\le1.
+\]
+In other words, the part of the zero set inside $B$ is formed by scaled copies
+of its boundary curve, all meeting at the origin. It is therefore a cone over
+$L$, which is connected and contractible, with Euler characteristic
+$\chi=1$.}
+
+For the original polynomial $F$, the higher-weight terms may slightly change
+this ideal cone shape. The generated vertices are therefore projected onto
+the actual surface $S_0$ using Newton's method.
+
+The topology is also supported by the conic structure theorem
+(Theorem~\ref{thm:conic}). For a sufficiently small neighbourhood of an
+isolated singular point, the surface is homeomorphic to the cone over its link.
+Thus, a correct reconstruction of $S_0$ inside the box must connect all
+components of the link at $P$. It has one connected component and
+$\chi=1$, even when the link itself has several components.
 
 \subsection{The Class of Surfaces}
 \label{sec:sqh}
 
-The method needs an isolated singular point whose principal part is quasi-homogeneous and non-degenerate. This class has a name in singularity theory.
+The method is intended for isolated singular points whose principal part is
+quasi-homogeneous and non-degenerate.
 
 \begin{definition}[\cite{arnold1985singularities}]
 \label{def:sqh}
-A polynomial $F$ is \emph{semi-quasihomogeneous} at $P=0$ with weights $w$ if $F=F_0+F'$, where $F_0$ is quasi-homogeneous with weights $w$ and has an isolated singular point at $0$ (that is, $\nabla F_0\neq0$ away from $0$), and every monomial of $F'$ has weighted degree larger than $1$.
+A polynomial $F$ is \emph{semi-quasihomogeneous} at $P=0$ with weights $w$ if
+$F=F_0+F'$, where $F_0$ is quasi-homogeneous, has an isolated singular point
+at the origin, and every monomial of $F'$ has weighted degree greater than $1$.
 \end{definition}
 
-\begin{theorem}[\cite{arnold1985singularities}]
-\label{thm:sqh}
-If $F$ is semi-quasihomogeneous with principal part $F_0$, then $F$ has an isolated singular point at $0$ and $\mu(F)=\mu(F_0)$.
-\end{theorem}
+For such a polynomial, the singularity is isolated and its Milnor number agrees
+with that of the principal part:
+\[
+\mu(F)=\mu(F_0).
+\]
+This is a standard result in singularity theory
+\cite{arnold1985singularities}.
 
-All ten test surfaces of Chapter~\ref{ch:experiments} are semi-quasihomogeneous. So are all simple singularities $A_k$, $D_k$, $E_6$, $E_7$ and $E_8$ of Theorem~\ref{thm:simple}, whose normal forms are quasi-homogeneous \cite{arnold1985singularities}. The program checks the condition before it changes the mesh. It finds the weights from the Taylor coefficients of $F$ at $P$ up to degree $3$: for every choice of three monomials of order at least $2$ it solves the linear system ``the weighted degree of each of the three is $1$'' and keeps a solution if all weights are positive and every other term of $F$ has weighted degree at least $1$. It then tests numerically that $\nabla F_0$ does not vanish on the weighted unit sphere. If no such weights exist, it keeps the Marching Cubes mesh and reports it. Because only the Taylor coefficients up to degree $3$ are read, the implementation finds the weights only when the principal part has degree at most $3$, which covers $A_1$, $A_2$, $D_4$ and the cubic cones; $x^2+y^2+z^4$ ($A_3$), for example, would need the coefficients of degree $4$. Not covered at all are non-isolated singularities, such as the curve of singular points of the Whitney umbrella, and several singular points closer to each other than the size of the box.
+All ten test surfaces in Chapter~\ref{ch:experiments} satisfy this condition.
+The class also includes the simple singularities $A_k$, $D_k$, $E_6$, $E_7$
+and $E_8$, whose normal forms are quasi-homogeneous
+\cite{arnold1985singularities}.
+
+Before modifying a mesh, the program checks whether suitable weights can be
+found. It searches the Taylor terms of $F$ up to degree $3$, solves for positive
+weights and tests whether the resulting principal part has an isolated
+critical point at the origin. This currently covers principal parts represented
+by terms of degree at most $3$, including $A_1$, $A_2$, $D_4$ and the cubic
+cones. A surface such as $x^2+y^2+z^4$ ($A_3$) requires terms of degree $4$
+and is not covered by the current implementation.
+
+The method also does not handle non-isolated singularities, such as the curve
+of singular points of the Whitney umbrella, or several singular points located
+too close to one another.
 
 \subsection{The Algorithm}
 \label{sec:r-cone-algorithm}
 
-The input is the grid of $F$ (equivalently, by Proposition~\ref{prop:average}, the average of the grids of $H_{-\varepsilon}$ and $H_{+\varepsilon}$), the singular point $P$, the weights $w$ and the grid spacing $h$. Algorithm~\ref{alg:cone-patch} lists the steps.
+The input is the grid of $F$, the singular point $P$, the weights $w$ and the
+grid spacing $h$. The algorithm first extracts the surface using Marching Cubes
+and then replaces the neighbourhood of $P$ with a weighted cone patch.
 
 \begin{algorithm}[!ht]
 \DontPrintSemicolon
 \KwIn{grid values of $F$, singular point $P$, weights $w$, grid spacing $h$}
 \KwOut{triangle mesh of $S_0$ with a cone patch around $P$}
 Extract $S_0$ by Marching Cubes\;
-Choose the box $B=P+[-r,r]^3$ with $r=\max\big(4h,\ (2h)^{w_{\min}/w_{\max}}\big)$\;
+Choose $B=P+[-r,r]^3$ with
+$r=\max\big(4h,\ (2h)^{w_{\min}/w_{\max}}\big)$\;
 Remove every triangle with a corner inside $B$\;
-Collect the boundary edges of the remaining mesh next to $\partial B$ into closed loops (the discrete link)\;
-Move every loop vertex onto $S_0$ by Newton's method\;
+Collect the boundary edges next to $\partial B$ into closed loops\;
+Move every loop vertex onto $S_0$ using Newton's method\;
 Set $q=1-h/r$ and $\rho=q^{1/w_{\min}}$\;
 \ForEach{loop}{
     \For{$j=1,2,\dots$}{
-        Place the ring $\Phi_{t_j}(\text{loop})$ with $t_j=\rho^j$ and move each of its vertices onto $S_0$ by Newton's method\;
-        Connect the ring with the previous one by two triangles per loop edge\;
-        \If{the ring is smaller than $h/20$}{connect it to $P$ and stop}
+        Place the ring $\Phi_{t_j}(\text{loop})$, where $t_j=\rho^j$\;
+        Move its vertices onto $S_0$ using Newton's method\;
+        Connect it to the previous ring with two triangles per loop edge\;
+        \If{the ring is smaller than $h/20$}{
+            Connect it to $P$ and stop\;
+        }
     }
 }
 \caption{The weighted cone patch}
 \label{alg:cone-patch}
 \end{algorithm}
 
-A few details need explanation. The factor $\rho$ is chosen so that the slowest coordinate, the one with the smallest weight, shrinks by the factor $q=1-h/r$ per ring. Then the first ring lies inside $B$, and the rings are similar copies of the loop whose spacing matches the length of its edges. The new triangles have the orientation of the loop, so the mesh stays consistently oriented. A link with several components, such as the two nappes of the double cone or the three pieces of $x^2+y^3-3yz^2$, gives several loops. Each loop gets its own cone, and all of them share the vertex $P$, so $P$ is always a vertex of the mesh.
+The box radius is chosen to keep the surface sufficiently resolved outside the
+patch. The term $4h$ ensures a minimum size of four grid cells. The second term
+accounts for unequal weights, where the surface may become thinner in some
+directions than in others.
 
-The box radius depends on the weights. For unequal weights the surface near $P$ is thinner in some directions than in others. In the box of half-size $t^{w_{\min}}$ the thinnest direction of $S_0$ has the size $t^{w_{\max}}$, and it is two cells thick when $t^{w_{\max}}=2h$, that is, for the half-size $(2h)^{w_{\min}/w_{\max}}$. Inside this distance Marching Cubes would miss parts of the surface; for the horn $x^2+y^2+z^3$, for example, the tip is thinner than a cell. For equal weights, as for $A_1$ and the cubic cones, this half-size is $2h$ and the minimum of four cells decides.
+The factor $\rho$ controls the spacing of the rings. It makes the largest
+coordinate shrink by the factor $q$ at each step. Each ring is projected onto
+$S_0$ and connected to the previous one. The process stops when the remaining
+ring is sufficiently small, and the rings are joined at $P$.
+
+The boundary loops approximate the link of the singularity. A link may have
+several components, for example the two nappes of a double cone or the three
+pieces of $x^2+y^3-3yz^2$. The algorithm creates a separate sequence of rings
+for each loop, but all sequences share the same vertex $P$. This connects the
+pieces at the singular point and ensures that $P$ is represented explicitly
+in the mesh.
 
 \subsection{Using Only $S_{-\varepsilon}$ and $S_{+\varepsilon}$: the Hybrid}
 \label{sec:r-cone-hybrid}
 
-The same patch can be put on the vertex interpolation of Section~\ref{sec:r-interp}, without using $F$ at all. Outside $B$ the mesh is the vertex interpolation of $S_{-\varepsilon}$ and $S_{+\varepsilon}$, and inside $B$ the rings are scaled copies of its boundary loop, without the projection onto $S_0$. Only $P$ and the weights are needed. Since the two sides differ near $P$ on the scale of the deformation, the box must contain that region: $r=\max\big(4h,\,(2h)^{w_{\min}/w_{\max}},\,2\varepsilon^{\alpha}\big)$, with $\alpha$ the lower end of the predicted rate \eqref{eq:r-alpha}, and at most $0.24$. Outside $B$ the interpolation is of second order in $\varepsilon$ (Proposition~\ref{prop:second-order}); inside, the error is that of the loop, scaled down.
+The cone patch can also be combined with vertex interpolation without using
+the original function $F$. In this hybrid approach, vertex interpolation is
+used outside $B$, while the neighbourhood of $P$ is replaced by scaled copies
+of the boundary loops. These rings are not projected onto $S_0$, since the
+function is not available.
+
+The patch must contain the region where the two perturbed surfaces differ significantly. Its radius is therefore chosen as
+$r=\min\left\{0.24,\,
+\max\left(4h,\ (2h)^{w_{\min}/w_{\max}},\
+2\varepsilon^\alpha\right)\right\}$,
+where $\alpha$ is the lower end of the predicted convergence-rate range from
+Eq.~\eqref{eq:r-alpha}. Outside the patch, interpolation benefits from the
+second-order cancellation described in Section~\ref{sec:r-interp-theory}.
+Inside it, the weighted rings provide a local approximation of the singular
+shape.
 
 \subsection{Correspondence Along the Gradient of $F$}
 \label{sec:r-cone-normal}
 
-The second open question of Section~\ref{sec:r-interp} is the correspondence. The closest point was used because two meshes have no common numbering. A correspondence that follows the proof of Proposition~\ref{prop:second-order} exactly is the gradient line of $F$: a point $a$ of $S_{-\varepsilon}$ is paired with the point $a+s\,n$ of $S_{+\varepsilon}$, $n=\nabla F(a)/\|\nabla F(a)\|$, where $s$ is found by Newton's method on $H_{+\varepsilon}(a+sn)=0$, and $a$ is moved to $a+\tfrac s2n$. Where $\nabla F$ vanishes, or the line does not reach $S_{+\varepsilon}$ nearby (more than three times the closest-point distance plus two cells away), the closest point is used instead.
+The vertex interpolation also needs a correspondence between the two input
+surfaces. Instead of always using the closest point, we can follow the normal
+direction of $F$.
+
+For a vertex $a$ on $S_{-\varepsilon}$, let
+$n=\frac{\nabla F(a)}{\|\nabla F(a)\|}.$
+We find $s$ by solving $H_{+\varepsilon}(a+sn)=0$
+with Newton's method, and move $a$ to the midpoint $a+\frac{s}{2}n$.
+This follows the normal displacement used in the second-order argument of
+Section~\ref{sec:r-interp-theory}.
+
+If the gradient is too small, or the normal line does not reach
+$S_{+\varepsilon}$ nearby, the closest-point correspondence is used instead.
+The fallback is applied when the normal intersection is more than three times
+the closest-point distance plus two grid cells away.
 
 % -----------------------------------------------------------------------------
 \section{Measuring Geometric and Topological Quality}
 \label{sec:r-method}
 
-This section describes how the quantities of Chapter~\ref{ch:theory} and the quality of the meshes are computed.
+This section describes how the convergence rates and mesh quality are measured
+in the experiments.
 
 \subsection{The Distance on the Exact Surfaces}
 
-Comparing two Marching Cubes meshes would measure not only the actual change of the surface, but also the approximation errors introduced by the mesh extraction. These errors depend on the grid spacing $h$ and can be larger than the deformation itself. For this reason $d(k)$ is estimated using points on the polynomial zero sets $\{H_k=0\}$ and $\{F=0\}$ instead of directly comparing two meshes.
+Comparing two extracted meshes would mix the actual deformation with the
+approximation errors introduced by Marching Cubes. We therefore estimate
+$d(k)$ using samples on the exact polynomial surfaces $\{H_k=0\}$ and
+$\{F=0\}$.
 
-The initial points are obtained from the vertices of Marching Cubes meshes, which serve as approximations of points on the corresponding surfaces. They are then moved onto the polynomial zero sets using Newton's method:
+Initial samples come from Marching Cubes vertices. They are projected onto the
+corresponding zero sets using Newton's method:
 \[
-p\leftarrow p-\frac{H(p)}{\|\nabla H(p)\|^2}\nabla H(p).
+p\leftarrow
+p-\frac{H(p)}{\|\nabla H(p)\|^2}\nabla H(p),
 \]
-Here $H$ represents either $H_k$ or $F$. The gradient $\nabla H(p)$ is perpendicular to the surface at regular points, so the update moves the approximation in the normal direction until it sufficiently satisfies $H(p)=0$. To improve the sampling near the singular point, additional points are obtained from four nested boxes around $P$, each four times smaller than the previous one, and points near every stationary point of the corresponding polynomial are also included. This helps capture local features that might be smaller than a single grid cell.
+where $H$ is either $H_k$ or $F$. The gradient is perpendicular to the surface
+at regular points, so this update moves the sample in the normal direction.
+To improve sampling near $P$, additional points are generated in four nested
+boxes around the singular point. Points near stationary points are also
+included to help capture small local features.
 
-Next, the distance from a sample point $b$ to the other surface $\{H=0\}$ is calculated by finding its closest point $p$ on that surface. The closest-point conditions are
+For each sample point $b$, its closest point $p$ on the other surface is
+computed from the conditions
 \[
 p-b+\lambda\nabla H(p)=0,\qquad H(p)=0,
 \]
-where $\lambda$ is a Lagrange multiplier. The first equation expresses that the segment connecting $b$ and $p$ is perpendicular to the surface, while the second ensures that $p$ belongs to the surface. These equations are solved together using Newton's method \cite{nocedal2006numerical}, and the distance is then $\|p-b\|$. The calculation is performed in both directions, from $S_k$ to $S_0$ and from $S_0$ to $S_k$, and the largest resulting distance is used as an estimate of the local Hausdorff distance in the box $Q=Q_{0.18}=[-0.18,0.18]^3$. Since only finitely many points are sampled and the closest-point calculations are performed numerically, this is an approximation rather than an exact evaluation over the complete surfaces. As a check, for the surface $x^3+y^3+z^3+k=0$ the distance from $P$ to $S_k$ is exactly $|k|^{1/3}$, and the computed values agree with it to within $3\cdot10^{-17}$, that is, to rounding error.
+where $\lambda$ is a Lagrange multiplier. The equations are solved together
+using Newton's method \cite{nocedal2006numerical}. The distance is
+$\|p-b\|$.
 
-The same two-sided distance, between a mesh and the exact surface, is the \emph{extraction error} of a mesh, in the sense of Definition~\ref{def:hausdorff}. Measuring both directions detects not only inaccurate mesh points but also parts of the surface that are missing from the mesh. We also measure the distance from each singular point to the mesh.
+The calculation is performed in both directions, from $S_k$ to $S_0$ and from
+$S_0$ to $S_k$. The largest distance is used as an estimate of the local
+Hausdorff distance in
+$Q=Q_{0.18}=[-0.18,0.18]^3$. Since the calculation uses a finite number of
+samples and numerical closest-point computations, it is an approximation
+rather than an exact evaluation over the complete surfaces.
+
+As a simple check, for
+$x^3+y^3+z^3+k=0$, the distance from the origin to $S_k$ is exactly
+$|k|^{1/3}$. The corresponding point-to-surface calculation reproduces this
+value to within $3\cdot10^{-17}$.
+
+The same two-sided distance between a mesh and the exact surface measures the
+\emph{extraction error}, following Definition~\ref{def:hausdorff}. Measuring
+both directions detects inaccurate mesh points as well as parts of the surface
+that are missing from the mesh. We also measure the distance from each
+singular point to the extracted mesh.
 
 \subsection{The Rate $\alpha$ and Its Uncertainty}
 
-For each sign of $k$, nine values of $|k|$ are used (Chapter~\ref{ch:experiments}). A sample is excluded when $d(k)>0.108$, which corresponds to $0.6a$ with the half-size $a=0.18$ of the box $Q$; this prevents large deformations, which are no longer local to the box, from influencing the fit. A straight line is fitted to the remaining points $(\log|k|,\log d(k))$ by the least squares method \cite{draper1998applied}, and its slope gives the measured value of $\alpha$. Since the slope is estimated from a finite number of samples, its uncertainty is described by the standard error $\mathrm{SE}$, and a $95\%$ confidence interval is calculated as
+For each sign of $k$, nine values of $|k|$ are tested. Samples with
+$d(k)>0.108$ are excluded, since this is $0.6a$ for the half-width $a=0.18$
+of the measurement box. This avoids fitting values where the deformation is
+no longer local to the box.
+
+A straight line is fitted to the remaining points
+$(\log|k|,\log d(k))$ using least squares \cite{draper1998applied}. Its slope
+gives the measured convergence rate $\alpha$. The uncertainty is described by
+the standard error $\mathrm{SE}$, with a $95\%$ confidence interval
 \[
 \alpha\pm t_{0.975,n-2}\,\mathrm{SE},
 \]
-where $n$ is the number of samples used in the fit and $t_{0.975,n-2}$ is the corresponding quantile of Student's $t$-distribution \cite{draper1998applied}, for example $2.365$ for nine samples and $4.303$ for four samples. The confidence interval indicates how precisely the slope is determined by the measured data. A small interval does not necessarily mean that the selected values of $k$ are small enough to reveal the true limiting behaviour; Chapter~\ref{ch:experiments} shows cases where the log--log line bends.
+where $n$ is the number of samples used in the fit and $t_{0.975,n-2}$ is the
+corresponding Student's $t$ quantile \cite{draper1998applied}.
+
+A narrow confidence interval means that the fitted points are close to a
+straight line. It does not necessarily mean that the selected values of $k$
+are small enough to reveal the limiting rate. Some experiments show a bend in
+the log--log plot, which is discussed in Chapter~\ref{ch:experiments}.
 
 \subsection{Stationary Points and Their Multiplicities}
 
-The stationary points of $H_k$ are found by solving $\nabla H_k(q)=0$ with Newton's method in $\mathbb{C}^3$. Since Newton's method has difficulties with multiple roots, we solve a slightly perturbed system
+Stationary points of $H_k$ are found by solving
+$\nabla H_k(q)=0$ with Newton's method in $\mathbb{C}^3$. Since multiple roots
+are difficult to find numerically, the system is perturbed slightly:
 \[
 \nabla H_k(q)+\varepsilon v=0,
 \]
-where $v$ is a random complex vector and $\varepsilon$ is $10^{-14}$ times the largest coefficient of $\nabla H_k$. A multiple root of the original system splits into nearby simple roots of the perturbed one. These are grouped using a distance threshold of $10^{-5}$, and the number of solutions in each group estimates the multiplicity of the original stationary point. Random starting points are used on $40$ scales, with a fixed random seed. A point is classified as real when its imaginary components are smaller than $10^{-5}$, and as a singular point of $S_k$ when it also satisfies $H_k(q)\approx0$ within the chosen tolerance. Finally, the sum of the computed multiplicities is compared with the Milnor number $\mu$ (Theorem~\ref{thm:conservation}). This is a consistency check, not a formal proof that every root has been found.
+where $v$ is a random complex vector and $\varepsilon$ is
+$10^{-14}$ times the largest coefficient of $\nabla H_k$. Nearby solutions
+are grouped using a distance threshold of $10^{-5}$. The number of solutions
+in each group estimates the multiplicity of the original stationary point.
+
+Random starting points are used on $40$ scales with a fixed random seed.
+A point is classified as real when its imaginary components are smaller than
+$10^{-5}$. It is classified as a singular point of $S_k$ only if it also
+satisfies $H_k(q)\approx0$ within the selected tolerance.
+
+Finally, the sum of the computed multiplicities is compared with the Milnor
+number, using the conservation result from
+Section~\ref{sec:conservation}. This serves as a consistency check, not as a
+formal proof that every stationary point has been found.
 
 \subsection{Local Algebra}
 
-The Milnor number, the Tjurina number and the essential part of $G$ are computed by linear algebra on the polynomials up to a degree high enough that nothing more can change: the ideal generated by the partial derivatives (and $F$) is spanned degree by degree, and a monomial basis of the quotient is read off \cite{greuel2008singular}. A basis is not unique; the method chooses monomials of the lowest possible degree.
+The Milnor number, Tjurina number and essential part of $G$ are computed using
+linear algebra on polynomial terms. The ideals generated by the partial
+derivatives, and by $F$ for the Tjurina algebra, are built degree by degree.
+A monomial basis of the resulting quotient is then extracted
+\cite{greuel2008singular}. Since a basis is not unique, the implementation
+selects monomials of the lowest possible degree.
 
 \subsection{Searching for Directions That Create Singular Points}
 \label{sec:r-sweep}
 
-The list of perturbations contains only a few linear expressions, and Section~\ref{sec:diagonal} shows that the directions creating singular points are special and easy to miss. To find them, the unit coefficient vector $c$ in $G=c_1x+c_2y+c_3z$ was varied over $72\times36$ directions on the sphere, with $k=-0.01$. For each direction the real stationary points of $H_k$ were computed. Directions where a stationary point also satisfies $H_k(q)=0$ correspond to singular points of the perturbed surface, and transitions between neighbouring directions were refined by bisection. For $x^3+y^3+z^3$ the search recovers the direction $x+y+2^{2/3}z$ predicted by Proposition~\ref{prop:linear}; for the two non-diagonal cones it finds directions for which no formula is available. These \emph{balanced} perturbations were added to the experiments.
+The experiments use only a limited set of perturbations, while the directions
+that create new singular points can be quite specific. To find additional
+examples, the coefficient vector of
+$G=c_1x+c_2y+c_3z$ is varied over $72\times36$ directions on the unit sphere.
+For each direction, the real stationary points of $H_k$ are computed using
+$k=-0.01$.
+
+A direction is considered a candidate when a stationary point also satisfies
+$H_k(q)=0$. Transitions between neighbouring directions are then refined by
+bisection.
+
+For $x^3+y^3+z^3$, this search recovers the direction
+$x+y+2^{2/3}z$, which satisfies the balance condition
+\eqref{eq:balance} from Section~\ref{sec:diagonal}. For the two non-diagonal
+cones, the search finds directions for which no explicit formula is available.
+These balanced perturbations are included in the experiments.
 
 \subsection{Topology of a Mesh in a Box}
 
-The topology is compared inside $Q$, using the triangles whose centroid lies in $Q$: the number of connected components and the Euler characteristic $\chi=V-E+F$ (Definition~\ref{def:mesh-topology}), the number of holes (boundary edges not caused by the box), non-manifold edges and, for the vertex interpolations, \emph{flipped} triangles, whose orientation is reversed with respect to the source triangle, which means that the mesh folds over itself. By Proposition~\ref{prop:cone-structure} and Theorem~\ref{thm:conic}, the true topology of $S_0\cap Q$ is that of a cone: one component and $\chi=1$.
+Topology is compared inside $Q$, using triangles whose centroids lie in the
+box. We measure the number of connected components and the Euler
+characteristic $\chi=V-E+F$ (Definition~\ref{def:mesh-topology}), together with
+the number of holes, non-manifold edges and, for vertex interpolations,
+flipped triangles. A flipped triangle has reversed orientation compared with
+its source triangle and indicates that the mesh folds over itself.
+
+The conic structure described in Section~\ref{sec:r-cone-idea}, together with
+Theorem~\ref{thm:conic}, gives the expected topology of the singular
+neighbourhood: one connected component with $\chi=1$.
 
 % -----------------------------------------------------------------------------
 \section{Implementation}
 \label{sec:implementation}
 
-Everything was implemented in a C++17 program consisting of a header-only library and an interactive viewer. The library parses the polynomials, evaluates them together with their derivatives by forward-mode automatic differentiation with dual numbers \cite{griewank2008evaluating}, and contains Marching Cubes, the slices of the grid and all measurements and reconstructions of this chapter. The viewer is built on the Polygon Mesh Processing Library \cite{pmp23}. It shows the surface for any $F+kG$, runs the analysis of Chapter~\ref{ch:theory} for the current family, and contains a panel that builds $S_{-\varepsilon}$ and $S_{+\varepsilon}$, reconstructs $S_0$ near $P$ with any of the methods of this chapter and reports the topology and the error of the result next to those of the direct Marching Cubes mesh of $F$.
+The method was implemented in a C++17 program consisting of a header-only
+library and an interactive viewer. The library parses polynomials, evaluates
+them and their derivatives using forward-mode automatic differentiation with
+dual numbers \cite{griewank2008evaluating}, and implements Marching Cubes,
+grid slices, measurements and the reconstruction methods described in this
+chapter.
 
-All numerical computations use double precision, except for the vertices and normals of the Marching Cubes meshes, which are stored in single precision. The resulting rounding errors \cite{goldberg1991every} are much smaller than the grid spacing and than the measured extraction errors. The complete experiment of Chapter~\ref{ch:experiments} runs in about $17$ minutes, and the interpolation and cone patch experiment in about $7$ minutes.
+The viewer is built on the Polygon Mesh Processing Library \cite{pmp23}.
+It displays the surface for any $F+kG$, analyses the current family and allows
+the user to construct $S_{-\varepsilon}$ and $S_{+\varepsilon}$. It also
+provides the interpolation and cone-patch reconstructions and reports their
+geometric and topological quality alongside the direct Marching Cubes mesh
+of $F$.
+
+All numerical computations use double precision, except for the vertices and
+normals of the Marching Cubes meshes, which use single precision. The resulting
+rounding errors \cite{goldberg1991every} are much smaller than the grid spacing
+and the measured extraction errors. The complete experiment in
+Chapter~\ref{ch:experiments} takes about $17$ minutes, while the interpolation
+and cone-patch experiment takes about $7$ minutes.
 
 % =============================================================================
 \chapter{Experimental Results}
@@ -2849,8 +2900,8 @@ The evaluation can also be extended. In this thesis the proposed method was comp
 % =============================================================================
 % NOTES FOR LUCIA (not part of the thesis, everything below is commented out)
 % =============================================================================
-\begin{comment}
-Is this enough for a master's thesis?
+\begin{comment}    
+    Is this enough for a master's thesis?
   The structure now follows the annotation (zadanie): overview of methods and
   their behaviour near singularities (Ch. 2, Sec. 2.5), a voxel method that
   models the neighbourhood of the singularity (Sec. 4.2, weighted cone patch),
