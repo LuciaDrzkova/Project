@@ -370,7 +370,7 @@ is the only singular point of $S$ in $U$.
 The apex of the cone in Figure~\ref{fig:cone} is isolated, since
 $\nabla f=(-2x,2y,2z)$ vanishes only at the origin. In contrast,
 the Whitney umbrella $f(x,y,z)=x^2-y^2z$ has a non-isolated
-singularity along the $z$-axis, where its gradient $(2x,-2yz,-y^2)$ vanishes \cite{umehara2022differential}.
+singularity along the $z$-axis, where its gradient $(2x,-2yz,-y^2)$ vanishes.
 
 The local shape of a surface near a singular point is described, as a first
 approximation, by the lowest-order terms of $f$.
@@ -482,7 +482,7 @@ understood after complexification. All singular points below are moved to
 the origin by a translation.
 
 \begin{definition}[Milnor and Tjurina numbers
-\cite{milnor1968singular,greuel2007introduction}]
+\cite{greuel2007introduction}]
 \label{def:milnor}
 Let $F\in\mathcal{O}$ with $F(0)=0$. The \emph{Milnor algebra} and
 the \emph{Tjurina algebra} of $F$ at the origin are
@@ -520,6 +520,7 @@ real and complex isolation is important when applying results from
 singularity theory to real implicit surfaces.
 
 \subsection{Normal Forms}
+\label{sec:normal-forms}
 
 Different polynomials can describe the same local singularity after
 a suitable change of coordinates. Two holomorphic germs $F$ and
@@ -561,7 +562,7 @@ singular point at the origin has Milnor number $\mu=8$. Unlike the
 simple singularity $E_6$, which has Milnor number $6$,
 $\widetilde E_6$ belongs to a one-parameter family because the
 modulus of the elliptic curve cannot be changed by coordinate
-transformations \cite{arnold1985singularities,bruce1979classification}.
+transformations \cite{arnold1985singularities}.
 The distinction between these normal forms is useful when describing
 the local algebraic structure of different singular points.
 
@@ -678,7 +679,7 @@ where $\alpha$ represents higher-order terms. The parameters $\lambda_i$ allow t
 
 \subsection{Relation to Implicit Surface Reconstruction}
 
-The same ideas apply to implicit surfaces. A surface with a singular point is not structurally stable: an arbitrarily small change of the defining function can remove the singular point, change its type or create new ones, and isosurface extraction algorithms such as Marching Cubes react to exactly such small changes of the sampled scalar field. Embedding the singular surface into a family of perturbed surfaces, an unfolding, makes these changes visible and allows them to be classified \cite{arnold2012singularities,greuel2007introduction}. Chapter~\ref{ch:theory} develops this point of view for one-parameter families $F+kG$.
+The same ideas apply to implicit surfaces. A surface with a singular point is not structurally stable: an arbitrarily small change of the defining function can remove the singular point, change its type or create new ones, and isosurface extraction algorithms such as Marching Cubes react to exactly such small changes of the sampled scalar field. Embedding the singular surface into a family of perturbed surfaces, an unfolding, makes these changes visible and allows them to be classified \cite{greuel2007introduction}. Chapter~\ref{ch:theory} develops this point of view for one-parameter families $F+kG$.
 
 
 \chapter{Numerical Isosurface Extraction}
@@ -823,13 +824,13 @@ Since a tetrahedron has only four vertices, the amount of the possible sign conf
 The intersection points of the edges of a tetrahedron are found using the same interpolation formula from Definition~\ref{def:edge-interp}, now applied to the edges of a tetrahedron instead of the cube edges.
 
 
-Marching Tetrahedra guarantees that no face ambiguity occurs within a single simplex, ensuring locally consistent topology under correct interpolation assumptions. In other words, this method does not produce face-based ambiguity issues, like those seen in Marching Cubes. The drawback of this is that tetrahedral techniques sacrifice geometric efficiency for topological robustness. In Marching Cubes, one cube may create up to 5 triangles in each case, whereas its tetrahedral decomposition results in creation of a larger number of triangles because of multiple simplex interpolations, but all these tetrahedrons ensure creation of consistent triangulations \cite{nielson2008dual}.
+Marching Tetrahedra guarantees that no face ambiguity occurs within a single simplex, ensuring locally consistent topology under correct interpolation assumptions. In other words, this method does not produce face-based ambiguity issues, like those seen in Marching Cubes. The drawback of this is that tetrahedral techniques sacrifice geometric efficiency for topological robustness. In Marching Cubes, one cube may create up to 5 triangles in each case, whereas its tetrahedral decomposition results in creation of a larger number of triangles because of multiple simplex interpolations, but all these tetrahedrons ensure creation of consistent triangulations \cite{wenger2013}.
 
 Despite this robustness, the increased number of generated primitives can lead to generation of denser meshes in comparison with Marching Cubes, and inconsistent global triangulation may still happen if neighboring cubes use different subdivision schemes. Overall, Marching Tetrahedra sacrifices geometric simplicity for the sake of topological robustness in ambiguous and numerically difficult situations.
 
 \section{Dual Contouring}
 
-In both Marching Cubes and Marching Tetrahedra algorithms, the surface vertices lie along the grid edges and are determined through interpolation, which fails to represent sharp geometric features like edges or corners due to the nature of interpolation smoothing. The method introduced by Ju et al. \cite{ju2002dual} named Dual Contouring deals with this issue by changing the process to optimization-based placement of the surface vertices, meaning that the surface vertex is placed not on the grid edge, but inside the cell where the gradient field of the scalar field changes sign, using the geometric energy minimization function based on the local geometry of the surface.
+In both Marching Cubes and Marching Tetrahedra algorithms, the surface vertices lie along the grid edges and are determined through interpolation, which fails to represent sharp geometric features like edges or corners due to the nature of interpolation smoothing. The method introduced by Ju et al. \cite{ju2002dual} named Dual Contouring deals with this issue by changing the process to optimization-based placement of the surface vertices, meaning that the surface vertex is placed not on the grid edge, but inside each cell in which the scalar field changes sign, using the geometric energy minimization function based on the local geometry of the surface.
 
 For the regular voxel grid, the dual grid has one vertex per grid cell, not one per grid corner; each dual vertex corresponds to a local approximation of the isosurface in the corresponding cell. The data used to position each dual vertex is captured by Hermite data.
 
@@ -887,7 +888,7 @@ d_H(A,B)=\max\left\{
 \sup_{q\in B}\operatorname{dist}(q,A)
 \right\}
 \]
-\cite{rockafellar1998variational}.
+\cite{cignoni1998metro}.
 \end{definition}
 
 The two directions measure different errors: mesh-to-surface distance measures how far the mesh deviates from the original surface, while surface-to-mesh distance detects parts of the surface that were missed.
@@ -911,7 +912,7 @@ The \emph{Euler characteristic} is
 \end{definition}
 
 \begin{theorem}[Euler characteristic
-\cite{hatcher2002algebraic,edelsbrunner2010computational}]
+\cite{edelsbrunner2010computational}]
 \label{thm:euler}
 For a compact, connected, orientable surface of genus $g$
 with $b$ boundary components, the Euler characteristic is
@@ -1103,7 +1104,7 @@ An upper bound for one direction of the local distance follows from the
 \L{}ojasiewicz inequality.
 
 \begin{theorem}[\L{}ojasiewicz inequality
-\cite{lojasiewicz1959division,bochnak1998real}]
+\cite{bochnak1998real}]
 \label{thm:lojasiewicz}
 Let $F$ be a polynomial and $K\subset\mathbb{R}^3$ compact. There are constants
 $c>0$ and $\ell\ge1$ such that
@@ -1286,7 +1287,7 @@ original singularity. The following standard result is known as conservation of
 number.
 
 \begin{theorem}[Conservation of number
-\cite{milnor1968singular,greuel2007introduction}]
+\cite{greuel2007introduction}]
 \label{thm:conservation}
 Suppose that the complexification of $F$ has an isolated critical point at the
 origin with Milnor number $\mu$. For a sufficiently small neighbourhood $U$ of
@@ -1380,18 +1381,18 @@ chapter is to develop a voxel method that models the neighbourhood of a singular
 point more accurately.
 
 We first investigate whether the singular surface $S_0$ can be reconstructed
-from two nearby surfaces, $S_{-\varepsilon}$ and $S_{+\varepsilon}$
+from two nearby surfaces, $S_{-k}$ and $S_{+k}$ with $k>0$
 (Section~\ref{sec:r-interp}). We then introduce the weighted cone patch, which
 modifies the extraction near the singular point using the scaling described in
 Section~\ref{sec:r-scaling}. Finally, we explain how the reconstructions are
 measured and describe the implementation.
 
 % -----------------------------------------------------------------------------
-\section{Reconstructing $S_0$ from $S_{-\varepsilon}$ and $S_{+\varepsilon}$}
+\section{Reconstructing $S_0$ from $S_{-k}$ and $S_{+k}$}
 \label{sec:r-interp}
 
-Near the singular point $P$, the surfaces $S_{-\varepsilon}$ and
-$S_{+\varepsilon}$ are often smooth and can be extracted well by Marching Cubes.
+Near the singular point $P$, the surfaces $S_{-k}$ and
+$S_{+k}$ are often smooth and can be extracted well by Marching Cubes.
 The original surface $S_0$, however, may contain a singularity that is difficult
 to represent. This raises the question of whether the two nearby surfaces can be
 used to reconstruct it.
@@ -1400,11 +1401,11 @@ used to reconstruct it.
 
 The simplest approach is to average the values of the two implicit functions at every voxel-grid node. We then extract the zero level of these averaged values using Marching Cubes.
 
-\textit{For every $\varepsilon$ and every perturbation $G$,
+\textit{For every $k>0$ and every perturbation $G$,
 \[
-\frac12\big(H_{-\varepsilon}+H_{+\varepsilon}\big)
+\frac12\big(H_{-k}+H_{+k}\big)
 =
-\frac12\big((F-\varepsilon G)+(F+\varepsilon G)\big)
+\frac12\big((F-kG)+(F+kG)\big)
 =F.
 \]
 Therefore, averaging the two implicit functions gives exactly the original function $F$. Marching Cubes produces the same mesh as when extracting $S_0$ directly on the same grid.}
@@ -1431,8 +1432,8 @@ We compare the following reconstructions:
 
 \begin{description}
     \item[Vertex interpolation (mesh).]
-    Each vertex $v$ of the mesh of $S_{-\varepsilon}$ is paired with the closest
-    point $c(v)$ on the mesh of $S_{+\varepsilon}$. The vertex is moved to the
+    Each vertex $v$ of the mesh of $S_{-k}$ is paired with the closest
+    point $c(v)$ on the mesh of $S_{+k}$. The vertex is moved to the
     midpoint $\frac12(v+c(v))$, while the original triangles are kept. The same
     procedure is repeated in the opposite direction. Closest points are computed
     using the point--triangle distance of \cite{ericson2004realtime}.
@@ -1446,13 +1447,13 @@ We compare the following reconstructions:
     \item[Distance-field interpolation (SDF).]
     Let $\varphi_-(p)$ and $\varphi_+(p)$ be the signed distances from $p$ to the
     two meshes, with signs determined by the grid values of
-    $H_{-\varepsilon}$ and $H_{+\varepsilon}$ \cite{jones2006distance}. We
+    $H_{-k}$ and $H_{+k}$. We
     extract the zero level of
     $\frac12(\varphi_-+\varphi_+)$ using Marching Cubes. Unlike vertex
     interpolation, this approach can change the topology of the reconstruction.
 
     \item[Endpoints.]
-    The original meshes of $S_{-\varepsilon}$ and $S_{+\varepsilon}$, together
+    The original meshes of $S_{-k}$ and $S_{+k}$, together
     with the direct Marching Cubes mesh of $F$, serve as reference results.
 \end{description}
 
@@ -1474,10 +1475,10 @@ s(k)=
 \]
 for some constant $c$. The first-order term changes sign with $k$, so it cancels when the two displacements are averaged:
 \[
-\frac12\big(s(\varepsilon)+s(-\varepsilon)\big)
-=c\,\varepsilon^2+O(\varepsilon^4).
+\frac12\big(s(k)+s(-k)\big)
+=c\,k^2+O(k^4).
 \]
-Thus, the midpoint is only $O(\varepsilon^2)$ away from $S_0$, while each individual surface is generally $O(\varepsilon)$ away.}
+Thus, the midpoint is only $O(k^2)$ away from $S_0$, while each individual surface is generally $O(k)$ away.}
 
 The same cancellation is expected when using closest-point correspondences.
 However, the argument above describes the normal displacement and applies
@@ -1487,7 +1488,7 @@ This improvement does not extend to the singular point. Near $P$, the behaviour
 is governed by the inner scaling from Section~\ref{sec:r-scaling}. According to
 the homogeneous scaling relation \eqref{eq:self-similar}, the two sides of the
 perturbation generally produce different model surfaces at the same scale
-$\lambda(\varepsilon)$. Their midpoint therefore remains at that scale and does
+$\lambda(k)$. Their midpoint therefore remains at that scale and does
 not necessarily approach $S_0$ faster than the original surfaces. The
 interpolation may reduce the error constant, but it does not generally improve
 the convergence rate near $P$.
@@ -1575,6 +1576,13 @@ This is a standard result in singularity theory
 \cite{arnold1985singularities}.
 
 All ten test surfaces in Chapter~\ref{ch:experiments} satisfy this condition.
+Requiring $F$ itself to be quasi-homogeneous would be too restrictive. Two of
+the test surfaces are not: for $x^2+y^2-z^2+xyz$ the quadratic terms force the
+weights $(\frac12,\frac12,\frac12)$, and $xyz$ then has weighted degree
+$\frac32$; for $x^3+y^3+z^2+x^2$ the principal part is $x^2+y^3+z^2$ with weights
+$(\frac12,\frac13,\frac12)$, and $x^3$ has weighted degree $\frac32$. Only
+their principal parts are quasi-homogeneous, which is exactly the situation of
+Definition~\ref{def:sqh}.
 The class also includes the simple singularities $A_k$, $D_k$, $E_6$, $E_7$
 and $E_8$, whose normal forms are quasi-homogeneous
 \cite{arnold1985singularities}.
@@ -1623,6 +1631,40 @@ Set $q=1-h/r$ and $\rho=q^{1/w_{\min}}$\;
 \label{alg:cone-patch}
 \end{algorithm}
 
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=0.55, font=\small]
+\draw[gray, dashed] (-4.5,-4) rectangle (4.5,4);
+\node[gray, anchor=south west] at (-4.5,-4) {$B$};
+\draw[gray!70] (-3,4) -- (-3.8,5.3);
+\draw[gray!70] (3,4) -- (3.8,5.3);
+\draw[gray!70] (-3,-4) -- (-3.8,-5.3);
+\draw[gray!70] (3,-4) -- (3.8,-5.3);
+\node[gray] at (0,5.1) {Marching Cubes mesh};
+\node[gray] at (0,-5.1) {Marching Cubes mesh};
+\foreach \s in {1,-1} {
+  \foreach \a in {0,45,...,315} {
+    \draw[blue!30] ({3*cos(\a)},{4*(\s)+0.6*sin(\a)}) -- (0,0);
+  }
+  \foreach \j in {1,...,5} {
+    \pgfmathsetmacro{\ringscale}{0.7^\j}
+    \draw[blue!70] (0,{4*(\s)*\ringscale}) ellipse ({3*\ringscale} and {0.6*\ringscale});
+  }
+  \draw[very thick, blue] (0,{4*(\s)}) ellipse (3 and 0.6);
+}
+\fill[red] (0,0) circle (4pt);
+\node[right=4pt] at (0,0) {$P$};
+\node[blue, anchor=west] at (4.6,4) {boundary loop};
+\node[blue!70, anchor=west] at (4.6,1.4) {rings $\Phi_{t_j}(\text{loop})$};
+\end{tikzpicture}
+\caption[Scheme of the weighted cone patch]{Scheme of the weighted cone patch
+for a double cone. Inside the box $B$ the Marching Cubes triangles are removed.
+Each boundary loop on $\partial B$ is shrunk by the weighted scaling $\Phi_{t_j}$
+into a sequence of rings, consecutive rings are joined by triangles, and the
+last rings of both loops are joined at the common vertex $P$.}
+\label{fig:cone-patch-scheme}
+\end{figure}
+
 The box radius is chosen to keep the surface sufficiently resolved outside the
 patch. The term $4h$ ensures a minimum size of four grid cells. The second term
 accounts for unequal weights, where the surface may become thinner in some
@@ -1631,7 +1673,8 @@ directions than in others.
 The factor $\rho$ controls the spacing of the rings. It makes the largest
 coordinate shrink by the factor $q$ at each step. Each ring is projected onto
 $S_0$ and connected to the previous one. The process stops when the remaining
-ring is sufficiently small, and the rings are joined at $P$.
+ring is sufficiently small, and the rings are joined at $P$
+(Figure~\ref{fig:cone-patch-scheme}).
 
 The boundary loops approximate the link of the singularity. A link may have
 several components, for example the two nappes of a double cone or the three
@@ -1640,7 +1683,7 @@ for each loop, but all sequences share the same vertex $P$. This connects the
 pieces at the singular point and ensures that $P$ is represented explicitly
 in the mesh.
 
-\subsection{Using Only $S_{-\varepsilon}$ and $S_{+\varepsilon}$: the Hybrid}
+\subsection{Using Only $S_{-k}$ and $S_{+k}$: the Hybrid}
 \label{sec:r-cone-hybrid}
 
 The cone patch can also be combined with vertex interpolation without using
@@ -1652,7 +1695,7 @@ function is not available.
 The patch must contain the region where the two perturbed surfaces differ significantly. Its radius is therefore chosen as
 $r=\min\left\{0.24,\,
 \max\left(4h,\ (2h)^{w_{\min}/w_{\max}},\
-2\varepsilon^\alpha\right)\right\}$,
+2k^\alpha\right)\right\}$,
 where $\alpha$ is the lower end of the predicted convergence-rate range from
 Eq.~\eqref{eq:r-alpha}. Outside the patch, interpolation benefits from the
 second-order cancellation described in Section~\ref{sec:r-interp-theory}.
@@ -1666,15 +1709,15 @@ The vertex interpolation also needs a correspondence between the two input
 surfaces. Instead of always using the closest point, we can follow the normal
 direction of $F$.
 
-For a vertex $a$ on $S_{-\varepsilon}$, let
+For a vertex $a$ on $S_{-k}$, let
 $n=\frac{\nabla F(a)}{\|\nabla F(a)\|}.$
-We find $s$ by solving $H_{+\varepsilon}(a+sn)=0$
+We find $s$ by solving $H_{+k}(a+sn)=0$
 with Newton's method, and move $a$ to the midpoint $a+\frac{s}{2}n$.
 This follows the normal displacement used in the second-order argument of
 Section~\ref{sec:r-interp-theory}.
 
 If the gradient is too small, or the normal line does not reach
-$S_{+\varepsilon}$ nearby, the closest-point correspondence is used instead.
+$S_{+k}$ nearby, the closest-point correspondence is used instead.
 The fallback is applied when the normal intersection is more than three times
 the closest-point distance plus two grid cells away.
 
@@ -1692,7 +1735,9 @@ approximation errors introduced by Marching Cubes. We therefore estimate
 $d(k)$ using samples on the exact polynomial surfaces $\{H_k=0\}$ and
 $\{F=0\}$.
 
-Initial samples come from Marching Cubes vertices. They are projected onto the
+Initial samples come from the Marching Cubes meshes: the vertices and the
+centroids of the triangles, and a finer grid of points on the triangles within
+three grid cells of $P$. They are projected onto the
 corresponding zero sets using Newton's method:
 \[
 p\leftarrow
@@ -1710,23 +1755,38 @@ computed from the conditions
 p-b+\lambda\nabla H(p)=0,\qquad H(p)=0,
 \]
 where $\lambda$ is a Lagrange multiplier. The equations are solved together
-using Newton's method \cite{nocedal2006numerical}. The distance is
+using Newton's method. The distance is
 $\|p-b\|$.
 
 The calculation is performed in both directions, from $S_k$ to $S_0$ and from
-$S_0$ to $S_k$. The largest distance is used as an estimate of the local
-Hausdorff distance in
-$Q=Q_{0.18}=[-0.18,0.18]^3$. Since the calculation uses a finite number of
-samples and numerical closest-point computations, it is an approximation
-rather than an exact evaluation over the complete surfaces.
+$S_0$ to $S_k$, for the samples that lie in the box
+$Q=Q_{0.18}=[-0.18,0.18]^3$. Let $A_k$ and $A_0$ be these finite sample sets
+of $S_k\cap Q$ and $S_0\cap Q$, and let $p(b)$ be the closest point computed for
+a sample $b$. We call
+\[
+\hat d(k)=\max\Big\{\max_{b\in A_k}\|b-p(b)\|,\ \max_{b\in A_0}\|b-p(b)\|\Big\}
+\]
+the \emph{sampled local Hausdorff distance}. It is an estimate of
+$d(k)=d_a(S_k,S_0)$ from Definition~\ref{def:local-hausdorff} with $a=0.18$, not
+its exact value, and the two sources of error act in opposite directions. Every
+computed point $p(b)$ lies on the other surface, so each term $\|b-p(b)\|$ is at
+least the true distance from $b$ to that surface; it is too large if Newton's
+method converges to a point that is not the nearest one. On the other hand, a
+maximum over finitely many samples can only underestimate the supremum in
+Definition~\ref{def:local-hausdorff}; it is too small if the farthest point of
+a surface lies between the samples. The rates and constants reported in
+Chapter~\ref{ch:experiments} are fitted to $\hat d(k)$.
 
 As a simple check, for
 $x^3+y^3+z^3+k=0$, the distance from the origin to $S_k$ is exactly
 $|k|^{1/3}$. The corresponding point-to-surface calculation reproduces this
 value to within $3\cdot10^{-17}$.
 
-The same two-sided distance between a mesh and the exact surface measures the
-\emph{extraction error}, following Definition~\ref{def:hausdorff}. Measuring
+The same sampled two-sided distance between a mesh and the exact surface
+measures the \emph{extraction error}, as an estimate of the Hausdorff distance of
+Definition~\ref{def:hausdorff} restricted to $Q$. Here the mesh points are
+sampled as above, while the distance from a surface sample to the mesh is
+computed exactly by the point--triangle distance. Measuring
 both directions detects inaccurate mesh points as well as parts of the surface
 that are missing from the mesh. We also measure the distance from each
 singular point to the extracted mesh.
@@ -1734,19 +1794,19 @@ singular point to the extracted mesh.
 \subsection{The Rate $\alpha$ and Its Uncertainty}
 
 For each sign of $k$, nine values of $|k|$ are tested. Samples with
-$d(k)>0.108$ are excluded, since this is $0.6a$ for the half-width $a=0.18$
+$\hat d(k)>0.108$ are excluded, since this is $0.6a$ for the half-width $a=0.18$
 of the measurement box. This avoids fitting values where the deformation is
 no longer local to the box.
 
 A straight line is fitted to the remaining points
-$(\log|k|,\log d(k))$ using least squares \cite{draper1998applied}. Its slope
+$(\log|k|,\log \hat d(k))$ using least squares. Its slope
 gives the measured convergence rate $\alpha$. The uncertainty is described by
 the standard error $\mathrm{SE}$, with a $95\%$ confidence interval
 \[
 \alpha\pm t_{0.975,n-2}\,\mathrm{SE},
 \]
 where $n$ is the number of samples used in the fit and $t_{0.975,n-2}$ is the
-corresponding Student's $t$ quantile \cite{draper1998applied}.
+corresponding Student's $t$ quantile.
 
 A narrow confidence interval means that the fitted points are close to a
 straight line. It does not necessarily mean that the selected values of $k$
@@ -1759,9 +1819,9 @@ Stationary points of $H_k$ are found by solving
 $\nabla H_k(q)=0$ with Newton's method in $\mathbb{C}^3$. Since multiple roots
 are difficult to find numerically, the system is perturbed slightly:
 \[
-\nabla H_k(q)+\varepsilon v=0,
+\nabla H_k(q)+\delta v=0,
 \]
-where $v$ is a random complex vector and $\varepsilon$ is
+where $v$ is a random complex vector and $\delta$ is
 $10^{-14}$ times the largest coefficient of $\nabla H_k$. Nearby solutions
 are grouped using a distance threshold of $10^{-5}$. The number of solutions
 in each group estimates the multiplicity of the original stationary point.
@@ -1831,7 +1891,7 @@ chapter.
 
 The viewer is built on the Polygon Mesh Processing Library \cite{pmp23}.
 It displays the surface for any $F+kG$, analyses the current family and allows
-the user to construct $S_{-\varepsilon}$ and $S_{+\varepsilon}$. It also
+the user to construct $S_{-k}$ and $S_{+k}$. It also
 provides the interpolation and cone-patch reconstructions and reports their
 geometric and topological quality alongside the direct Marching Cubes mesh
 of $F$.
@@ -1848,13 +1908,13 @@ and cone-patch experiment takes about $7$ minutes.
 \label{ch:experiments}
 % =============================================================================
 
-This chapter reports the experiments. Sections~\ref{sec:exp-setup}--\ref{sec:r-read} describe the setup and how the tables are read. Sections~\ref{sec:r-A1}--\ref{sec:r-E6a} go through one representative surface of each of the four singularity types in detail, and Section~\ref{sec:r-groupF} compares all ten surfaces and all perturbations. Sections~\ref{sec:r-deviations} and~\ref{sec:r-accuracy} discuss where the measurements deviate from the predictions of Chapter~\ref{ch:theory} and how well Marching Cubes sees the singular point. The last two sections evaluate the reconstructions of Chapter~\ref{ch:method}: the interpolation between $S_{-\varepsilon}$ and $S_{+\varepsilon}$ (Section~\ref{sec:r-interp-results}) and the weighted cone patch (Section~\ref{sec:r-cone-results}).
+This chapter reports the experiments. Sections~\ref{sec:exp-setup}--\ref{sec:r-read} describe the setup and how the tables are read. Sections~\ref{sec:r-A1}--\ref{sec:r-E6a} go through one representative surface of each of the four singularity types in detail, and Section~\ref{sec:r-groupF} compares all ten surfaces and all perturbations. Sections~\ref{sec:r-deviations} and~\ref{sec:r-accuracy} discuss where the measurements deviate from the predictions of Chapter~\ref{ch:theory} and how well Marching Cubes sees the singular point. The last two sections evaluate the reconstructions of Chapter~\ref{ch:method}: the interpolation between $S_{-k}$ and $S_{+k}$ (Section~\ref{sec:r-interp-results}) and the weighted cone patch (Section~\ref{sec:r-cone-results}).
 
 % -----------------------------------------------------------------------------
 \section{Setup}
 \label{sec:exp-setup}
 
-We use the ten surfaces of Table~\ref{tab:reference-surfaces}, each with one isolated singular point at the origin. They cover the four types of Table~\ref{tab:normal-forms}, and their types can be read off by hand. The surface $x^2+y^2-z^2+xyz$ has a non-degenerate Hessian at the origin, so it is an $A_1$ point by the Morse lemma (Example~\ref{ex:morse}). The polynomials $x^2\pm y^2+z^3$ are normal forms of $A_2$. In $x^3+y^3+z^2+x^2=x^2(1+x)+z^2+y^3$ the factor $1+x$ is positive near the origin, and the substitution $\tilde x=x\sqrt{1+x}$ gives $\tilde x^2+z^2+y^3$: again $A_2$, now with the cubic direction along $y$. The surfaces $x^2+y^3+z^3$ and $x^2+y^3-3yz^2$ are the two real forms of $D_4$. The four homogeneous cubics are cones over plane cubic curves, and such a cone has an isolated singular point exactly when the curve is smooth \cite{dimca1992singularities}. The Fermat curves $x^3+y^3\pm z^3=0$ and the Hesse curve $x^3+y^3+z^3+t\,xyz=0$ with $t=1$ (smooth for $t^3\neq-27$) are smooth; for $x^3+2y^3+3z^3+2xyz$ the computation of the local algebra gives $\mu=8$. The computed Milnor numbers agree with the Milnor--Orlik formula (Theorem~\ref{thm:milnor-orlik}) and the weights of Section~\ref{sec:r-scaling}, and $\tau=\mu$ for all ten surfaces, as Saito's theorem (Theorem~\ref{thm:saito}) predicts for quasi-homogeneous singularities.
+We use the ten surfaces of Table~\ref{tab:reference-surfaces}, each with one isolated singular point at the origin. They cover four of the types of Section~\ref{sec:normal-forms}, $A_1$, $A_2$, $D_4$ and $\tilde E_6$, and their types can be read off by hand. The surface $x^2+y^2-z^2+xyz$ has a non-degenerate Hessian at the origin, so it is an $A_1$ point by the Morse lemma (Example~\ref{ex:morse}). The polynomials $x^2\pm y^2+z^3$ are normal forms of $A_2$. In $x^3+y^3+z^2+x^2=x^2(1+x)+z^2+y^3$ the factor $1+x$ is positive near the origin, and the substitution $\tilde x=x\sqrt{1+x}$ gives $\tilde x^2+z^2+y^3$: again $A_2$, now with the cubic direction along $y$. The surfaces $x^2+y^3+z^3$ and $x^2+y^3-3yz^2$ are the two real forms of $D_4$. The four homogeneous cubics are cones over plane cubic curves, and such a cone has an isolated singular point exactly when the curve is smooth \cite{dimca1992singularities}. The Fermat curves $x^3+y^3\pm z^3=0$ and the Hesse curve $x^3+y^3+z^3+t\,xyz=0$ with $t=1$ (smooth for $t^3\neq-27$) are smooth; for $x^3+2y^3+3z^3+2xyz$ the computation of the local algebra gives $\mu=8$. The computed Milnor numbers agree with the indices of the normal forms in Section~\ref{sec:normal-forms} and with $\mu=8$ for $\tilde E_6$. Moreover $\tau=\mu$ for all ten surfaces. For the eight quasi-homogeneous surfaces this follows from the Euler relation $F=w_x\,x\,\partial_xF+w_y\,y\,\partial_yF+w_z\,z\,\partial_zF$: $F$ already lies in the ideal of its partial derivatives, so the Tjurina and Milnor algebras of Definition~\ref{def:milnor} coincide. The remaining two surfaces are right equivalent to the normal forms $A_1$ and $A_2$, as shown above, and $\mu$ and $\tau$ do not change under right equivalence.
 
 \begin{table}[!h]
 \centering
@@ -1900,26 +1960,53 @@ For every surface in Sections~\ref{sec:r-A1}--\ref{sec:r-E6a} there are two tabl
     \item[essential part] the class of $G$ in the Tjurina basis of $F$ (Definition~\ref{def:essential}); $0$ means that $G$ only moves or stretches the surface at first order.
     \item[predicted $\alpha$] the value or the range \eqref{eq:r-alpha}.
     \item[$\alpha$] the measured rate with the half-width of its $95\%$ confidence interval; ``$S_k=S_0$'' means that the surfaces coincide.
-    \item[$C$] the constant in $d(k)\approx C|k|^\alpha$.
+    \item[$C$] the constant in $\hat d(k)\approx C|k|^\alpha$.
     \item[spread over $N$] the largest difference between the rates measured at $N=32$, $64$ and $128$ (both sides); small values mean that the result does not depend on the grid.
     \item[agrees] ``yes'' if, for both signs of $k$, the $95\%$ confidence interval of the measured $\alpha$ overlaps the predicted range widened by $0.02$. ``No'' means that on at least one side the measured rate lies clearly outside the prediction. It does not mean that the measurement failed: every ``no'' is explained in the text of its surface and in Section~\ref{sec:r-deviations}.
 \end{description}
 The singular-point table has the following columns.
 \begin{description}
-    \item[$P$ for $k\neq0$] whether $P$ leaves the surface, becomes regular, or stays singular (Proposition~\ref{prop:fate}).
+    \item[$P$ for $k\neq0$] whether $P$ leaves the surface, becomes regular, or stays singular (Eq.~\eqref{eq:at-origin} in Section~\ref{sec:families}).
     \item[corank at $P$] if $P$ stays singular, the number of zero eigenvalues of the Hessian of $H_k$ at $P$ for the smallest $|k|$; $0$ means an ordinary double point $A_1$.
     \item[singular points] ``none'': $S_k$ is smooth near $P$; ``only $P$'': $P$ is the only singular point; ``$n\times$type, $\gamma$'': $n$ singular points of that type move into $P$ with the rate $\gamma$; ``$P$ + \dots'': in addition to $P$; ``1 more for some $k$'': a point found only for some $k$, a resolution limit of the search (Section~\ref{sec:r-deviations}).
     \item[MC error] the largest extraction error of the Marching Cubes mesh over all $k$, at the grid spacing $h=0.00625$.
 \end{description}
 The figures show, for every surface, an exact slice through $P$ for $k=0$ and for $k=\pm0.01$ with three perturbations (grey: $S_0$, blue: $S_k$, red: singular points of $S_k$), and slice snapshots of the voxel grid around $P$ for one perturbation. The snapshots show the values of $H_k$ on the nodes of three neighbouring grid planes, the middle one through $P$, together with the zero level found by marching squares. The exact slices are the zero sets of $H_k$ on a plane through $P$, computed on a fine grid directly from the polynomial. The perturbation used in the snapshots was chosen to show a characteristic behaviour of each singularity: the displacement of the surface, the opening of a cusp, or the creation of new singular points.
 
-The four surfaces discussed in detail were chosen as follows. For $A_1$ there is only one surface. For $A_2$ we take the horn $x^2+y^2+z^3$, since the second horn behaves identically and the saddle is described by comparison. For $D_4$ we take $x^2+y^3-3yz^2$, the surface on which Marching Cubes gets the topology wrong and a linear perturbation creates singular points. For $\tilde E_6$ we take the Fermat cone $x^3+y^3+z^3$, for which Proposition~\ref{prop:linear} gives exact predictions. The other six surfaces are summarized at the end of each section and in Section~\ref{sec:r-groupF}.
+All distances in this chapter are sampled local Hausdorff distances $\hat d(k)$ (Section~\ref{sec:r-method}), measured on the exact surfaces and not between two meshes. Figure~\ref{fig:mesh-vs-exact} shows why. For $x^3+y^3+z^3+kx$ with $k>0$, the distance between the Marching Cubes meshes of $S_k$ and $S_0$ depends on the grid and, for small $|k|$, mostly measures the extraction errors, while $\hat d(k)$ follows $0.29\,|k|^{1/2}$ at every resolution. The exact surfaces do not depend on $N$, so the grid enters $\hat d(k)$ only through the sample points, and the column ``spread over $N$'' is therefore also a check of the sampling. For the eighteen series that were stored at all three resolutions (each for one surface, one perturbation and one sign of $k$), $\hat d(k)$ changes by at most $1.3\%$ between the sample sets of $N=32$, $64$ and $128$. There are two exceptions: $4\%$ for $x^3+y^3+z^3+kx^2$ with $k>0$, and $13\%$ for the thin spike of $x^2+y^2+z^3+kx$ (Section~\ref{sec:r-A2a}), the feature that is hardest to sample.
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.66\textwidth, height=0.46\textwidth, xmode=log, ymode=log,
+    xlabel={$|k|$}, ylabel={distance}, legend pos=south east, legend cell align=left,
+    legend style={font=\scriptsize}, grid=major, grid style={gray!25}]
+\addplot[only marks, mark=*, mark size=1.4pt, black] table[x=absk, y=exact] {data/fermat_x_pos_res128.dat};
+\addlegendentry{$\hat d(k)$, exact surfaces}
+\addplot[only marks, mark=o, mark size=1.6pt, red] table[x=absk, y=mesh] {data/fermat_x_pos_res32.dat};
+\addlegendentry{mesh to mesh, $N=32$}
+\addplot[only marks, mark=square, mark size=1.4pt, orange] table[x=absk, y=mesh] {data/fermat_x_pos_res64.dat};
+\addlegendentry{mesh to mesh, $N=64$}
+\addplot[only marks, mark=triangle, mark size=1.8pt, blue] table[x=absk, y=mesh] {data/fermat_x_pos_res128.dat};
+\addlegendentry{mesh to mesh, $N=128$}
+\addplot[black, dashed, domain=1e-4:1e-2, samples=2] {0.294*x^0.5};
+\addlegendentry{$0.294\,|k|^{1/2}$}
+\end{axis}
+\end{tikzpicture}
+\caption[Exact versus mesh-to-mesh distance]{Distance between $S_k$ and $S_0$ for
+$x^3+y^3+z^3+kx$, $k>0$. The sampled distance on the exact surfaces follows
+$C|k|^{1/2}$; the distance between the two Marching Cubes meshes depends on the
+grid and, for small $|k|$, is dominated by the extraction errors.}
+\label{fig:mesh-vs-exact}
+\end{figure}
+
+The four surfaces discussed in detail were chosen as follows. For $A_1$ there is only one surface. For $A_2$ we take the horn $x^2+y^2+z^3$, since the second horn behaves identically and the saddle is described by comparison. For $D_4$ we take $x^2+y^3-3yz^2$, the surface on which Marching Cubes gets the topology wrong and a linear perturbation creates singular points. For $\tilde E_6$ we take the Fermat cone $x^3+y^3+z^3$, for which Section~\ref{sec:diagonal} gives exact predictions. The other six surfaces are summarized at the end of each section and in Section~\ref{sec:r-groupF}.
 
 % -----------------------------------------------------------------------------
 \section{The Ordinary Double Point $x^2+y^2-z^2+xyz$}
 \label{sec:r-A1}
 
-Near the origin the cubic term $xyz$ is negligible and the surface is the double cone $x^2+y^2=z^2$: two circular cones meeting at their tips. The Hessian at the origin is $\operatorname{diag}(2,2,-2)$, which is invertible, and by the Morse lemma this already decides the type (Example~\ref{ex:morse}). The Milnor number is $\mu=1$, and the Tjurina algebra is spanned by $1$ alone (Example~\ref{ex:tjurina-A1}), so only a constant term can change this singularity at first order. Everything else that vanishes at the origin is, to first order, just a change of coordinates. All weights are $\tfrac12$, so the scaling estimate predicts $\alpha=\tfrac12$ for $G=1$ and $\alpha=1$ for every other perturbation.
+Near the origin the cubic term $xyz$ is negligible and the surface is the double cone $x^2+y^2=z^2$: two circular cones meeting at their tips. The Hessian at the origin is $\operatorname{diag}(2,2,-2)$, which is invertible, and by the Morse lemma this already decides the type (Example~\ref{ex:morse}). The Milnor number is $\mu=1$, and the Tjurina algebra is spanned by $1$ alone (Section~\ref{sec:essential}), so only a constant term can change this singularity at first order. Everything else that vanishes at the origin is, to first order, just a change of coordinates. All weights are $\tfrac12$, so the scaling estimate predicts $\alpha=\tfrac12$ for $G=1$ and $\alpha=1$ for every other perturbation.
 
 \begin{figure}[!ht]
 \centering
@@ -2136,9 +2223,34 @@ $F$ & singular & 1 & only $P$ & only $P$ & 0.0021 \\
 \label{tab:r-A2a-points}
 \end{table}
 
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.66\textwidth, height=0.46\textwidth, xmode=log, ymode=log,
+    xlabel={$|k|$}, ylabel={$\hat d(k)$}, legend pos=south east, legend cell align=left,
+    legend style={font=\scriptsize}, grid=major, grid style={gray!25}]
+\addplot[only marks, mark=*, mark size=1.5pt, blue] table[x=absk, y=exact] {data/a2_z_neg_res128.dat};
+\addlegendentry{$k<0$}
+\addplot[only marks, mark=square*, mark size=1.4pt, red] table[x=absk, y=exact] {data/a2_z_pos_res128.dat};
+\addlegendentry{$k>0$}
+\addplot[blue, domain=1e-4:1e-2, samples=2] {1.00*x^0.5};
+\addlegendentry{$1.00\,|k|^{0.500}$}
+\addplot[red, dashed, domain=1e-4:1e-2, samples=2] {0.40*x^0.739};
+\addlegendentry{$0.40\,|k|^{0.739}$}
+\end{axis}
+\end{tikzpicture}
+\caption[Measured rates for $x^2+y^2+z^3+kz$]{Sampled local Hausdorff distance
+$\hat d(k)$ for $x^2+y^2+z^3+kz$ ($N=128$) on a log--log scale, with the lines
+fitted as in Section~\ref{sec:r-method}. The slope is the rate $\alpha$ and the
+height the constant $C$ of Table~\ref{tab:r-A2a-rates}: for $k<0$ the horn splits
+open on the scale $|k|^{1/2}$, for $k>0$ it only thickens and the rate is close
+to $\tfrac34$.}
+\label{fig:r-A2a-rate}
+\end{figure}
+
 The constant perturbation moves the tip of the horn along the $z$-axis: $x^2+y^2=-z^3-k$ has its tip at $z=-k^{1/3}$. The distance is $|k|^{1/3}$, the lower end of the predicted range $[\tfrac13,\tfrac12]$, and the measurement gives $0.341$ for $k<0$ and $0.333$ for $k>0$, with $C\approx1$. The horn can only move along its axis, so the smallest weight decides.
 
-The essential direction $z$ behaves differently on the two sides. For $k<0$ the cubic $z^3+kz$ gets two new real zeros $z=\pm\sqrt{|k|}$, and the horn \emph{splits open} along the axis over a length $\sqrt{|k|}$, so $\alpha=0.500$. For $k>0$ there are no new zeros, the horn only gets thicker, and the change is visible only across the axis, on the scale $|k|^{3/4}$; the measurement gives $0.739$, the upper end $\tfrac34$ (Figure~\ref{fig:r-A2a-snap}). The inessential directions $x$ and $y$ do not change the type of the singularity but create a \emph{spike}. Completing the square, $(x+\tfrac k2)^2+y^2=\tfrac{k^2}{4}-z^3$ is the horn shifted by $k/2$ plus a thin spike of radius about $|k|/2$ that reaches the height $(k^2/4)^{1/3}$ above the old tip ($0.029$ for $|k|=0.01$; Figure~\ref{fig:r-A2a-exact}, bottom row). Its height grows like $|k|^{2/3}$, and the measured rate is $0.660$, the lower end $\tfrac23$. The mixed perturbations $x+z$, $x+y+z$ and $2x-y+3z$ have the essential part $z$ (or $3z$) and behave like $z$ for $k<0$. For $k>0$ they give $0.78$--$0.81$, slightly above $\tfrac34$; these are the three ``no'' entries of Table~\ref{tab:r-A2a-rates}. Their inessential part shifts the surface by $O(|k|)$ at the same time as the essential part acts with the rate $\tfrac34$, both effects are visible for $10^{-4}\le|k|\le10^{-2}$, and the fitted slope lies between the two (Section~\ref{sec:r-deviations}).
+The essential direction $z$ behaves differently on the two sides. For $k<0$ the cubic $z^3+kz$ gets two new real zeros $z=\pm\sqrt{|k|}$, and the horn \emph{splits open} along the axis over a length $\sqrt{|k|}$, so $\alpha=0.500$. For $k>0$ there are no new zeros, the horn only gets thicker, and the change is visible only across the axis, on the scale $|k|^{3/4}$; the measurement gives $0.739$, the upper end $\tfrac34$ (Figures~\ref{fig:r-A2a-snap} and~\ref{fig:r-A2a-rate}). The inessential directions $x$ and $y$ do not change the type of the singularity but create a \emph{spike}. Completing the square, $(x+\tfrac k2)^2+y^2=\tfrac{k^2}{4}-z^3$ is the horn shifted by $k/2$ plus a thin spike of radius about $|k|/2$ that reaches the height $(k^2/4)^{1/3}$ above the old tip ($0.029$ for $|k|=0.01$; Figure~\ref{fig:r-A2a-exact}, bottom row). Its height grows like $|k|^{2/3}$, and the measured rate is $0.660$, the lower end $\tfrac23$. The mixed perturbations $x+z$, $x+y+z$ and $2x-y+3z$ have the essential part $z$ (or $3z$) and behave like $z$ for $k<0$. For $k>0$ they give $0.78$--$0.81$, slightly above $\tfrac34$; these are the three ``no'' entries of Table~\ref{tab:r-A2a-rates}. Their inessential part shifts the surface by $O(|k|)$ at the same time as the essential part acts with the rate $\tfrac34$, both effects are visible for $10^{-4}\le|k|\le10^{-2}$, and the fitted slope lies between the two (Section~\ref{sec:r-deviations}).
 
 All perturbations of order two and three keep the origin singular and give $\alpha=1$. The perturbation $x^2+y^2-z^2$ even makes the origin an ordinary double point (corank $0$), because its term $-kz^2$ is stronger near the origin than $z^3$.
 
@@ -2263,7 +2375,7 @@ The other $D_4$ surface, $x^2+y^3+z^3$, has a cubic part with only one real line
 \section{The Fermat Cone $x^3+y^3+z^3$}
 \label{sec:r-E6a}
 
-The polynomial is a homogeneous cubic, so every line through the origin and a point of the surface lies on the surface: the surface is a \emph{cone} over the real cubic curve $x^3+y^3+z^3=0$ \cite{dimca1992singularities}. This does not mean that it looks like a circular cone; the shape depends on the curve. In the chart $z=1$ of the projective plane the Fermat curve is the graph $y=-\sqrt[3]{1+x^3}$ of a continuous function, closed up by one point at infinity, so it is a single closed curve that, like a projective line, cannot be contracted to a point. The cone over it is one wavy sheet through the origin (Figure~\ref{fig:r-E6a-iso}), smooth everywhere except at the origin, where all its lines meet. All weights are $\tfrac13$, $\mu=\tau=8$, and the essential directions are $1,x,y,z,xy,xz,yz,xyz$, while $x^2,y^2,z^2$ and the pure cubes are inessential. Because $F$ is homogeneous, a homogeneous $G$ of degree $m$ gives an exactly self-similar family for each sign of $k$ (Proposition~\ref{prop:self-similar}): $S_k$ is a fixed surface scaled by $|k|^{1/(3-m)}$, and the rates are exactly $\tfrac13$, $\tfrac12$ and $1$ for $m=0$, $1$ and $2$.
+The polynomial is a homogeneous cubic, so every line through the origin and a point of the surface lies on the surface: the surface is a \emph{cone} over the real cubic curve $x^3+y^3+z^3=0$ \cite{dimca1992singularities}. This does not mean that it looks like a circular cone; the shape depends on the curve. In the chart $z=1$ of the projective plane the Fermat curve is the graph $y=-\sqrt[3]{1+x^3}$ of a continuous function, closed up by one point at infinity, so it is a single closed curve that, like a projective line, cannot be contracted to a point. The cone over it is one wavy sheet through the origin (Figure~\ref{fig:r-E6a-iso}), smooth everywhere except at the origin, where all its lines meet. All weights are $\tfrac13$, $\mu=\tau=8$, and the essential directions are $1,x,y,z,xy,xz,yz,xyz$, while $x^2,y^2,z^2$ and the pure cubes are inessential. Because $F$ is homogeneous, a homogeneous $G$ of degree $m$ gives an exactly self-similar family for each sign of $k$ (Eq.~\eqref{eq:self-similar}): $S_k$ is a fixed surface scaled by $|k|^{1/(3-m)}$, and the rates are exactly $\tfrac13$, $\tfrac12$ and $1$ for $m=0$, $1$ and $2$.
 
 \begin{figure}[!h]
     \centering
@@ -2388,15 +2500,15 @@ $F$ & singular & 3 & only $P$ & only $P$ & 0.0019 \\
 \label{tab:r-E6a-points}
 \end{table}
 
-The constant perturbation replaces the apex by a smooth cap (Figure~\ref{fig:r-E6a-G1}). The distance from the origin to $S_k$ is exactly $|k|^{1/3}$, since the largest value of $x^3+y^3+z^3$ on the unit sphere is $1$. The Hausdorff distance is $1.163\,|k|^{1/3}$, because the cap is farthest from the cone in the direction $(1,1,1)$, and the measured rate is $0.333$, as predicted.
+The constant perturbation replaces the apex by a smooth cap (Figure~\ref{fig:r-E6a-G1}). The distance from the origin to $S_k$ is exactly $|k|^{1/3}$, since the largest value of $x^3+y^3+z^3$ on the unit sphere is $1$. The sampled local Hausdorff distance is $1.163\,|k|^{1/3}$, because the cap is farthest from the cone in the direction $(1,1,1)$, and the measured rate is $0.333$, as predicted.
 
 Every linear perturbation is essential and gives $0.500$ on both sides and at every resolution; the spread over $N$ is at most $0.006$. This is the self-similarity at work: only the constant depends on the direction of $G$. It is larger for $k<0$ ($1.03$ for $G=x$) than for $k>0$ ($0.29$), because for $k<0$ the cone opens with new real structure, while for $k>0$ it is only smoothed.
 
 Every perturbation of order two or three gives $1.00$. The perturbation $x^2$ is inessential, a translation by $k/3$ (Section~\ref{sec:essential}), and the origin stays singular with corank $2$; $x^2+y^2-z^2$ makes the origin an ordinary double point, and $xy$ is essential and keeps it singular with corank $1$. The cubes stretch the cone, $x^3+kx^3=(\sqrt[3]{1+k}\,x)^3$, and $x^2y+y^2z+z^2x$ changes its shape; both keep the type of the singular point and have tiny constants ($0.05$).
 
-The singular points agree exactly with Proposition~\ref{prop:linear}. The perturbations $x$, $y$, $z$, $x+y+z$ and $2x-y+3z$ create none. For $x+y$ and $x+z$ the balance condition is $1-1=0$, and two cusps ($A_2$) appear at $(\pm s,\mp s,0)$ with $s=\sqrt{|k|/3}$, for $k<0$ only, moving with $\gamma=0.500$. In the slice $z=0$ the surface is then the line $x=-y$ and an ellipse, and the cusps are where they meet (Figures~\ref{fig:r-E6a-exact} and~\ref{fig:r-E6a-snap}). The balanced perturbation $x+y+1.5874z$, with $1+1-(1.5874)^{3/2}=0$, creates two ordinary double points with $\gamma=0.500$. Of the perturbations of order two, $x^2+y^2-z^2$ adds two ordinary double points that move linearly ($\gamma=1$): all eight stationary points are then real, and together with $P$ three of the eight units of the Milnor number become real singular points.
+The singular points agree exactly with Section~\ref{sec:diagonal}. The perturbations $x$, $y$, $z$, $x+y+z$ and $2x-y+3z$ create none. For $x+y$ and $x+z$ the balance condition is $1-1=0$, and two cusps ($A_2$) appear at $(\pm s,\mp s,0)$ with $s=\sqrt{|k|/3}$, for $k<0$ only, moving with $\gamma=0.500$. In the slice $z=0$ the surface is then the line $x=-y$ and an ellipse, and the cusps are where they meet (Figures~\ref{fig:r-E6a-exact} and~\ref{fig:r-E6a-snap}). The balanced perturbation $x+y+1.5874z$, with $1+1-(1.5874)^{3/2}=0$, creates two ordinary double points with $\gamma=0.500$. Of the perturbations of order two, $x^2+y^2-z^2$ adds two ordinary double points that move linearly ($\gamma=1$): all eight stationary points are then real, and together with $P$ three of the eight units of the Milnor number become real singular points.
 
-The other three cones behave in the same way. The mirrored cone $x^3+y^3-z^3$ gives, by the reflection \eqref{eq:reflection}, the numbers of $x^3+y^3+z^3$ with $z$ replaced by $-z$ in $G$; so $x+z$ becomes a different perturbation and creates no singular points, and the balanced direction is $x+y-1.5874z$. The non-diagonal cones $x^3+y^3+z^3+xyz$ and $x^3+2y^3+3z^3+2xyz$ give exactly the same rates, $\tfrac13$, $\tfrac12$ and $1$, on both sides, and differ only in the constants and in which linear perturbations create singular points. For them $x+y$ does \emph{not} create cusps, because the mixed term $xyz$ moves the directions in which a stationary point lies on the surface, and the direction search found their own balanced perturbations $x+y+2z$ and $x+y+2.6581z$, each creating two ordinary double points with $\gamma=0.500$. Without the search there would be no way to guess these coefficients.
+The other three cones behave in the same way. The mirrored cone $x^3+y^3-z^3$ gives, by the reflection $z\mapsto-z$, which maps $x^3+y^3+z^3$ to $x^3+y^3-z^3$, the numbers of $x^3+y^3+z^3$ with $z$ replaced by $-z$ in $G$; so $x+z$ becomes a different perturbation and creates no singular points, and the balanced direction is $x+y-1.5874z$. The non-diagonal cones $x^3+y^3+z^3+xyz$ and $x^3+2y^3+3z^3+2xyz$ give exactly the same rates, $\tfrac13$, $\tfrac12$ and $1$, on both sides, and differ only in the constants and in which linear perturbations create singular points. For them $x+y$ does \emph{not} create cusps, because the mixed term $xyz$ moves the directions in which a stationary point lies on the surface, and the direction search found their own balanced perturbations $x+y+2z$ and $x+y+2.6581z$, each creating two ordinary double points with $\gamma=0.500$. Without the search there would be no way to guess these coefficients.
 \clearpage
 
 % -----------------------------------------------------------------------------
@@ -2442,7 +2554,7 @@ The same grouping works for the perturbations. What matters is the order of $G$ 
     \item[Balanced.] Constructed to create singular points: two ordinary double points moving with $\gamma=\tfrac12$ for $k<0$, on all four cones.
 \end{description}
 
-Table~\ref{tab:summary} counts, for each surface, how many rates were fitted, how many agree with the prediction, and for how many values of $k$ the stationary-point search was consistent with the expected Milnor-number count. Of the $268$ fitted rates, $253$ agree with the prediction, and in all $2592$ cases the total multiplicity of the computed stationary points is consistent with the Milnor number. What happens at $P$ was decided by $G(P)$ and $\nabla G(P)$ as in Proposition~\ref{prop:fate}, without exception in the $144$ pairs. Table~\ref{tab:singular-created} lists every pair in which singular points other than $P$ appear.
+Table~\ref{tab:summary} counts, for each surface, how many rates were fitted, how many agree with the prediction, and for how many values of $k$ the stationary-point search was consistent with the expected Milnor-number count. Of the $268$ fitted rates, $253$ agree with the prediction, and in all $2592$ cases the total multiplicity of the computed stationary points is consistent with the Milnor number. What happens at $P$ was decided by $G(P)$ and $\nabla G(P)$ as in Eq.~\eqref{eq:at-origin}, without exception in the $144$ pairs. Table~\ref{tab:singular-created} lists every pair in which singular points other than $P$ appear.
 
 \begin{table}[!h]
 \centering
@@ -2521,7 +2633,7 @@ Away from the singular points Marching Cubes \cite{lorensen1998marching,wenger20
 
 The first one is that thin features disappear. The spike of $x^2+y^2+z^3+kx$ is narrower than a cell for every tested $k$, the mesh does not contain it, and the extraction error is caused by the missing spike ($0.0201$, more than three cells, in Table~\ref{tab:r-A2a-points}; the same happens for $x^2+y^3+z^3+kx$ with $0.0226$). Every mesh point is still close to the surface; only the one-sided distance from the surface to the mesh reveals the missing part.
 
-The second one is that singular points that are not grid nodes are not in the mesh (Proposition~\ref{prop:mc-vertices}). The singular point $P$ is a grid node, so the mesh contains it, but the singular points that move with $k$ are not. For the balanced perturbation of $x^3+y^3+z^3$ the double points are up to $0.0106$ (half a cell) away from the mesh at $N=32$, $0.0064$ at $N=64$ and $0.0016$ at $N=128$. The mesh passes near them but triangulates as if the surface were smooth there. The snapshots show the same on the grid itself: in Figure~\ref{fig:r-D4b-snap} the two double points lie between grid planes, so no node of the grid is singular.
+The second one is that a singular point that does not lie on a grid edge cannot be a vertex of the mesh (Section~\ref{sec:poly-quality}). The singular point $P$ is a grid node, so the mesh contains it, but the singular points that move with $k$ are not. For the balanced perturbation of $x^3+y^3+z^3$ the double points are up to $0.0106$ (half a cell) away from the mesh at $N=32$, $0.0064$ at $N=64$ and $0.0016$ at $N=128$. The mesh passes near them but triangulates as if the surface were smooth there. The snapshots show the same on the grid itself: in Figure~\ref{fig:r-D4b-snap} the two double points lie between grid planes, so no node of the grid is singular.
 
 \begin{table}[!h]
 \centering
@@ -2544,7 +2656,7 @@ $\tilde E_6$ & $x^3+2y^3+3z^3+2xyz$ & 1.21e-02 & 5.78e-03 & 2.00e-03 & 1.53 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption[Extraction error]{Median extraction error of the Marching Cubes meshes (Hausdorff distance between the mesh and the exact surface in the box, Section~\ref{sec:r-method}) over all perturbations and values of $k$, for the three resolutions; ``order'' is $\log_2$ of the ratio between $N=64$ and $N=128$.}
+\caption[Extraction error]{Median extraction error of the Marching Cubes meshes (sampled Hausdorff distance between the mesh and the exact surface in the box, Section~\ref{sec:r-method}) over all perturbations and values of $k$, for the three resolutions; ``order'' is $\log_2$ of the ratio between $N=64$ and $N=128$.}
 \label{tab:extraction-error}
 \end{table}
 
@@ -2555,7 +2667,7 @@ $\tilde E_6$ & $x^3+2y^3+3z^3+2xyz$ & 1.21e-02 & 5.78e-03 & 2.00e-03 & 1.53 \\
 \subsection{Setup}
 \label{sec:r-interp-setup}
 
-All ten surfaces were combined with four perturbations, one of each kind: $G=1$ ($P$ leaves the surface), $G=x$ (a linear perturbation in one variable), $G=x+y$ (a linear perturbation that moves the cusp of $x^2-y^2+z^3$ and creates cusps on the Fermat cones) and $G=x^2+y^2-z^2$ (order two, $P$ stays singular). For each pair five values $\varepsilon\in\{10^{-2},10^{-2.5},10^{-3},10^{-3.5},10^{-4}\}$ and the three grids $N=32,64,128$ on $[-0.4,0.4]^3$ were used, in total $10\cdot4\cdot5\cdot3=600$ runs. Every reconstruction of Section~\ref{sec:r-interp} was compared with the \emph{exact} $S_0$ inside the box $Q=[-0.18,0.18]^3$, by the local Hausdorff distance computed as in Section~\ref{sec:r-method}. The error is also split into the part \emph{near $P$}, with $\|p\|_\infty<0.06$, and the part \emph{away from $P$}, with $0.06\le\|p\|_\infty\le0.18$. The topology was compared inside $Q$ as described in Section~\ref{sec:r-method}, with the direct Marching Cubes mesh of $F$ on the same grid as the reference.
+All ten surfaces were combined with four perturbations, one of each kind: $G=1$ ($P$ leaves the surface), $G=x$ (a linear perturbation in one variable), $G=x+y$ (a linear perturbation that moves the cusp of $x^2-y^2+z^3$ and creates cusps on the Fermat cones) and $G=x^2+y^2-z^2$ (order two, $P$ stays singular). For each pair five values $k\in\{10^{-2},10^{-2.5},10^{-3},10^{-3.5},10^{-4}\}$ and the three grids $N=32,64,128$ on $[-0.4,0.4]^3$ were used, in total $10\cdot4\cdot5\cdot3=600$ runs. Every reconstruction of Section~\ref{sec:r-interp} was compared with the \emph{exact} $S_0$ inside the box $Q=[-0.18,0.18]^3$, by the sampled local Hausdorff distance of Section~\ref{sec:r-method}. The error is also split into the part \emph{near $P$}, with $\|p\|_\infty<0.06$, and the part \emph{away from $P$}, with $0.06\le\|p\|_\infty\le0.18$. The topology was compared inside $Q$ as described in Section~\ref{sec:r-method}, with the direct Marching Cubes mesh of $F$ on the same grid as the reference.
 
 \subsection{Results}
 
@@ -2567,24 +2679,24 @@ All ten surfaces were combined with four perturbations, one of each kind: $G=1$ 
 \toprule
 & \multicolumn{5}{c}{near $P$} & \multicolumn{5}{c}{away from $P$} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-11}
-$\varepsilon$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ \\
+$k$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ \\
 \midrule
 direct mesh of $F$       & 0.0021 & 0.0021 & 0.0021 & 0.0021 & 0.0021 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 \\
-$S_{\pm\varepsilon}$ (no interpolation) & 0.063 & 0.039 & 0.021 & 0.012 & 0.0053 & 0.069 & 0.019 & 0.0041 & 0.0014 & 0.0007 \\
+$S_{\pmk}$ (no interpolation) & 0.063 & 0.039 & 0.021 & 0.012 & 0.0053 & 0.069 & 0.019 & 0.0041 & 0.0014 & 0.0007 \\
 vertex interpolation (mesh)  & 0.048 & 0.027 & 0.015 & 0.0086 & 0.0039 & 0.037 & 0.0022 & 0.0006 & 0.0005 & 0.0003 \\
 vertex interpolation (exact) & 0.048 & 0.023 & 0.012 & 0.0067 & 0.0037 & 0.037 & 0.0022 & 0.0005 & 0.0003 & 0.0003 \\
 SDF interpolation            & 0.0095 & 0.0064 & 0.0043 & 0.0038 & 0.0026 & 0.0060 & 0.0018 & 0.0007 & 0.0007 & 0.0004 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption[Interpolation: median errors]{Median over the $40$ pairs of the local Hausdorff distance to the exact $S_0$, near $P$ ($\|p\|_\infty<0.06$) and away from $P$, at $N=128$ ($h=0.00625$). ``$S_{\pm\varepsilon}$'': the worse of the two endpoint meshes.}
+\caption[Interpolation: median errors]{Median over the $40$ pairs of the sampled local Hausdorff distance to the exact $S_0$, near $P$ ($\|p\|_\infty<0.06$) and away from $P$, at $N=128$ ($h=0.00625$). ``$S_{\pmk}$'': the worse of the two endpoint meshes.}
 \label{tab:interp-median}
 \end{table}
 
 \begin{figure}[!h]
 \centering
 \pgfplotsset{interp/.style={width=0.49\textwidth, height=0.42\textwidth,
-    xlabel={$\varepsilon$}, ylabel={error}, tick label style={font=\scriptsize}, label style={font=\scriptsize},
+    xlabel={$k$}, ylabel={error}, tick label style={font=\scriptsize}, label style={font=\scriptsize},
     title style={font=\small}, legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
     ymin=3e-5, ymax=0.3, mark size=1.5pt}}
 \begin{tikzpicture}
@@ -2596,7 +2708,7 @@ SDF interpolation            & 0.0095 & 0.0064 & 0.0043 & 0.0038 & 0.0026 & 0.00
 \addplot[gray, densely dotted] table[x=eps, y=direct] {data/interp_A1_1.dat};
 \addplot[violet, mark=diamond*] table[x=eps, y=hybridnear] {data/interp_A1_1.dat};
 \addplot[black, thick, densely dashed] table[x=eps, y=conenear] {data/interp_A1_1.dat};
-\legend{$S_{\pm\varepsilon}$, exact vertex interp.\ near $P$, exact vertex interp.\ away, SDF interp., direct mesh of $F$, hybrid near $P$, cone patch near $P$}
+\legend{$S_{\pmk}$, exact vertex interp.\ near $P$, exact vertex interp.\ away, SDF interp., direct mesh of $F$, hybrid near $P$, cone patch near $P$}
 \end{axis}
 \end{tikzpicture}\hfill
 \begin{tikzpicture}
@@ -2610,7 +2722,7 @@ SDF interpolation            & 0.0095 & 0.0064 & 0.0043 & 0.0038 & 0.0026 & 0.00
 \addplot[black, thick, densely dashed] table[x=eps, y=conenear] {data/interp_E6a_x.dat};
 \end{axis}
 \end{tikzpicture}
-\caption{Error of the reconstructions of $S_0$ against $\varepsilon$ (log--log, $N=128$).
+\caption{Error of the reconstructions of $S_0$ against $k$ (log--log, $N=128$).
 Near $P$ the interpolation decreases with the same slope as the endpoints
 ($\tfrac12$ on both surfaces); away from $P$ it drops much faster until it reaches
 the accuracy of a triangle mesh with spacing $h$. The SDF interpolation recovers
@@ -2620,33 +2732,33 @@ comparison.}
 \label{fig:interp-eps}
 \end{figure}
 
-Away from $P$ the interpolation works. The median error of the exact vertex interpolation away from $P$ is $0.037$, $0.0022$ and $0.0005$ for $\varepsilon=10^{-2},10^{-2.5},10^{-3}$, and then it stays at $0.0003$. This level is the error of a triangle mesh with the spacing $h$; the direct mesh of $F$ has the same $0.0003$ there. The endpoints need $\varepsilon\approx10^{-4}$ to get close to it ($0.0007$). For example, on $x^3+y^3+z^3$ with $G=x$ the error away from $P$ drops from $0.038$ to $0.0022$ to $0.00034$, a factor of $17$ and $6.5$ per half decade, compared with $0.10$, $0.022$ and $0.0046$ for the endpoints (Figure~\ref{fig:interp-eps}, dashed). This is the second-order behaviour of Proposition~\ref{prop:second-order}. At $\varepsilon=10^{-2}$ the factor is even larger, because there the inner scale $\lambda(\varepsilon)=0.1$ still reaches into the region away from $P$. The mesh-based vertex interpolation behaves in the same way ($0.0006$ at $\varepsilon=10^{-3}$).
+Away from $P$ the interpolation works. The median error of the exact vertex interpolation away from $P$ is $0.037$, $0.0022$ and $0.0005$ for $k=10^{-2},10^{-2.5},10^{-3}$, and then it stays at $0.0003$. This level is the error of a triangle mesh with the spacing $h$; the direct mesh of $F$ has the same $0.0003$ there. The endpoints need $k\approx10^{-4}$ to get close to it ($0.0007$). For example, on $x^3+y^3+z^3$ with $G=x$ the error away from $P$ drops from $0.038$ to $0.0022$ to $0.00034$, a factor of $17$ and $6.5$ per half decade, compared with $0.10$, $0.022$ and $0.0046$ for the endpoints (Figure~\ref{fig:interp-eps}, dashed). This is the second-order behaviour described in Section~\ref{sec:r-interp-theory}. At $k=10^{-2}$ the factor is even larger, because there the inner scale $\lambda(k)=0.1$ still reaches into the region away from $P$. The mesh-based vertex interpolation behaves in the same way ($0.0006$ at $k=10^{-3}$).
 
-Near $P$ the interpolation does not help. The error of the exact vertex interpolation decreases with the same rate as the endpoints: fitting a line to the five values of $\varepsilon$ gives $0.335$ against $0.335$ for $G=1$ on $x^3+y^3+z^3$, $0.515$ against $0.530$ for $G=x$, and $0.512$ against $0.510$ for $G=1$ on the double point. The interpolation only reduces the constant. The median ratio to the endpoint error at $\varepsilon=10^{-3}$ is $0.69$ (exact) and $0.85$ (mesh), and it is below $\tfrac12$ in only $5$ (exact) and $0$ (mesh) of the $40$ pairs. The spike of $x^2+y^2+z^3+kx$ is a clear example: its height $(\varepsilon^2/4)^{1/3}$ is the same for both signs of $k$, so the spike is in both $S_{-\varepsilon}$ and $S_{+\varepsilon}$ and survives every interpolation (Figure~\ref{fig:interp-slices}, third row).
+Near $P$ the interpolation does not help. The error of the exact vertex interpolation decreases with the same rate as the endpoints: fitting a line to the five values of $k$ gives $0.335$ against $0.335$ for $G=1$ on $x^3+y^3+z^3$, $0.515$ against $0.530$ for $G=x$, and $0.512$ against $0.510$ for $G=1$ on the double point. The interpolation only reduces the constant. The median ratio to the endpoint error at $k=10^{-3}$ is $0.69$ (exact) and $0.85$ (mesh), and it is below $\tfrac12$ in only $5$ (exact) and $0$ (mesh) of the $40$ pairs. The spike of $x^2+y^2+z^3+kx$ is a clear example: its height $(k^2/4)^{1/3}$ is the same for both signs of $k$, so the spike is in both $S_{-k}$ and $S_{+k}$ and survives every interpolation (Figure~\ref{fig:interp-slices}, third row).
 
-The SDF interpolation is excellent when the two sides are symmetric, and only then. It has the smallest median error near $P$ ($0.0095$ at $\varepsilon=10^{-2}$, against $0.048$ for the vertex interpolation), but only because many deformations are nearly symmetric. For the double point with $G=1$ the surfaces $x^2+y^2-z^2=\pm\varepsilon$ lie on the two sides of the cone at the same distance, and the halfway surface is the cone itself: the error is $0.0013$ for every $\varepsilon$, the accuracy of the direct mesh of $F$ (Figure~\ref{fig:interp-eps}, left, and Figure~\ref{fig:interp-slices}, first row). For the cubic cones with $G=1$, $F(-p)=-F(p)$ makes $S_{-\varepsilon}$ the point reflection of $S_{+\varepsilon}$, and for the Fermat cones the SDF error is then $0.009$ against $0.25$ for the endpoints. When the two sides are not symmetric, the SDF interpolation fails like the others. For $x^3+y^3+z^3$ with $G=x$ it produces a flat piece through $P$ (Figure~\ref{fig:interp-slices}, last row, error $0.035$), and for the horn cusps with $G=1$, where $S_{+0.01}$ has no part in $Q$ at all, the error is $0.11$. The SDF error is less than half the endpoint error in $15$ of the $40$ pairs at $\varepsilon=10^{-3}$.
+The SDF interpolation is excellent when the two sides are symmetric, and only then. It has the smallest median error near $P$ ($0.0095$ at $k=10^{-2}$, against $0.048$ for the vertex interpolation), but only because many deformations are nearly symmetric. For the double point with $G=1$ the surfaces $x^2+y^2-z^2=\pmk$ lie on the two sides of the cone at the same distance, and the halfway surface is the cone itself: the error is $0.0013$ for every $k$, the accuracy of the direct mesh of $F$ (Figure~\ref{fig:interp-eps}, left, and Figure~\ref{fig:interp-slices}, first row). For the cubic cones with $G=1$, $F(-p)=-F(p)$ makes $S_{-k}$ the point reflection of $S_{+k}$, and for the Fermat cones the SDF error is then $0.009$ against $0.25$ for the endpoints. When the two sides are not symmetric, the SDF interpolation fails like the others. For $x^3+y^3+z^3$ with $G=x$ it produces a flat piece through $P$ (Figure~\ref{fig:interp-slices}, last row, error $0.035$), and for the horn cusps with $G=1$, where $S_{+0.01}$ has no part in $Q$ at all, the error is $0.11$. The SDF error is less than half the endpoint error in $15$ of the $40$ pairs at $k=10^{-3}$.
 
-The interpolation also does not remove the need for a very small $\varepsilon$. The number of pairs (out of $40$) in which the reconstruction is within twice the error of the direct mesh of $F$ at $N=128$ is
+The interpolation also does not remove the need for a very small $k$. The number of pairs (out of $40$) in which the reconstruction is within twice the error of the direct mesh of $F$ at $N=128$ is
 \begin{center}
 \small
 \begin{tabular}{l c c c}
 \toprule
-& $\varepsilon=10^{-2}$ & $\varepsilon=10^{-3}$ & $\varepsilon=10^{-4}$ \\
+& $k=10^{-2}$ & $k=10^{-3}$ & $k=10^{-4}$ \\
 \midrule
-$S_{\pm\varepsilon}$ (no interpolation) & 4 & 19 & 21 \\
+$S_{\pmk}$ (no interpolation) & 4 & 19 & 21 \\
 vertex interpolation (mesh) & 6 & 19 & 23 \\
 vertex interpolation (exact) & 5 & 19 & 25 \\
 SDF interpolation & 16 & 19 & 30 \\
 \bottomrule
 \end{tabular}
 \end{center}
-An error $\delta$ near $P$ still requires $\varepsilon\approx(\delta/C)^{1/\alpha}$, as for $S_{\pm\varepsilon}$ alone.
+An error $\delta$ near $P$ still requires $k\approx(\delta/C)^{1/\alpha}$, as for $S_{\pmk}$ alone.
 
 \begin{figure}[!h]
 \centering
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{l c c c c}
-& vertex, from $S_{-\varepsilon}$ & vertex, from $S_{+\varepsilon}$ & SDF & vertex (exact) \\
+& vertex, from $S_{-k}$ & vertex, from $S_{+k}$ & SDF & vertex (exact) \\
 \rotatebox{90}{\scriptsize\ $x^2+y^2-z^2+xyz$, $G=1$} &
 \includegraphics[width=0.2\textwidth]{pictures/report/interp/interp_A1_1_vertex_mid_from_minus.png} &
 \includegraphics[width=0.2\textwidth]{pictures/report/interp/interp_A1_1_vertex_mid_from_plus.png} &
@@ -2668,19 +2780,19 @@ An error $\delta$ near $P$ still requires $\varepsilon\approx(\delta/C)^{1/\alph
 \includegraphics[width=0.2\textwidth]{pictures/report/interp/interp_E6a_x_sdf_average.png} &
 \includegraphics[width=0.2\textwidth]{pictures/report/interp/interp_E6a_x_exact_vertex_mid.png} \\
 \end{tabular}
-\caption{Slices of the reconstructions of $S_0$ through $P$ for $\varepsilon=0.01$,
+\caption{Slices of the reconstructions of $S_0$ through $P$ for $k=0.01$,
 $N=128$ (planes $x=0$, $x=0$, $y=0$, $z=0$; window $[-0.15,0.15]^2$). Light blue:
-the exact $S_{-\varepsilon}$ and $S_{+\varepsilon}$; grey: the exact $S_0$; red:
+the exact $S_{-k}$ and $S_{+k}$; grey: the exact $S_0$; red:
 the reconstruction. Row 1: the vertex interpolations keep the topology of their
 source (one sheet with a waist, two separate sheets) and miss the pinch at $P$; the
 SDF interpolation is the cone. Row 2: the deformation is a shift by $\pm k/2$,
 which cancels: all reconstructions are the cone. Row 3: the spike is in both
-$S_{\pm\varepsilon}$ and stays. Row 4: different shapes on the two sides; no
+$S_{\pmk}$ and stays. Row 4: different shapes on the two sides; no
 reconstruction is correct near $P$.}
 \label{fig:interp-slices}
 \end{figure}
 
-Table~\ref{tab:interp-topology} counts, over the $200$ runs at $N=128$, how often the reconstruction has the same number of components and the same Euler characteristic in $Q$ as the direct mesh of $F$. The vertex interpolations agree exactly as often as their source meshes do ($163$ against $164$ for $S_{-\varepsilon}$, $184$ against $185$ for $S_{+\varepsilon}$): they inherit the topology of the source, as expected in Section~\ref{sec:r-interp-theory}. Where the topologies differ, it is the perturbation that changed them, for example $G=1$ on the double point ($S_{-\varepsilon}$ is one sheet with $\chi=0$, $S_0$ two cones with $\chi=2$ in the mesh of $F$), $G=1$ on $x^2+y^3-3yz^2$ (one sheet instead of three) or $G=x+y$ on $x^3+y^3+z^2+x^2$ (two components instead of one). In addition, the vertex interpolation folds the mesh near $P$ (flipped triangles) in $40$--$50\%$ of the runs. The SDF interpolation has the topology of the mesh of $F$ in $197$ of the $200$ runs and never folds; it is the only one of the three that can create or remove a pinch. No reconstruction had holes.
+Table~\ref{tab:interp-topology} counts, over the $200$ runs at $N=128$, how often the reconstruction has the same number of components and the same Euler characteristic in $Q$ as the direct mesh of $F$. The vertex interpolations agree exactly as often as their source meshes do ($163$ against $164$ for $S_{-k}$, $184$ against $185$ for $S_{+k}$): they inherit the topology of the source, as expected in Section~\ref{sec:r-interp-theory}. Where the topologies differ, it is the perturbation that changed them, for example $G=1$ on the double point ($S_{-k}$ is one sheet with $\chi=0$, $S_0$ two cones with $\chi=2$ in the mesh of $F$), $G=1$ on $x^2+y^3-3yz^2$ (one sheet instead of three) or $G=x+y$ on $x^3+y^3+z^2+x^2$ (two components instead of one). In addition, the vertex interpolation folds the mesh near $P$ (flipped triangles) in $40$--$50\%$ of the runs. The SDF interpolation has the topology of the mesh of $F$ in $197$ of the $200$ runs and never folds; it is the only one of the three that can create or remove a pinch. No reconstruction had holes.
 
 \begin{table}[!ht]
 \centering
@@ -2691,24 +2803,24 @@ Table~\ref{tab:interp-topology} counts, over the $200$ runs at $N=128$, how ofte
 & \makecell{runs with\\flipped triangles}
 & \makecell{runs with\\non-manifold edges} \\
 \midrule
-mesh of $S_{-\varepsilon}$ & 164 & -- & 0 \\
-mesh of $S_{+\varepsilon}$ & 185 & -- & 1 \\
-vertex interpolation from $S_{-\varepsilon}$ & 163 & 79 & 0 \\
-vertex interpolation from $S_{+\varepsilon}$ & 184 & 81 & 1 \\
+mesh of $S_{-k}$ & 164 & -- & 0 \\
+mesh of $S_{+k}$ & 185 & -- & 1 \\
+vertex interpolation from $S_{-k}$ & 163 & 79 & 0 \\
+vertex interpolation from $S_{+k}$ & 184 & 81 & 1 \\
 vertex interpolation (exact) & 163 & 102 & 0 \\
 SDF interpolation & 197 & -- & 3 \\
 \bottomrule
 \end{tabular}
-\caption[Interpolation: topology]{Topology of the reconstructions inside $Q$ over the $200$ runs at $N=128$ ($40$ pairs, $5$ values of $\varepsilon$). ``Same topology'': the same number of connected components and the same Euler characteristic as the direct Marching Cubes mesh of $F$.}
+\caption[Interpolation: topology]{Topology of the reconstructions inside $Q$ over the $200$ runs at $N=128$ ($40$ pairs, $5$ values of $k$). ``Same topology'': the same number of connected components and the same Euler characteristic as the direct Marching Cubes mesh of $F$.}
 \label{tab:interp-topology}
 \end{table}
 
-The grid resolution changes the picture only for the direct mesh. The median error at $\varepsilon=10^{-3}$ over the $40$ pairs is
+The grid resolution changes the picture only for the direct mesh. The median error at $k=10^{-3}$ over the $40$ pairs is
 \begin{center}
 \small
 \begin{tabular}{c c c c c c}
 \toprule
-$N$ & direct mesh of $F$ & $S_{\pm\varepsilon}$ & vertex (mesh) & vertex (exact) & SDF \\
+$N$ & direct mesh of $F$ & $S_{\pmk}$ & vertex (mesh) & vertex (exact) & SDF \\
 \midrule
 32  & 0.0080 & 0.018 & 0.012 & 0.012 & 0.0084 \\
 64  & 0.0041 & 0.021 & 0.015 & 0.012 & 0.0066 \\
@@ -2718,17 +2830,17 @@ $N$ & direct mesh of $F$ & $S_{\pm\varepsilon}$ & vertex (mesh) & vertex (exact)
 \end{center}
 The direct mesh of $F$ improves with the grid. The endpoints and the vertex interpolations do not: their error is the actual difference between the interpolated and the singular surface near $P$, which a finer grid only shows more clearly. The SDF interpolation improves with $N$, but more slowly than the direct mesh.
 
-In summary, linear interpolation between $S_{-\varepsilon}$ and $S_{+\varepsilon}$ reconstructs $S_0$ to second order away from the singular point: the first-order changes of the two sides cancel, and already for $\varepsilon=10^{-3}$ the error there is that of a direct mesh. Near the singular point it does not: the two sides of the deformation are different shapes of size $\lambda(\varepsilon)$, nothing cancels, and the error decreases with the same rate $\varepsilon^\alpha$ as for $S_{\pm\varepsilon}$ alone. Vertex interpolation cannot change the topology, so it never recreates the singular point when the perturbation removed it, and it often folds the mesh near $P$. Interpolating distance fields can recreate the singular point, but reliably only when the deformation is symmetric with respect to $S_0$. Interpolating the implicit functions is exact, but returns the original problem of meshing $\{F=0\}$.
+In summary, linear interpolation between $S_{-k}$ and $S_{+k}$ reconstructs $S_0$ to second order away from the singular point: the first-order changes of the two sides cancel, and already for $k=10^{-3}$ the error there is that of a direct mesh. Near the singular point it does not: the two sides of the deformation are different shapes of size $\lambda(k)$, nothing cancels, and the error decreases with the same rate $k^\alpha$ as for $S_{\pmk}$ alone. Vertex interpolation cannot change the topology, so it never recreates the singular point when the perturbation removed it, and it often folds the mesh near $P$. Interpolating distance fields can recreate the singular point, but reliably only when the deformation is symmetric with respect to $S_0$. Interpolating the implicit functions is exact, but returns the original problem of meshing $\{F=0\}$.
 
 % -----------------------------------------------------------------------------
 \section{The Weighted Cone Patch}
 \label{sec:r-cone-results}
 
-The three reconstructions of Section~\ref{sec:r-cone} (the singular cone patch, the hybrid and the gradient-line correspondence) were added to the experiment of Section~\ref{sec:r-interp-setup}: the same $40$ pairs, five values of $\varepsilon$ and three grids, measured against the exact $S_0$ in the same way.
+The three reconstructions of Section~\ref{sec:r-cone} (the singular cone patch, the hybrid and the gradient-line correspondence) were added to the experiment of Section~\ref{sec:r-interp-setup}: the same $40$ pairs, five values of $k$ and three grids, measured against the exact $S_0$ in the same way.
 
 \subsection{Comparison with Marching Cubes}
 
-The cone patch uses only $F$, so it does not depend on $G$ or $\varepsilon$. Table~\ref{tab:cone-vs-mc} compares it with the direct Marching Cubes mesh of $F$ for every surface. Near $P$ the error is smaller on every surface and at every resolution. At $N=128$ the median over the surfaces drops from $0.0021$ to $0.00055$, a factor of about $4$, and for the double cone and the Fermat cones by a factor of $7$. Away from $P$ both meshes are the same ($0.00031$). The topology is correct, with one component and $\chi=1$, in all $600$ runs, while Marching Cubes of $F$ is wrong in every run on exactly two surfaces. On the double cone the two nappes do not touch at $P$ ($2$ components, $\chi=2$), and on $x^2+y^3-3yz^2$ the three pieces stay separate ($3$ components, $\chi=3$). On these two surfaces the patch finds two and three loops, one for each component of the link, and joins them at $P$.
+The cone patch uses only $F$, so it does not depend on $G$ or $k$. Table~\ref{tab:cone-vs-mc} compares it with the direct Marching Cubes mesh of $F$ for every surface. Near $P$ the error is smaller on every surface and at every resolution. At $N=128$ the median over the surfaces drops from $0.0021$ to $0.00055$, a factor of about $4$, and for the double cone and the Fermat cones by a factor of $7$. Away from $P$ both meshes are the same ($0.00031$). The topology is correct, with one component and $\chi=1$, in all $600$ runs, while Marching Cubes of $F$ is wrong in every run on exactly two surfaces. On the double cone the two nappes do not touch at $P$ ($2$ components, $\chi=2$), and on $x^2+y^3-3yz^2$ the three pieces stay separate ($3$ components, $\chi=3$). On these two surfaces the patch finds two and three loops, one for each component of the link, and joins them at $P$.
 
 \begin{table}[!ht]
 \centering
@@ -2753,7 +2865,7 @@ $\tilde E_6$ & $x^3+2y^3+3z^3+2xyz$ & 0.0122 & 0.0015 & 0.0061 & 0.0012 & 0.0030
 \bottomrule
 \end{tabular}
 \end{adjustbox}
-\caption[Cone patch against Marching Cubes]{Local Hausdorff distance to the exact
+\caption[Cone patch against Marching Cubes]{Sampled local Hausdorff distance to the exact
 $S_0$ near $P$ ($\|p\|_\infty<0.06$) of the direct Marching Cubes mesh of $F$ (MC)
 and of the singular cone patch, and the topology inside $Q$ (number of components and
 Euler characteristic; correct is $1/1$). ``Loops'': components of the link found by
@@ -2785,9 +2897,9 @@ The error of the patch near $P$ does not decrease regularly with $h$: the median
 
 Table~\ref{tab:cone-median} extends Table~\ref{tab:interp-median} by the three new methods, and Table~\ref{tab:cone-topology} compares the topology of all reconstructions with the true topology of $S_0\cap Q$.
 
-The hybrid, which uses the interpolation of $S_{\pm\varepsilon}$ away from $P$ and the cone patch near $P$ and does not use $F$, is the only reconstruction from $S_{\pm\varepsilon}$ whose error near $P$ does not decrease only like $\varepsilon^\alpha$. From $\varepsilon=10^{-2.5}$ on it is $0.0004$--$0.0007$, against $0.0067$--$0.027$ for the vertex interpolation, and below the error of the direct mesh of $F$. At $\varepsilon=10^{-2}$ the deformation reaches across the whole box $Q$, the box of the patch ($0.24$) is larger than $Q$, and the error comes from the loop, which lies where the interpolation is still poor ($0.0038$ near $P$, $0.013$ away). The hybrid is within twice the error of the direct mesh in $19$, $33$ and $40$ of the $40$ pairs for $\varepsilon=10^{-2},10^{-3},10^{-4}$ (the vertex interpolation in $6$, $19$ and $23$), and it has the correct topology in $599$ of the $600$ runs.
+The hybrid, which uses the interpolation of $S_{\pmk}$ away from $P$ and the cone patch near $P$ and does not use $F$, is the only reconstruction from $S_{\pmk}$ whose error near $P$ does not decrease only like $k^\alpha$. From $k=10^{-2.5}$ on it is $0.0004$--$0.0007$, against $0.0067$--$0.027$ for the vertex interpolation, and below the error of the direct mesh of $F$. At $k=10^{-2}$ the deformation reaches across the whole box $Q$, the box of the patch ($0.24$) is larger than $Q$, and the error comes from the loop, which lies where the interpolation is still poor ($0.0038$ near $P$, $0.013$ away). The hybrid is within twice the error of the direct mesh in $19$, $33$ and $40$ of the $40$ pairs for $k=10^{-2},10^{-3},10^{-4}$ (the vertex interpolation in $6$, $19$ and $23$), and it has the correct topology in $599$ of the $600$ runs.
 
-The gradient-line correspondence improves the vertex interpolation away from $P$, most at $\varepsilon=10^{-2}$ ($0.0083$ against $0.037$), because it follows the normal expansion of Proposition~\ref{prop:second-order} instead of approximating it. Over the $200$ runs at $N=128$ it is better than the closest point in $45$ and worse in $8$. Near $P$ it does not help, giving the same rate as the endpoints, and it folds the mesh \emph{more} often ($138$ of $200$ runs, against $102$ for the exact vertex interpolation). Close to $P$ the gradient of $F$ is small and changes direction quickly (Section~\ref{sec:poly-quality}), neighbouring vertices follow very different lines, and where the line misses $S_{+\varepsilon}$ the closest point is used instead. The folding of the vertex interpolation is therefore a property of the region near $P$, not of the choice of correspondence.
+The gradient-line correspondence improves the vertex interpolation away from $P$, most at $k=10^{-2}$ ($0.0083$ against $0.037$), because it follows the normal expansion of Section~\ref{sec:r-interp-theory} instead of approximating it. Over the $200$ runs at $N=128$ it is better than the closest point in $45$ and worse in $8$. Near $P$ it does not help, giving the same rate as the endpoints, and it folds the mesh \emph{more} often ($138$ of $200$ runs, against $102$ for the exact vertex interpolation). Close to $P$ the gradient of $F$ is small and changes direction quickly (Section~\ref{sec:poly-quality}), neighbouring vertices follow very different lines, and where the line misses $S_{+k}$ the closest point is used instead. The folding of the vertex interpolation is therefore a property of the region near $P$, not of the choice of correspondence.
 
 \begin{table}[!ht]
 \centering
@@ -2797,7 +2909,7 @@ The gradient-line correspondence improves the vertex interpolation away from $P$
 \toprule
 & \multicolumn{5}{c}{near $P$} & \multicolumn{5}{c}{away from $P$} \\
 \cmidrule(lr){2-6}\cmidrule(lr){7-11}
-$\varepsilon$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ \\
+$k$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ & $10^{-2}$ & $10^{-2.5}$ & $10^{-3}$ & $10^{-3.5}$ & $10^{-4}$ \\
 \midrule
 direct mesh of $F$ & 0.0021 & 0.0021 & 0.0021 & 0.0021 & 0.0021 & 0.0003 & 0.0003 & 0.0003 & 0.0003 & 0.0003 \\
 vertex interpolation (exact) & 0.048 & 0.023 & 0.012 & 0.0067 & 0.0037 & 0.037 & 0.0022 & 0.0005 & 0.0003 & 0.0003 \\
@@ -2822,8 +2934,8 @@ gradient-line correspondence, the hybrid and the singular cone patch.}
 & \makecell{correct topology\\(1 component, $\chi=1$)} & \makecell{runs with\\flipped triangles} \\
 \midrule
 direct mesh of $F$ & 160 & -- \\
-meshes of $S_{-\varepsilon}$ / $S_{+\varepsilon}$ & 143 / 151 & -- \\
-vertex interpolation (mesh, from $S_{-\varepsilon}$) & 142 & 79 \\
+meshes of $S_{-k}$ / $S_{+k}$ & 143 / 151 & -- \\
+vertex interpolation (mesh, from $S_{-k}$) & 142 & 79 \\
 vertex interpolation (exact) & 142 & 102 \\
 vertex interpolation along $\nabla F$ & 139 & 138 \\
 SDF interpolation & 157 & -- \\
@@ -2851,13 +2963,13 @@ component and $\chi=1$), not with the mesh of $F$ as in Table~\ref{tab:interp-to
 \includegraphics[width=0.24\textwidth]{pictures/report/interp/interp_E6a_x_normal_mid.png} &
 \includegraphics[width=0.24\textwidth]{pictures/report/interp/interp_E6a_x_hybrid_cone.png} \\
 \end{tabular}
-\caption{Reconstructions from $S_{\pm\varepsilon}$, $\varepsilon=0.01$, $N=128$, as in
+\caption{Reconstructions from $S_{\pmk}$, $k=0.01$, $N=128$, as in
 Figure~\ref{fig:interp-slices}. The hybrid passes through $P$ and has the shape of
 $S_0$ even where the two sides are very different.}
 \label{fig:cone-slices}
 \end{figure}
 
-The weighted cone patch is thus a voxel method that models the neighbourhood of an isolated singular point faithfully. Away from $P$ it is Marching Cubes, and near $P$ the surface is rebuilt from its own boundary curve with the scaling that the singularity itself defines. It gives the topology of the cone over the link in every run, puts $P$ into the mesh as a vertex, and reduces the error near $P$ by a factor of about $4$ (up to $7$). It applies to isolated singular points with a non-degenerate quasi-homogeneous principal part (Definition~\ref{def:sqh}). The same patch completes the linear interpolation of $S_{-\varepsilon}$ and $S_{+\varepsilon}$: the interpolation is used where it is of second order, away from $P$, and the patch replaces it where it cannot work.
+The weighted cone patch is thus a voxel method that models the neighbourhood of an isolated singular point faithfully. Away from $P$ it is Marching Cubes, and near $P$ the surface is rebuilt from its own boundary curve with the scaling that the singularity itself defines. It gives the topology of the cone over the link in every run, puts $P$ into the mesh as a vertex, and reduces the error near $P$ by a factor of about $4$ (up to $7$). It applies to isolated singular points with a non-degenerate quasi-homogeneous principal part (Definition~\ref{def:sqh}). The same patch completes the linear interpolation of $S_{-k}$ and $S_{+k}$: the interpolation is used where it is of second order, away from $P$, and the patch replaces it where it cannot work.
 
 % =============================================================================
 \chapter*{Conclusion}
@@ -2869,11 +2981,11 @@ The aim of this thesis was to develop a voxel method for extracting an isosurfac
 
 Chapters~\ref{ch:implicit} and~\ref{ch:extraction} collected the necessary background: implicit surfaces and their singular points, the local invariants and normal forms of isolated singularities, the conic structure theorem, and the classical extraction methods, Marching Cubes, Marching Tetrahedra and Dual Contouring. Section~\ref{sec:poly-quality} explained how these methods behave near a singular point. A singular point that is not on a grid edge is never a vertex of a Marching Cubes mesh, parts of the surface thinner than a cell disappear, and the known topological guarantees refer to the trilinear interpolant, which near a singular point can have the wrong topology.
 
-Chapter~\ref{ch:theory} studied what happens to an isolated singular point under a perturbation $F+kG$. A scaling argument based on the weights of the singularity predicts the rate at which $S_k$ approaches $S_0$, and for homogeneous $F$ and $G$ the prediction is exact (Proposition~\ref{prop:self-similar}). The Tjurina algebra separates the perturbations that genuinely change the singularity from those that only move it, and the conservation of the Milnor number bounds the number of singular points that can appear. For the diagonal cubic cones and linear perturbations all singular points were found in closed form (Proposition~\ref{prop:linear}).
+Chapter~\ref{ch:theory} studied what happens to an isolated singular point under a perturbation $F+kG$. A scaling argument based on the weights of the singularity predicts the rate at which $S_k$ approaches $S_0$, and for homogeneous $F$ and $G$ the prediction is exact (Eq.~\eqref{eq:self-similar}). The Tjurina algebra separates the perturbations that genuinely change the singularity from those that only move it, and the conservation of the Milnor number bounds the number of singular points that can appear. For the diagonal cubic cones and linear perturbations all singular points were found in closed form (Section~\ref{sec:diagonal}).
 
 Chapter~\ref{ch:experiments} tested these predictions on $144$ pairs of surfaces and perturbations. The rate is decided by the singularity type and by the order of $G$: for the cubic cones it is exactly $1/(3-m)$, and for the other types it lies in the predicted range, with the end of the range decided by the sign of $k$ and by the real shape of the surface. $253$ of the $268$ measured rates agree with the prediction, and the remaining $15$ are explained either by two effects being visible at once or by the resolution of the measurement. What happens at the singular point was decided by $G(P)$ and $\nabla G(P)$ in every pair. Inessential perturbations mostly move the surface, but their second-order effect can still be visible, like the thin spike of the horn cusp. New singular points are rare and predictable: they appear only for special directions of $G$ or for quadratic $G$ with indefinite signs, and the computed multiplicities always agree with the Milnor number.
 
-Two approaches to a faithful extraction were then compared. Linear interpolation between $S_{-\varepsilon}$ and $S_{+\varepsilon}$ reconstructs $S_0$ to second order away from the singular point, but not near it, where the error decreases only with the same rate $\varepsilon^\alpha$ as for $S_{\pm\varepsilon}$ alone; averaging the implicit functions is exact, but it gives back the original problem. The method proposed in this thesis, the weighted cone patch of Section~\ref{sec:r-cone}, keeps the Marching Cubes mesh away from $P$ and rebuilds the surface inside a small box around $P$ from scaled copies of its own boundary curve, using the weighted scaling of the singularity. It applies to isolated singular points with a non-degenerate quasi-homogeneous principal part, the semi-quasihomogeneous singularities (Definition~\ref{def:sqh}), which include all simple singularities and all ten test surfaces; the current implementation covers principal parts of degree at most three. Compared with Marching Cubes on the same grid, it gave the correct topology in all $600$ runs, where Marching Cubes failed for the double cone and the three-line $D_4$ point, it contains the singular point as a mesh vertex, and it reduced the error near the singular point by a factor of about $4$, up to $7$. Combined with the interpolation, the same patch also reconstructs $S_0$ from $S_{\pm\varepsilon}$ near $P$, with the correct topology in $599$ of $600$ runs.
+Two approaches to a faithful extraction were then compared. Linear interpolation between $S_{-k}$ and $S_{+k}$ reconstructs $S_0$ to second order away from the singular point, but not near it, where the error decreases only with the same rate $k^\alpha$ as for $S_{\pmk}$ alone; averaging the implicit functions is exact, but it gives back the original problem. The method proposed in this thesis, the weighted cone patch of Section~\ref{sec:r-cone}, keeps the Marching Cubes mesh away from $P$ and rebuilds the surface inside a small box around $P$ from scaled copies of its own boundary curve, using the weighted scaling of the singularity. It applies to isolated singular points with a non-degenerate quasi-homogeneous principal part, the semi-quasihomogeneous singularities (Definition~\ref{def:sqh}), which include all simple singularities and all ten test surfaces; the current implementation covers principal parts of degree at most three. Compared with Marching Cubes on the same grid, it gave the correct topology in all $600$ runs, where Marching Cubes failed for the double cone and the three-line $D_4$ point, it contains the singular point as a mesh vertex, and it reduced the error near the singular point by a factor of about $4$, up to $7$. Combined with the interpolation, the same patch also reconstructs $S_0$ from $S_{\pmk}$ near $P$, with the correct topology in $599$ of $600$ runs.
 
 \section*{Future Work}
 
